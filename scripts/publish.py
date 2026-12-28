@@ -196,9 +196,12 @@ def main() -> None:
     brief: dict = {}
     if editor:
         earlier = [d for d in load_archive() if d.get("shown_on", "") < _today()]
-        got = editor.write(today, earlier)
-        brief = editor.brief(today)
-        print(f"  + edited: {got}/{len(today)} written, brief {'set' if brief else 'empty'}")
+        try:
+            got = editor.write(today, earlier)
+            brief = editor.brief(today)
+            print(f"  + edited: {got}/{len(today)} written, brief {'set' if brief else 'empty'}")
+        except Exception as exc:  # never let the editor break the daily build
+            print(f"  ! editor failed ({type(exc).__name__}: {exc}) — shipping what was written.")
 
     # Neural Indian-voice narration (edge-tts) baked from title + summary. Optional:
     # if edge-tts isn't installed or synthesis fails, ship without audio (the app
