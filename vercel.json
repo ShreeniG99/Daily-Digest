@@ -7,7 +7,8 @@
     "deploymentEnabled": { "main": false }
   },
   "functions": {
-    "api/channels.js": { "maxDuration": 10 }
+    "api/channels.js": { "maxDuration": 10 },
+    "api/votes.js": { "maxDuration": 10 }
   },
   "headers": [
     {

@@ -11,7 +11,8 @@ on:
   workflow_dispatch: {}     # manual run + fired by the /api/channels function
 
 permissions:
-  contents: write           # commit the rolling 7-day archive
+  contents: write           # commit the archive and the kept days
+  issues: write             # failure report
 
 concurrency:
   group: daily-digest
@@ -53,14 +54,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m scripts.publish
 
-      # Persist the rolling 7-day archive so weekly highlights survive across runs.
+      # Persist the rolling 7-day archive and today's permanent copy. The pull is for
+      # votes the app may have committed while this ran.
       - name: Commit rolling archive
+        id: archive
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add web/data/archive.json
+          git add web/data/archive.json web/data/days
           git diff --staged --quiet || git commit -m "chore: daily digest archive $(date -u +%F)"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           git push
 
       # Deploy the freshly built web/ (items.json + audio) and api/ to Vercel as a
@@ -76,3 +80,24 @@ jobs:
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           vercel build --prod --token="$VERCEL_TOKEN"
           vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # GitHub emails and notifies the owner about issues; a red run alone went
+      # unnoticed for weeks. One open issue per workflow, closed by the next good run.
+      - name: Report the result
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ github.workflow }} is failing
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(gh issue list --state open --limit 100 --json number,title \
+                --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ "${{ job.status }}" = "success" ] && [ "${{ steps.archive.outcome }}" = "success" ]; then
+            [ -z "$n" ] || gh issue close "$n" --comment "Working again: $RUN"
+          elif [ -n "$n" ]; then
+            gh issue comment "$n" --body "Failed again: $RUN"
+          else
+            gh issue create --title "$TITLE" \
+              --body "@${{ github.repository_owner }} today's run failed, so the digest may be stale or incomplete: $RUN"
+          fi

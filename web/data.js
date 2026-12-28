@@ -14,3 +14,8 @@ window.DD_LOAD_WEEK = function () {
     .then((d) => d.items || [])
     .catch(() => []);
 };
+
+// A past day, kept in the repo by publish.py. Null when it can't be loaded.
+window.DD_LOAD_DAY = function (date) {
+  return fetch(`data/days/${date}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+};

@@ -100,6 +100,9 @@ score = 3*tier1_hits + 1*tier2_hits - 2*tier3_hits + recency + source_priority
 - At publish time scripts/editor.py (Gemini; consumption, not ingestion) re-scores the
   shortlist 0-10 against config/editorial/<kind>.md, merges same-story items, reads the
   full article and writes the sections. Tune taste there, not in code.
+- The owner's up/down votes (config/votes.json, written by api/votes.js from the app) are
+  shown to the editor as taste examples. They never touch ingestion or the keyword score.
+- Every published day is kept in web/data/days/<date>.json.
 Keep it this simple. Fuzzy dedup / clustering / embeddings are Phase 2 — do not add.
 
 ## Adapters (build in this order)
