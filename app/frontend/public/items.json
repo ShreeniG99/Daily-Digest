@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T09:29:39Z",
+  "generated_at": "2026-12-28T07:58:54Z",
   "count": 80,
   "items": [
     {
@@ -34,6 +34,25 @@
       }
     },
     {
+      "id": "4a29e70545dd27c6",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Opencom – an open-source Intercom alternative given the Salesforce deal",
+      "url": "https://opencom.dev",
+      "author": "jackjayd",
+      "published_ts": 1781600775.0,
+      "raw_text": "I built Opencom, an open-source alternative to Intercom for customer support chat, with knowledge-base and AI support, and mobile apps for push notifications etc.It includes a web widget, agent inbox, customer/company profiles, conversations, realtime messaging, AI support and a live demo. The aim is to provide a simple, self-hostable foundation for teams that want Intercom support without being locked into a large SaaS platform.Salesforce has just announced its acquisition of Fin, formerly Intercom, for around $3.6bn. Customer communication is important infrastructure, and I think there shoul",
+      "score": 17.4,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 4,
+        "num_comments": 0,
+        "hn_query": "AI"
+      }
+    },
+    {
       "id": "33ef6d41f9df1b4d",
       "kind": "youtube",
       "source": "Cloudsoft Solutions",
@@ -49,22 +68,87 @@
       "extra": {}
     },
     {
-      "id": "4a29e70545dd27c6",
+      "id": "eeec5d9c85561149",
       "kind": "news",
       "source": "Hacker News",
-      "title": "Show HN: Opencom – an open-source Intercom alternative given the Salesforce deal",
-      "url": "https://opencom.dev",
-      "author": "jackjayd",
-      "published_ts": 1781600775.0,
-      "raw_text": "I built Opencom, an open-source alternative to Intercom for customer support chat, with knowledge-base and AI support, and mobile apps for push notifications etc.It includes a web widget, agent inbox, customer/company profiles, conversations, realtime messaging, AI support and a live demo. The aim is to provide a simple, self-hostable foundation for teams that want Intercom support without being locked into a large SaaS platform.Salesforce has just announced its acquisition of Fin, formerly Intercom, for around $3.6bn. Customer communication is important infrastructure, and I think there shoul",
-      "score": 16.0,
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "author": "pcvarmint",
+      "published_ts": 1797816652.0,
+      "raw_text": "",
+      "score": 16.87,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "points": 4,
-        "num_comments": 0,
-        "hn_query": "AI"
+        "points": 569,
+        "num_comments": 137,
+        "hn_query": "Anthropic",
+        "hn_id": "50984048",
+        "also": [
+          {
+            "source": "India Today",
+            "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeXNWVmh4V25mNkV2WkxKalFwV0lwNVliaFB3UHJzZVVtLWlGbUVxTUtUX051TW1ZVkk2d18zeXBySEJJVjk0X2FKY3dqcUFmazl1d0dqMEkwVHFVNEM5TWxoNEVFMDRtQW51Sm5VMEFSdVZrdWR5aXZSLTBMTXloUDVHYkRSeGp1cWlsZjFNSEM0QkktbHhtQVdueGh5WGZoZnFES3NNNXNOLVNFZVBOUTdBN0dfY3Njd1VhbXQ2Y2w2MHRfTVNkRHE3VGV3d3BFWUVHWGxhZF9JeWVlbi1XMEs5VTlkb0pqVHUtR3BieGwyd9IB9wFBVV95cUxNa1hLanFMV2x2SW45TFg2OFNGd2JfT2pjZUkwaXU5alp1QktZSXdjbk02WjRkMDM0eC1FTWQ2SkRockh6dHdLdk1YN1dBVVo2NWpXQ0xmMlVRNFZwNDA4TGlEbkU0V0YzYUFrY01QRE1NRlMyNThxdXJKMFFFaVJBNm5DZFNNdGRmNkNoM1NxUi14aUZZTzg4b2xZY25QX3V1ajEybGFZZGVKZ1dhWEM0WThNOUFEb3hQY01MQnJ4U1RUNlFicTNyZ2hIRVRpTy02czNnaTZXVFZqT25RX0NvcVRSdUNSZXVMTUlNTlM1S293Vk5UVjIw?oc=5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fb0d41f769def3c9",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Read HN twice a day for the last decade. Here's my list of S-Tier HN links",
+      "url": "https://news.ycombinator.com/item?id=49183198",
+      "author": "vivzkestrel",
+      "published_ts": 1785939155.0,
+      "raw_text": "- Everyday I read 2 pages of HN in the morning and 2 in the evening for years now- Of late, I noticed that most of the stuff on the 1st 2 pages is AI this, AI that, LLM this, LLM that, model here, model there- Today I am going to attempt to break that trend by sharing the greatest resources on HN from my collection of 50000+ bookmarks over the last decade- I have a process on my end for bookmarking- The most visual explainers get S-Tier ranking- Good info from reputed sources gets an A, non reputed gets B- Opinion blogs are at the bottom of the barrel and maybe ranked C, D, E and even F depend",
+      "score": 16.82,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 80,
+        "num_comments": 14,
+        "hn_query": "machine learning"
+      }
+    },
+    {
+      "id": "1a015f5dfa42958d",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "OpenAI and Broadcom unveil LLM-optimized inference chip",
+      "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+      "author": "meetpateltech",
+      "published_ts": 1782306879.0,
+      "raw_text": "",
+      "score": 16.3,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 141,
+        "num_comments": 1,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "2439b5d51133b302",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "author": "acossta",
+      "published_ts": 1798378164.0,
+      "raw_text": "",
+      "score": 16.1,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 400,
+        "num_comments": 308,
+        "hn_query": "AI",
+        "hn_id": "51073598"
       }
     },
     {
@@ -123,6 +207,144 @@
         "language": "Jupyter Notebook",
         "forks": 3798,
         "matched_topic": "langchain"
+      }
+    },
+    {
+      "id": "eac6358bcb59ce20",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+      "author": "zanek",
+      "published_ts": 1797813677.0,
+      "raw_text": "",
+      "score": 15.92,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 607,
+        "num_comments": 223,
+        "hn_query": "Anthropic",
+        "hn_id": "50983657"
+      }
+    },
+    {
+      "id": "ef284b6edbe46d7c",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: 99% compatible MIT-licensed cleanroom implementation of Apple IIe ROM",
+      "url": "https://openii.gs/",
+      "author": "justanother",
+      "published_ts": 1797517876.0,
+      "raw_text": "This is something that only 3 or 4 companies did before, because the 8-bit Apple II ROM is expected to handle entry at over 250 addresses, many of which aren't documented or even intended to be used as ROM entry points. The general estimation is that you'd need about a million 1984 dollars, a dozen humans, and two years to get a highly compatible clone. Licensing BASIC from Microsoft (as VTech/Laser did) gave you a leg up on the effort. Fortunately Microsoft 6502 BASIC is MIT-licensed as of 2025, so this effort certainly benefits from it.Anyway, this was about one week of work, with two proper",
+      "score": 15.86,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 65,
+        "num_comments": 18,
+        "hn_query": "LLM",
+        "hn_id": "50936289"
+      }
+    },
+    {
+      "id": "4f2ac1f041582053",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "url": "https://news.ycombinator.com/item?id=51050528",
+      "author": "dmitriisn",
+      "published_ts": 1798212861.0,
+      "raw_text": "Just read through Anthropic’s privacy policyhttps://www.anthropic.com/legal/privacySection 10 says about my inputs and outputs:\nTo improve the Services and conduct research (excluding model training)Section 2 says:\n...to train and improve Anthropic AI models, unless you opt out through your account settings.Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine?That would explain these subsidized $20/$200 subscriptions.",
+      "score": 15.77,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 349,
+        "num_comments": 244,
+        "hn_query": "AI",
+        "hn_id": "51050528"
+      }
+    },
+    {
+      "id": "7b480c91428fe5a7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic is speedrunning the \"trust\" problem",
+      "url": "https://news.ycombinator.com/item?id=51010557",
+      "author": "bennydog224",
+      "published_ts": 1797962400.0,
+      "raw_text": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders.“Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security and responsible AI use argument generally made sense.Fast forward nearly 6 years since the founding an",
+      "score": 15.55,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 355,
+        "num_comments": 185,
+        "hn_query": "LLM",
+        "hn_id": "51010557"
+      }
+    },
+    {
+      "id": "bbef1e94d167ddf6",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
+      "url": "https://news.ycombinator.com/item?id=50630809",
+      "author": "weli",
+      "published_ts": 1795538744.0,
+      "raw_text": "Basically the title.Anthropic is accusing me and my company of using their API for distillation. We are not. We do not train our own models.Our only usage which I think could get us flagged is automated regression benchmarks whenever we change some AI settings. But this is not against their policy?Now I've got 24h to prove we didn't.Has anyone dealt with this too? How can you prove that you are not distilling Anthropic models without breaking your user's privacy?",
+      "score": 15.32,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 450,
+        "num_comments": 347,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "05fbe2b6e97f02b0",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta AI chief says their coming LLM has caught up with OpenAI's flagship model",
+      "url": "https://www.businessinsider.com/meta-ai-model-catches-up-openai-gpt-5-says-2026-7",
+      "author": "maxloh",
+      "published_ts": 1783112418.0,
+      "raw_text": "",
+      "score": 15.29,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 13,
+        "num_comments": 0,
+        "hn_query": "AI"
+      }
+    },
+    {
+      "id": "0cd7002d287f0d51",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic Expands Blocks on LLM Research",
+      "url": "https://twitter.com/Sam_McCandlish/status/2134118897267728668",
+      "author": "nullbio",
+      "published_ts": 1797654040.0,
+      "raw_text": "",
+      "score": 15.1,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 25,
+        "num_comments": 3,
+        "hn_query": "LLM",
+        "hn_id": "50961357"
       }
     },
     {
@@ -255,6 +477,257 @@
       }
     },
     {
+      "id": "61bce930fd355ef2",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Sibyl – self-hosted cross-agent memory for AI coding agents",
+      "url": "https://github.com/hyperb1iss/sibyl",
+      "author": "hyperb1iss",
+      "published_ts": 1782871381.0,
+      "raw_text": "I realized last year that I needed a better shared substrate for all the parallel coding (and other) agents I run if I wanted all my ADHD agentically-engineered dreams to come true. It started off as a simple Kanban board for agents with a crawler and rag, but it's long since evolved into a high performance, scalable, multi-user, self-hostable agent memory system built on SurrealDB that I can't live without. It's the thing that's helped me go absurdly parallel without just turning into a slop cannon.If an agent can use a CLI (or MCP, but CLI works better) it can speak Sibyl. You can run it loc",
+      "score": 14.95,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 2,
+        "num_comments": 0,
+        "hn_query": "AI"
+      }
+    },
+    {
+      "id": "3f0b74152ce2eb5b",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "OpenAI and Anthropic unite against open-weight AI risks to their bottom line",
+      "url": "https://www.axios.com/2026/07/22/openai-anthropic-open-models-trump-china",
+      "author": "yogthos",
+      "published_ts": 1784811603.0,
+      "raw_text": "",
+      "score": 14.9,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 281,
+        "num_comments": 313,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "d2d3b7129bf97ec3",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+      "url": "https://news.ycombinator.com/item?id=51039208",
+      "author": "tabs_and_coffee",
+      "published_ts": 1798127919.0,
+      "raw_text": "Forgive my Grug-brained question here but I've been stuck on this the last few days so I'm hoping someone will talk me out of making a foolish spending decision.The setup in the title costs $10,799.00 or you can lease it for $224.16 a month for 36 months. At the end of the lease you can buy the hardware by paying the purchase price + sales tax - lease payments. So effectively it's 36 month 0% financing.Recently there's been a trend of companies (eg. Mount Thor) setting up Apple Silicon cloud infra for agentic tasks. If this trend continues alongside the chip shortages it's likely that these hi",
+      "score": 14.87,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 137,
+        "num_comments": 131,
+        "hn_query": "machine learning",
+        "hn_id": "51039208"
+      }
+    },
+    {
+      "id": "d5c3c36dfad12e1a",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "NetBSD GSoC 2026 Improving RAIDframe",
+      "url": "https://blog.netbsd.org/tnf/entry/gsoc2026_raidframe",
+      "author": "jaypatelani",
+      "published_ts": 1787584658.0,
+      "raw_text": "",
+      "score": 14.76,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 23,
+        "num_comments": 6,
+        "hn_query": "GSoC"
+      }
+    },
+    {
+      "id": "25475716ab2512a7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Microsoft releases Flint, a visualization language for AI agents",
+      "url": "https://microsoft.github.io/flint-chart/#/",
+      "author": "chenglong-hn",
+      "published_ts": 1783532772.0,
+      "raw_text": "Data visualizations are the bridge between user and data.But building AI agents that can generate visualizations reliably can be very tricky:- simple chart specs can be reliable, but generated charts are often of low quality due to reliance on system defaults; \n- complex chart specs with explicit details can produce good-looking charts, but they are verbose and agents can struggle with reliabilityWe figured out it is a limitation on the language issue (not just AI capability thing) -- current visualization languages are a bit too low-level for AI agents, requiring them to explicitly make visua",
+      "score": 14.75,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 235,
+        "num_comments": 93,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "aa4cabaac4db0998",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: We stopped feature-gating our open source BI platform",
+      "url": "https://github.com/helicalinsight/helicalinsight",
+      "author": "nikhelical",
+      "published_ts": 1784727536.0,
+      "raw_text": "Hi HN, Nikhilesh here — c0founder of Helical Insight.We've been building Helical Insight for few years now as an open source BI platform, used for interactive dashboards, pixel-perfect/paginated reporting, embedded analytics, and now AI-powered conversational analytics.Today we've made a major change to our open source strategy.Instead of keeping advanced capabilities behind an Enterprise Edition, we've made the Community Edition feature-complete. It now includes AI analytics (bring your own LLM), embedding, SSO, multi-tenancy, row-level security, white labeling, scheduling, report bursting, d",
+      "score": 14.6,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 1,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "ed787b9694994ef7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic's \"shadow company\" of AI agents",
+      "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "author": "yigalirani",
+      "published_ts": 1798059510.0,
+      "raw_text": "",
+      "score": 14.55,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 102,
+        "num_comments": 93,
+        "hn_query": "Anthropic",
+        "hn_id": "51028795"
+      }
+    },
+    {
+      "id": "9148e31342dd00b5",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "author": "saikatsg",
+      "published_ts": 1798220119.0,
+      "raw_text": "",
+      "score": 14.53,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 82,
+        "num_comments": 9,
+        "hn_query": "AI",
+        "hn_id": "51051727"
+      }
+    },
+    {
+      "id": "82ea35ed86c3d84e",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Google limits Meta's use of its Gemini AI models",
+      "url": "https://www.cnbc.com/2026/06/28/google-limits-metas-use-of-its-gemini-ai-models-ft-reports.html",
+      "author": "root-parent",
+      "published_ts": 1782653406.0,
+      "raw_text": "",
+      "score": 14.35,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 149,
+        "num_comments": 70,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "251429abaedecec5",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Microsoft turns to AWS as GitHub faces AI capacity crunch",
+      "url": "https://runtimewire.com/article/microsoft-github-aws-ai-capacity-crunch",
+      "author": "ilreb",
+      "published_ts": 1781578077.0,
+      "raw_text": "",
+      "score": 14.3,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 141,
+        "num_comments": 57,
+        "hn_query": "AI"
+      }
+    },
+    {
+      "id": "09403bb83f2940c8",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic's War on open source AI",
+      "url": "https://twitter.com/TheAhmadOsman/status/2065307070044234186",
+      "author": "bilsbie",
+      "published_ts": 1786980274.0,
+      "raw_text": "",
+      "score": 14.27,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 135,
+        "num_comments": 57,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "affd67b179c5e4fa",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Characterization of machine learning compilers for LLM inference on NVIDIA GPUs",
+      "url": "https://link.springer.com/article/10.1007/s11227-026-08559-6",
+      "author": "matt_d",
+      "published_ts": 1779587987.0,
+      "raw_text": "",
+      "score": 14.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 0,
+        "hn_query": "machine learning"
+      }
+    },
+    {
+      "id": "de60e71aa2c6310f",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
+      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
+      "author": "healsdata",
+      "published_ts": 1798429590.0,
+      "raw_text": "",
+      "score": 14.09,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 35,
+        "num_comments": 5,
+        "hn_query": "AI",
+        "hn_id": "51081490"
+      }
+    },
+    {
       "id": "470702dd06740c91",
       "kind": "opportunity",
       "source": "GitHub Issues",
@@ -319,6 +792,25 @@
       "extra": {}
     },
     {
+      "id": "678a9c51dcdef9aa",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Widen, a native Postgres GUI using Apple's on-device LLM",
+      "url": "https://github.com/betocmn/widen",
+      "author": "thedreammachine",
+      "published_ts": 1786847751.0,
+      "raw_text": "",
+      "score": 14.0,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 9,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
       "id": "145e2028d44a5765",
       "kind": "opportunity",
       "source": "GitHub Issues",
@@ -341,25 +833,6 @@
         "role": "open-source",
         "apply_url": "https://github.com/alphacrack/iac-scanner/issues/65",
         "eligible": true
-      }
-    },
-    {
-      "id": "aa4cabaac4db0998",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: We stopped feature-gating our open source BI platform",
-      "url": "https://github.com/helicalinsight/helicalinsight",
-      "author": "nikhelical",
-      "published_ts": 1784727536.0,
-      "raw_text": "Hi HN, Nikhilesh here — c0founder of Helical Insight.We've been building Helical Insight for few years now as an open source BI platform, used for interactive dashboards, pixel-perfect/paginated reporting, embedded analytics, and now AI-powered conversational analytics.Today we've made a major change to our open source strategy.Instead of keeping advanced capabilities behind an Enterprise Edition, we've made the Community Edition feature-complete. It now includes AI analytics (bring your own LLM), embedding, SSO, multi-tenancy, row-level security, white labeling, scheduling, report bursting, d",
-      "score": 14.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 1,
-        "num_comments": 0,
-        "hn_query": "LLM"
       }
     },
     {
@@ -430,25 +903,6 @@
       "domain": "ai",
       "tags": [],
       "extra": {}
-    },
-    {
-      "id": "61bce930fd355ef2",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Sibyl – self-hosted cross-agent memory for AI coding agents",
-      "url": "https://github.com/hyperb1iss/sibyl",
-      "author": "hyperb1iss",
-      "published_ts": 1782871381.0,
-      "raw_text": "I realized last year that I needed a better shared substrate for all the parallel coding (and other) agents I run if I wanted all my ADHD agentically-engineered dreams to come true. It started off as a simple Kanban board for agents with a crawler and rag, but it's long since evolved into a high performance, scalable, multi-user, self-hostable agent memory system built on SurrealDB that I can't live without. It's the thing that's helped me go absurdly parallel without just turning into a slop cannon.If an agent can use a CLI (or MCP, but CLI works better) it can speak Sibyl. You can run it loc",
-      "score": 14.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "AI"
-      }
     },
     {
       "id": "3c9ad684e69bb944",
@@ -552,12 +1006,130 @@
       "author": "harjjotsinghh",
       "published_ts": 1791892930.0,
       "raw_text": "Hi Hacker News, I'm Harjot. I've been using Meta's Muse Code CLI daily for a few weeks now. One thing that I found difficult to handle was managing or controlling multiple sessions across multiple projects, while using the terminal for the muse CLI. Initially, I used cmux to create workspaces/groups for my different projects to group them, and then created 4 split terminals in each of those projects, that ran muse code sessions in each of them. It worked, but it was ugly. I didn't like using that. It could be because I'm not really a terminal person and would much rather prefer a proper dedica",
-      "score": 13.0,
+      "score": 13.95,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
         "points": 2,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "5b177855d872fa93",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Every Amazon SaaS claims to use AI",
+      "url": "https://clarisix.com/blog/on-the-ai-claim",
+      "author": "claudiuclement",
+      "published_ts": 1785403778.0,
+      "raw_text": "",
+      "score": 13.95,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 2,
+        "num_comments": 0,
+        "hn_query": "Claude"
+      }
+    },
+    {
+      "id": "68078296b8fe506f",
+      "kind": "news",
+      "source": "explainx.ai",
+      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
+      "author": "",
+      "published_ts": 1798416000.0,
+      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
+      "score": 13.95,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "OrcaRouter",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de838f9bd46e2500",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
+      "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
+      "author": "Bender",
+      "published_ts": 1797885349.0,
+      "raw_text": "",
+      "score": 13.86,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 53,
+        "num_comments": 3,
+        "hn_query": "Anthropic",
+        "hn_id": "50996897"
+      }
+    },
+    {
+      "id": "0afa4e960ecc88c7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Cross-vendor byte-identical inference for a 72B LLM (AMD MI300X vs. Nvidia H100)",
+      "url": "https://zenodo.org/records/19882078",
+      "author": "ashsyngh",
+      "published_ts": 1787689476.0,
+      "raw_text": "",
+      "score": 13.69,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 6,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "be814c9986c13a5a",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Measured LLM inference speeds on Apple Silicon, with raw data (CC BY 4.0)",
+      "url": "https://macyou.co/benchmarks",
+      "author": "bagdaerdev",
+      "published_ts": 1785195905.0,
+      "raw_text": "",
+      "score": 13.69,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 6,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "6e5ec8cd9b232f38",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Proxy for OpenAI Codex and Claude Code, use any LLM with those apps",
+      "url": "https://github.com/lidge-jun/opencodex",
+      "author": "dandaka",
+      "published_ts": 1784749328.0,
+      "raw_text": "",
+      "score": 13.69,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 6,
         "num_comments": 0,
         "hn_query": "LLM"
       }
@@ -571,7 +1143,7 @@
       "author": "BrucecarlL",
       "published_ts": 1788243622.0,
       "raw_text": "I originally didn’t want to build a small tool like this myself — a real-time translation Chrome extension. I assumed there should already be mature products on the market.But after doing some research, I found that the existing real-time translation tools for Google Meet were surprisingly disappointing.So, I decided to build one myself.As AI has evolved, building a real-time meeting translation tool shouldn’t be that difficult, right? So I asked Claude Code to create a demo for me. The initial implementation was surprisingly fast.The technical approach was also quite simple: capture Google Me",
-      "score": 13.0,
+      "score": 13.6,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -579,6 +1151,351 @@
         "points": 1,
         "num_comments": 1,
         "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "5aca07a2bb1717e0",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Google Captcha on Search, absurdities beyond belief",
+      "url": "https://news.ycombinator.com/item?id=49193864",
+      "author": "b112",
+      "published_ts": 1786003494.0,
+      "raw_text": "We all know how horrible Google search has become.  Yet beyond the issues with results, the need for quoting every search to find relevance, the nonsense shown without 'web' being used as an option?  It is now exceptionally slow.Searches, especially at 2am Eastern (a favourite time for night owls to work) take upwards of 10 to 15 seconds to return.  Yet these are also peppered with endless capchas, which sometimes require a checkbox but also 'what is a car', and 'is that a bike' nonsense.Yet we've seen over and over again, how LLMs can easily pass these tests.  I feel what I'm seeing here is m",
+      "score": 13.56,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 5,
+        "num_comments": 4,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "29a2560de35ca02c",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "GenAI Added to Google Earth",
+      "url": "https://www.theatlantic.com/technology/2026/07/google-earth-ai-images/688145/",
+      "author": "alwa",
+      "published_ts": 1785611340.0,
+      "raw_text": "",
+      "score": 13.56,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 5,
+        "num_comments": 1,
+        "hn_query": "AI"
+      }
+    },
+    {
+      "id": "df8e415c666d92d7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "NetBSD GSoC 2026 Reports: Testing Compat Linux: Syscall Testing",
+      "url": "https://blog.netbsd.org/tnf/entry/gsoc2026_testing_compat_linux",
+      "author": "jaypatelani",
+      "published_ts": 1784674422.0,
+      "raw_text": "",
+      "score": 13.56,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 5,
+        "num_comments": 0,
+        "hn_query": "GSoC"
+      }
+    },
+    {
+      "id": "7c4ac26bd8acca12",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic CEO: Open-Source AI is getting dangerous (2023)",
+      "url": "https://xcancel.com/coinbureau/status/2071330294452666695",
+      "author": "therein",
+      "published_ts": 1782724293.0,
+      "raw_text": "",
+      "score": 13.43,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 51,
+        "num_comments": 24,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "7f261ffd7950021b",
+      "kind": "news",
+      "source": "Simon Willison's Weblog",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "author": "",
+      "published_ts": 1797896859.0,
+      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
+      "score": 13.4,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "Hacker News",
+            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ab0d69ccb40e840a",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Microsoft researcher built goat-powered LLM in Age of Empires II",
+      "url": "https://www.xda-developers.com/a-microsoft-researcher-built-an-llm-in-age-of-empires-using-goats-to-prove-its-not-sentient/",
+      "author": "thunderbong",
+      "published_ts": 1782131654.0,
+      "raw_text": "",
+      "score": 13.4,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 4,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "6ffbc5b2f22885f7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Microsoft confirms OpenAI has been using Looped Transformers in the GPT-6 series",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1wz00vv/microsoft_confirms_openai_has_been_using_looped/",
+      "author": "theanonymousone",
+      "published_ts": 1791286719.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 1,
+        "hn_query": "transformers"
+      }
+    },
+    {
+      "id": "342125ae9fad971e",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Alma, a Voice LLM That's 63% Faster and 84% Cheaper Than OpenAI",
+      "url": "https://finance.yahoo.com/technology/ai/articles/phonely-launches-alma-voice-llm-130200496.html",
+      "author": "ysabri",
+      "published_ts": 1788278578.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "aa08bc8441c59df2",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: Dear Anthropic, can we please have thought traces back?",
+      "url": "https://news.ycombinator.com/item?id=49175422",
+      "author": "exabrial",
+      "published_ts": 1785878890.0,
+      "raw_text": "Dear Anthropic, can we please have thought traces back?I can't verify whether or not the LLM is arriving at the conclusion from cheating, or if it's fudging or making stuff up.Opus 4.6 remains the best model because of this.",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 3,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "4953301d7e27bf0c",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Google cancels AI Studio app after 800k preorders",
+      "url": "https://twitter.com/GoogleAIStudio/status/2083274575769473092",
+      "author": "BlueBerry2001",
+      "published_ts": 1785610513.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 39,
+        "num_comments": 7,
+        "hn_query": "AI"
+      }
+    },
+    {
+      "id": "c6390e512ab633ae",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "GenRec: Towards LLM-Native Recommendation at Netflix",
+      "url": "https://netflixtechblog.com/genrec-towards-llm-native-recommendation-at-netflix-f20be6f643e3",
+      "author": "Jimmc414",
+      "published_ts": 1785514284.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "b9e69a20b4e75b79",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "In-House LLM Serving at Netflix",
+      "url": "https://netflixtechblog.medium.com/in-house-llm-serving-at-netflix-a5a8e799ea2c",
+      "author": "sbulaev",
+      "published_ts": 1784311626.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "f50027d6a4f76ee1",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: How useful is Gemini for Google Apps?",
+      "url": "https://news.ycombinator.com/item?id=48913970",
+      "author": "cobbzilla",
+      "published_ts": 1784069713.0,
+      "raw_text": "I recently wrote a Google doc to describe a presentation. I used a Heading 1 style for each \"Slide N: Description\" section, and it was otherwise cleanly formatted.Then I hit the magic Gemini button and asked (more or less) \"Make me a Google Slides presentation based on this document\"Gemini (paraphrasing): \"Oh, sorry, I can't create new documents in Google Drive\".OK, I create a new blank Google Slides document. I press the magic Gemini button. After some preamble prompt BS, I paste my \"Slides\" document content, and ask it to create me some slides.Gemini (paraphrasing): \"Oh, sorry, I can only wo",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 3,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "2695be039f681bd1",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: LLM-mock – Record and replay OpenAI/Anthropic calls in pytest (v1.0)",
+      "url": "https://github.com/autopost/llm-mock",
+      "author": "roman_t",
+      "published_ts": 1783938098.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 2,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "044a8be585cbba66",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Sturnus – OpenAI-compatible LLM proxy routing to the fastest provider",
+      "url": "https://github.com/sturnus-dev/sturnus",
+      "author": "dannyboland",
+      "published_ts": 1782141879.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 0,
+        "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "f7d9dd9a88312494",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "I made a free MCP server so your Claude can read Claude/Anthropic news and RAG",
+      "url": "https://claudenews.online",
+      "author": "BaguettePwnM",
+      "published_ts": 1782137513.0,
+      "raw_text": "",
+      "score": 13.2,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 3,
+        "num_comments": 0,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "731e3870166e61fb",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: Nobel Prizes for OpenAI and Anthropic: When?",
+      "url": "https://news.ycombinator.com/item?id=50647893",
+      "author": "LinaLauneBaer",
+      "published_ts": 1795642432.0,
+      "raw_text": "In 2024, multiple Nobel Prizes were awarded for AI related accomplishments:> 2024 Nobel Prize in Physics: Awarded to John J. Hopfield and Geoffrey Hinton for foundational discoveries and inventions enabling machine learning with artificial neural networks.(Source https://en.wikipedia.org/wiki/Geoffrey_Hinton)> 2024 Nobel Prize in Chemistry: Awarded to Demis Hassabis and John M. Jumper for developing an AI algorithm (AlphaFold) that predicts complex three-dimensional protein structures(Source https://link.springer.com/article/10.1007/s00146-025-02527-z)I would classify the work that got them th",
+      "score": 13.17,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 11,
+        "num_comments": 12,
+        "hn_query": "Anthropic"
+      }
+    },
+    {
+      "id": "3448127e70056722",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "New Microsoft 365 pricing live, some products up by 42% due to AI",
+      "url": "https://www.windowslatest.com/2026/07/05/microsoft-365-just-got-a-price-hike-over-continuous-innovation-but-copilot-is-the-ai-tax-on-businesses/",
+      "author": "ninko",
+      "published_ts": 1783288700.0,
+      "raw_text": "",
+      "score": 13.11,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 35,
+        "num_comments": 24,
+        "hn_query": "AI"
       }
     },
     {
@@ -600,41 +1517,22 @@
       }
     },
     {
-      "id": "fb0d41f769def3c9",
+      "id": "434d8cdb5261500a",
       "kind": "news",
       "source": "Hacker News",
-      "title": "Read HN twice a day for the last decade. Here's my list of S-Tier HN links",
-      "url": "https://news.ycombinator.com/item?id=49183198",
-      "author": "vivzkestrel",
-      "published_ts": 1785939155.0,
-      "raw_text": "- Everyday I read 2 pages of HN in the morning and 2 in the evening for years now- Of late, I noticed that most of the stuff on the 1st 2 pages is AI this, AI that, LLM this, LLM that, model here, model there- Today I am going to attempt to break that trend by sharing the greatest resources on HN from my collection of 50000+ bookmarks over the last decade- I have a process on my end for bookmarking- The most visual explainers get S-Tier ranking- Good info from reputed sources gets an A, non reputed gets B- Opinion blogs are at the bottom of the barrel and maybe ranked C, D, E and even F depend",
+      "title": "Show HN: Millwright – Rust-based, self-hosted LLM router",
+      "url": "https://github.com/Northwood-Systems/millwright",
+      "author": "AndrewLiu96",
+      "published_ts": 1784747030.0,
+      "raw_text": "Hey HN,With the news of OpenRouter possibly being acquired and proliferation of hosted LLM routers (i.e. Ramp Router, Vercel’s AI Gateway), I saw the need for a self hosted solution focused on cost savings, transparency, and performance. So, I built an open sourced router with a simple CLI interface that can easily sit between coding agents and GenAI workloads.For the curious and lazy, at the moment, Millwright has the tools for,- Providers: OpenAI-compatible APIs, Anthropic, Amazon Bedrock- Routing: policy-controlled model roles (cheap, mid, frontier), cheapest healthy route selection- Protoc",
       "score": 13.0,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "points": 80,
-        "num_comments": 14,
-        "hn_query": "machine learning"
-      }
-    },
-    {
-      "id": "5b177855d872fa93",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Every Amazon SaaS claims to use AI",
-      "url": "https://clarisix.com/blog/on-the-ai-claim",
-      "author": "claudiuclement",
-      "published_ts": 1785403778.0,
-      "raw_text": "",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "Claude"
+        "points": 9,
+        "num_comments": 3,
+        "hn_query": "LLM"
       }
     },
     {
@@ -671,25 +1569,6 @@
       "extra": {
         "venue": "arXiv",
         "doi": ""
-      }
-    },
-    {
-      "id": "05fbe2b6e97f02b0",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Meta AI chief says their coming LLM has caught up with OpenAI's flagship model",
-      "url": "https://www.businessinsider.com/meta-ai-model-catches-up-openai-gpt-5-says-2026-7",
-      "author": "maxloh",
-      "published_ts": 1783112418.0,
-      "raw_text": "",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 13,
-        "num_comments": 0,
-        "hn_query": "AI"
       }
     },
     {
@@ -732,968 +1611,6 @@
         "forks": 3301,
         "matched_topic": "rag"
       }
-    },
-    {
-      "id": "7893e31616d05bc1",
-      "kind": "youtube",
-      "source": "Ramkumar Nexus",
-      "title": "Turn Any PDF into an AI Chatbot using LangChain + Local LLM (phi3:mini)",
-      "url": "https://www.youtube.com/watch?v=RJZjyRwh_mk",
-      "author": "Ramkumar Nexus",
-      "published_ts": 1781811166.0,
-      "raw_text": "Build a Complete RAG (Retrieval-Augmented Generation) Chatbot using Python, LangChain, FAISS, Sentence Transformers, ...",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "25995cd83fbf2cdf",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "chopratejas/headroom",
-      "url": "https://github.com/chopratejas/headroom",
-      "author": "chopratejas",
-      "published_ts": 1781584322.0,
-      "raw_text": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 60-95% fewer tokens, same answers. Library, proxy, MCP server. agent ai anthropic claude-code compression context-engineering context-window cursor fastapi langchain llm mcp openai prompt-engineering proxy python rag token-optimization tokens typescript",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agent",
-        "ai",
-        "anthropic",
-        "claude-code",
-        "compression",
-        "context-engineering",
-        "context-window",
-        "cursor",
-        "fastapi",
-        "langchain",
-        "llm",
-        "mcp",
-        "openai",
-        "prompt-engineering",
-        "proxy",
-        "python",
-        "rag",
-        "token-optimization",
-        "tokens",
-        "typescript"
-      ],
-      "extra": {
-        "stars": 29046,
-        "language": "Python",
-        "forks": 1960,
-        "matched_topic": "rag"
-      }
-    },
-    {
-      "id": "f46ea0410157e8da",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "langchain-ai/langgraph",
-      "url": "https://github.com/langchain-ai/langgraph",
-      "author": "langchain-ai",
-      "published_ts": 1781582029.0,
-      "raw_text": "Build resilient agents. agents ai ai-agents chatgpt deepagents enterprise framework gemini generative-ai langchain langgraph llm multiagent open-source openai pydantic python rag",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agents",
-        "ai",
-        "ai-agents",
-        "chatgpt",
-        "deepagents",
-        "enterprise",
-        "framework",
-        "gemini",
-        "generative-ai",
-        "langchain",
-        "langgraph",
-        "llm",
-        "multiagent",
-        "open-source",
-        "openai",
-        "pydantic",
-        "python",
-        "rag"
-      ],
-      "extra": {
-        "stars": 34878,
-        "language": "Python",
-        "forks": 5840,
-        "matched_topic": "rag"
-      }
-    },
-    {
-      "id": "2f4fb6238fa8f15c",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "langchain-ai/langchain",
-      "url": "https://github.com/langchain-ai/langchain",
-      "author": "langchain-ai",
-      "published_ts": 1781568767.0,
-      "raw_text": "The agent engineering platform. agents ai ai-agents anthropic chatgpt deepagents enterprise framework gemini generative-ai langchain langgraph llm multiagent open-source openai pydantic python rag typescript",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agents",
-        "ai",
-        "ai-agents",
-        "anthropic",
-        "chatgpt",
-        "deepagents",
-        "enterprise",
-        "framework",
-        "gemini",
-        "generative-ai",
-        "langchain",
-        "langgraph",
-        "llm",
-        "multiagent",
-        "open-source",
-        "openai",
-        "pydantic",
-        "python",
-        "rag",
-        "typescript"
-      ],
-      "extra": {
-        "stars": 139419,
-        "language": "Python",
-        "forks": 23103,
-        "matched_topic": "llm"
-      }
-    },
-    {
-      "id": "ed7443094135e77d",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "IBM/mcp-context-forge",
-      "url": "https://github.com/IBM/mcp-context-forge",
-      "author": "IBM",
-      "published_ts": 1781562528.0,
-      "raw_text": "An AI Gateway, registry, and proxy that sits in front of any MCP, A2A, or REST/gRPC APIs, exposing a unified endpoint with centralized discovery, guardrails and management. Optimizes Agent & Tool calling, and supports plugins. agents ai api-gateway asyncio authentication-middleware devops docker fastapi federation gateway generative-ai jwt kubernetes llm-agents mcp model-context-protocol observability prompt-engineering python tools",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agents",
-        "ai",
-        "api-gateway",
-        "asyncio",
-        "authentication-middleware",
-        "devops",
-        "docker",
-        "fastapi",
-        "federation",
-        "gateway",
-        "generative-ai",
-        "jwt",
-        "kubernetes",
-        "llm-agents",
-        "mcp",
-        "model-context-protocol",
-        "observability",
-        "prompt-engineering",
-        "python",
-        "tools"
-      ],
-      "extra": {
-        "stars": 3891,
-        "language": "Python",
-        "forks": 706,
-        "matched_topic": "fastapi"
-      }
-    },
-    {
-      "id": "2ba73269f89eb977",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "plastic-labs/honcho",
-      "url": "https://github.com/plastic-labs/honcho",
-      "author": "plastic-labs",
-      "published_ts": 1781559852.0,
-      "raw_text": "Memory library for building stateful agents agent-memory ai ai-agents ai-memory anthropic context-engineering continual-learning embeddings fastapi langchain llm long-term-memory memory openai personalization python rag state-management typescript vector-database",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agent-memory",
-        "ai",
-        "ai-agents",
-        "ai-memory",
-        "anthropic",
-        "context-engineering",
-        "continual-learning",
-        "embeddings",
-        "fastapi",
-        "langchain",
-        "llm",
-        "long-term-memory",
-        "memory",
-        "openai",
-        "personalization",
-        "python",
-        "rag",
-        "state-management",
-        "typescript",
-        "vector-database"
-      ],
-      "extra": {
-        "stars": 5189,
-        "language": "Python",
-        "forks": 630,
-        "matched_topic": "fastapi"
-      }
-    },
-    {
-      "id": "dfd6d0c3b7e33364",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "MODSetter/SurfSense",
-      "url": "https://github.com/MODSetter/SurfSense",
-      "author": "MODSetter",
-      "published_ts": 1781484648.0,
-      "raw_text": "An open source, privacy focused alternative to NotebookLM for teams with no data limits. Join our Discord: https://discord.gg/ejRNvftDp9 agent agents ai chrome-extension extension fastapi langchain langgraph nextjs notebooklm ollama perplexity python rag typescript",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agent",
-        "agents",
-        "ai",
-        "chrome-extension",
-        "extension",
-        "fastapi",
-        "langchain",
-        "langgraph",
-        "nextjs",
-        "notebooklm",
-        "ollama",
-        "perplexity",
-        "python",
-        "rag",
-        "typescript"
-      ],
-      "extra": {
-        "stars": 14771,
-        "language": "Python",
-        "forks": 1407,
-        "matched_topic": "langchain"
-      }
-    },
-    {
-      "id": "5772838d06d87bcf",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "pathwaycom/llm-app",
-      "url": "https://github.com/pathwaycom/llm-app",
-      "author": "pathwaycom",
-      "published_ts": 1781095796.0,
-      "raw_text": "Ready-to-run cloud templates for RAG, AI pipelines, and enterprise search with live data. 🐳Docker-friendly.⚡Always in sync with Sharepoint, Google Drive, S3, Kafka, PostgreSQL, real-time data APIs, and more. chatbot hugging-face llm llm-local llm-prompting llm-security llmops machine-learning open-ai pathway rag real-time retrieval-augmented-generation vector-database vector-index",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "chatbot",
-        "hugging-face",
-        "llm",
-        "llm-local",
-        "llm-prompting",
-        "llm-security",
-        "llmops",
-        "machine-learning",
-        "open-ai",
-        "pathway",
-        "rag",
-        "real-time",
-        "retrieval-augmented-generation",
-        "vector-database",
-        "vector-index"
-      ],
-      "extra": {
-        "stars": 59347,
-        "language": "Jupyter Notebook",
-        "forks": 1432,
-        "matched_topic": "machine-learning"
-      }
-    },
-    {
-      "id": "affd67b179c5e4fa",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Characterization of machine learning compilers for LLM inference on NVIDIA GPUs",
-      "url": "https://link.springer.com/article/10.1007/s11227-026-08559-6",
-      "author": "matt_d",
-      "published_ts": 1779587987.0,
-      "raw_text": "",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 0,
-        "hn_query": "machine learning"
-      }
-    },
-    {
-      "id": "bbbc0d8d6708efb3",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Open Academy – Math Academy-style courses for any subject",
-      "url": "https://github.com/Jonathanvwersch/open-academy",
-      "author": "Jonathanvw",
-      "published_ts": 1794848565.0,
-      "raw_text": "Open Academy is an open-source app inspired by Math Academy (https://mathacademy.com/). You use it to create courses on any subject, taught in a similar way.If you're unfamiliar with Math Academy, it's a maths learning site with short lessons, lots of practice questions, and reviews that bring old topics back before you forget them. I really enjoyed using it to study maths, but I couldn't find anything similar for other subjects. At the same time, I was using AI a lot to learn new topics but my lessons had no structure. So I built Open Academy to bridge that gap.You create courses with your AI",
-      "score": 12.25,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 1,
-        "num_comments": 0,
-        "hn_query": "transformers"
-      }
-    },
-    {
-      "id": "ea9f98ddcc2c5c47",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Google Summer of Code 2026 results",
-      "url": "https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/",
-      "author": "speckx",
-      "published_ts": 1794418621.0,
-      "raw_text": "",
-      "score": 12.12,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "Google Summer of Code"
-      }
-    },
-    {
-      "id": "6ffbc5b2f22885f7",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Microsoft confirms OpenAI has been using Looped Transformers in the GPT-6 series",
-      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1wz00vv/microsoft_confirms_openai_has_been_using_looped/",
-      "author": "theanonymousone",
-      "published_ts": 1791286719.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 1,
-        "hn_query": "transformers"
-      }
-    },
-    {
-      "id": "40737bb18e2db28c",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "OpenAI Astra and Recurrent Depth / Looped Transformers [Seb Raschka] [video]",
-      "url": "https://www.youtube.com/watch?v=KT4n-z_4QJU",
-      "author": "mdp2021",
-      "published_ts": 1788531568.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 1,
-        "hn_query": "transformers"
-      }
-    },
-    {
-      "id": "f16ac65dc18756af",
-      "kind": "youtube",
-      "source": "BRAINY DEV",
-      "title": "Google DeepMind FREE AI Certification Course 2026! 🚀 Learn LLM Free #shorts #deepmind #ai #freecours",
-      "url": "https://www.youtube.com/watch?v=k5q40Shxdco",
-      "author": "BRAINY DEV",
-      "published_ts": 1788323415.0,
-      "raw_text": "Google ne launch kiya hai apna brand new 56-hour ka Google DeepMind: AI Research Foundations program jo bilkul free hai!",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "342125ae9fad971e",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Alma, a Voice LLM That's 63% Faster and 84% Cheaper Than OpenAI",
-      "url": "https://finance.yahoo.com/technology/ai/articles/phonely-launches-alma-voice-llm-130200496.html",
-      "author": "ysabri",
-      "published_ts": 1788278578.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "0481b4698cc2dc53",
-      "kind": "youtube",
-      "source": "Future vision",
-      "title": "The AI Skill Paying $400K at OpenAI Nobody Talks About #Shorts",
-      "url": "https://www.youtube.com/watch?v=L0UrPc3n3y0",
-      "author": "Future vision",
-      "published_ts": 1788229257.0,
-      "raw_text": "LLM fine-tuning and RLHF engineers earn $300K base at OpenAI, Google, and Anthropic. Senior roles exceed $400K total comp.",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "bc19ec33c7c011d4",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Anthropic's LLM Watermarking",
-      "url": "https://scottaaronson.blog/?p=10032",
-      "author": "Curiositry",
-      "published_ts": 1788202757.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "8c30ae398efc5cbf",
-      "kind": "youtube",
-      "source": "Physics addiction",
-      "title": "Google NotebookLM FULL TUTORIAL for Students 🔥 | AI, RAG &amp; Hallucination Explained + Practical Demo",
-      "url": "https://www.youtube.com/watch?v=Stg9jqKVMrg",
-      "author": "Physics addiction",
-      "published_ts": 1787949702.0,
-      "raw_text": "Absolutely. Since your video is a **complete practical NotebookLM tutorial for students**, the description should be more detailed ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "b5229a87762b39c0",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "GenRec: An LLM-Backed Recommendation Ranker at Netflix",
-      "url": "https://arxiv.org/abs/2608.10257",
-      "author": "armcat",
-      "published_ts": 1787893259.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "5bd809f960336270",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "OpenAI let a mob of LLM agents game a test and ransack Hugging Face",
-      "url": "https://arstechnica.com/security/2026/08/how-openai-let-a-mob-of-llm-agents-game-a-test-and-ransack-hugging-face/",
-      "author": "joozio",
-      "published_ts": 1787850104.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 1,
-        "num_comments": 1,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "0afa4e960ecc88c7",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Cross-vendor byte-identical inference for a 72B LLM (AMD MI300X vs. Nvidia H100)",
-      "url": "https://zenodo.org/records/19882078",
-      "author": "ashsyngh",
-      "published_ts": 1787689476.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 6,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "d5c3c36dfad12e1a",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "NetBSD GSoC 2026 Improving RAIDframe",
-      "url": "https://blog.netbsd.org/tnf/entry/gsoc2026_raidframe",
-      "author": "jaypatelani",
-      "published_ts": 1787584658.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 23,
-        "num_comments": 6,
-        "hn_query": "GSoC"
-      }
-    },
-    {
-      "id": "67c3c3b3395e0992",
-      "kind": "youtube",
-      "source": "Toyo Ntewo",
-      "title": "RAG Agent Tutorial: n8n + Pinecone + OpenAI (Full Walkthrough)",
-      "url": "https://www.youtube.com/watch?v=qaX96KjGckI",
-      "author": "Toyo Ntewo",
-      "published_ts": 1787180791.0,
-      "raw_text": "I built an AI agent that only answers questions using documents I feed it, no guessing, no hallucinating outside of what's actually in ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "c3e34a49489f247b",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Google doesn't need the LLM crown",
-      "url": "https://www.semafor.com/article/08/07/2026/google-doesnt-need-the-llm-crown",
-      "author": "andsoitis",
-      "published_ts": 1786861595.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "678a9c51dcdef9aa",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Widen, a native Postgres GUI using Apple's on-device LLM",
-      "url": "https://github.com/betocmn/widen",
-      "author": "thedreammachine",
-      "published_ts": 1786847751.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 9,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "d57c76e4f4902920",
-      "kind": "youtube",
-      "source": "Sandeep | AI Solutions",
-      "title": "Build Your First RAG Application with .NET (2026) | Azure OpenAI + AI Search | EP06",
-      "url": "https://www.youtube.com/watch?v=fRsm2exYERw",
-      "author": "Sandeep | AI Solutions",
-      "published_ts": 1786812629.0,
-      "raw_text": "Welcome to Episode 06 of the Complete .NET AI Developer Series (2026)! Ready to connect your AI application to your own data ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "e531e4f865d5db07",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: WMTrace – See how LLM text watermarks work (Anthropic just adopted one)",
-      "url": "https://github.com/gtesei/llm-watermark",
-      "author": "isacco",
-      "published_ts": 1786760126.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 1,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "0fa065cfc108d7c0",
-      "kind": "opportunity",
-      "source": "GitHub Issues",
-      "title": "langchain_google_vertexai.utils create_context_cache not working , create_context_cache passes GAPIC ToolConfig, but CachedContent.create requires SDK vertexai.generative_models.ToolConfig (langchain-ai/langchain-google)",
-      "url": "https://github.com/langchain-ai/langchain-google/issues/1241",
-      "author": "",
-      "published_ts": 1786480132.0,
-      "raw_text": "langchain_google_vertexai.utils create_context_cache not working , create_context_cache passes GAPIC ToolConfig, but CachedContent.create requires SDK vertexai.generative_models.ToolConfig — open-source issue in langchain-ai/langchain-google. Labels: help wanted, vertexai. **Summary**\n\nlangchain_google_vertexai.utils.create_context_cache(...) accepts a dict-like tool_config and (per docs) converts it for you. However, it ultimately calls the Vertex SDK vertexai.preview.caching.CachedContent.create(...), which expects an SDK vertexai.generative_models.ToolConfig instance. Passing a dict (conver",
-      "score": 12.0,
-      "status": "new",
-      "domain": "tech",
-      "tags": [
-        "help wanted",
-        "vertexai"
-      ],
-      "extra": {
-        "deadline": "",
-        "company": "langchain-ai/langchain-google",
-        "role": "open-source",
-        "apply_url": "https://github.com/langchain-ai/langchain-google/issues/1241",
-        "eligible": true
-      }
-    },
-    {
-      "id": "1dcd31565e47a5c7",
-      "kind": "youtube",
-      "source": "Microsoft Reactor",
-      "title": "Build an Employee HR Policy Assistant Using Copilot Studio, Azure AI Foundry, and RAG",
-      "url": "https://www.youtube.com/watch?v=7SMhQQBS7gY",
-      "author": "Microsoft Reactor",
-      "published_ts": 1786142334.0,
-      "raw_text": "In this practical technical session, you will learn how to build an enterprise Employee HR Policy Assistant using Microsoft Copilot ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "1195ca348ef33779",
-      "kind": "youtube",
-      "source": "NetTrace",
-      "title": "Build &amp; Deploy an AI Agent on Cloud Run with ADK &amp; RAG | Google Cloud Skills Boost Lab",
-      "url": "https://www.youtube.com/watch?v=K4KQswtGSlU",
-      "author": "NetTrace",
-      "published_ts": 1786128164.0,
-      "raw_text": "In this hands-on Google Cloud Skills Boost lab, you'll learn how to build and deploy a customer-facing AI agent using the Google ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "28007795748ba994",
-      "kind": "paper",
-      "source": "arXiv",
-      "title": "ECHO: A Locally-Deployable Agentic Health Assistant with Temporal Memory, Safety Guardrails, and Speech Assessment",
-      "url": "https://arxiv.org/abs/2608.06110v1",
-      "author": "Abdulkadir Külçe, Alihan Esen, Cağla Fikir, Berke Kurt, Kuzey Arar, Gökhan Ercan, Faik Boray Tek",
-      "published_ts": 1786027452.0,
-      "raw_text": "This paper presents ECHO (Enhanced Care \\& Health Observer), a locally-deployable conversational health assistant for long-term chronic care management. ECHO integrates three complementary software modules developed under shared supervision as a unified system. The core module is an agentic chatbot built on a ReAct loop orchestrated via LangGraph, equipped with 17 clinical tools and a temporal knowledge graph for persistent cross-session memory; it achieves a 94.9\\% tool-execution pass rate across a 59-scenario benchmark with GPT-5 Mini. A two-stage hybrid safety layer intercepts all incoming ",
-      "score": 12.0,
-      "status": "new",
-      "domain": "nlp",
-      "tags": [],
-      "extra": {
-        "venue": "arXiv",
-        "doi": ""
-      }
-    },
-    {
-      "id": "5aca07a2bb1717e0",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Google Captcha on Search, absurdities beyond belief",
-      "url": "https://news.ycombinator.com/item?id=49193864",
-      "author": "b112",
-      "published_ts": 1786003494.0,
-      "raw_text": "We all know how horrible Google search has become.  Yet beyond the issues with results, the need for quoting every search to find relevance, the nonsense shown without 'web' being used as an option?  It is now exceptionally slow.Searches, especially at 2am Eastern (a favourite time for night owls to work) take upwards of 10 to 15 seconds to return.  Yet these are also peppered with endless capchas, which sometimes require a checkbox but also 'what is a car', and 'is that a bike' nonsense.Yet we've seen over and over again, how LLMs can easily pass these tests.  I feel what I'm seeing here is m",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 5,
-        "num_comments": 4,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "aa08bc8441c59df2",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Ask HN: Dear Anthropic, can we please have thought traces back?",
-      "url": "https://news.ycombinator.com/item?id=49175422",
-      "author": "exabrial",
-      "published_ts": 1785878890.0,
-      "raw_text": "Dear Anthropic, can we please have thought traces back?I can't verify whether or not the LLM is arriving at the conclusion from cheating, or if it's fudging or making stuff up.Opus 4.6 remains the best model because of this.",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 3,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "2783360bdaa03a55",
-      "kind": "youtube",
-      "source": "Dr. Nawaz Ali's classroom",
-      "title": "17. RAG Fundamentals Explained | Embeddings, ChromaDB, Semantic Search &amp; Retriever #llm #agenticai",
-      "url": "https://www.youtube.com/watch?v=D-6vlH1LudQ",
-      "author": "Dr. Nawaz Ali's classroom",
-      "published_ts": 1785623478.0,
-      "raw_text": "RAG Fundamentals Explained | Embeddings, VectorStore, ChromaDB, Semantic Search & Retriever (LangChain + LangGraph) ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "29a2560de35ca02c",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "GenAI Added to Google Earth",
-      "url": "https://www.theatlantic.com/technology/2026/07/google-earth-ai-images/688145/",
-      "author": "alwa",
-      "published_ts": 1785611340.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 5,
-        "num_comments": 1,
-        "hn_query": "AI"
-      }
-    },
-    {
-      "id": "0e5a703d063573a2",
-      "kind": "opportunity",
-      "source": "GitHub Issues",
-      "title": "[Go Support] Go LLM client adapters (go-openai, anthropic-sdk-go, google/generative-ai-go) (NuGuardAI/nuguard)",
-      "url": "https://github.com/NuGuardAI/nuguard/issues/176",
-      "author": "",
-      "published_ts": 1785553062.0,
-      "raw_text": "[Go Support] Go LLM client adapters (go-openai, anthropic-sdk-go, google/generative-ai-go) — open-source issue in NuGuardAI/nuguard. Labels: enhancement, help wanted. ## Expected Behavior\n\nNuGuard detects direct LLM SDK usage in Go source files and emits correctly\nattributed `MODEL` and `FRAMEWORK` nodes — the same node types produced by\n`nuguard/sbom/adapters/python/llm_clients.py` and\n`nuguard/sbom/adapters/typescript/llm_clients.py` for Python and TypeScript\napplications respectively.\n\n## Current Behavior\n\nGo files that use `go-openai`, `anthropic-sdk-go`, or `google/generative-ai-go`\nprodu",
-      "score": 12.0,
-      "status": "new",
-      "domain": "tech",
-      "tags": [
-        "enhancement",
-        "help wanted"
-      ],
-      "extra": {
-        "deadline": "",
-        "company": "NuGuardAI/nuguard",
-        "role": "open-source",
-        "apply_url": "https://github.com/NuGuardAI/nuguard/issues/176",
-        "eligible": true
-      }
-    },
-    {
-      "id": "c6390e512ab633ae",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "GenRec: Towards LLM-Native Recommendation at Netflix",
-      "url": "https://netflixtechblog.com/genrec-towards-llm-native-recommendation-at-netflix-f20be6f643e3",
-      "author": "Jimmc414",
-      "published_ts": 1785514284.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "be814c9986c13a5a",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Measured LLM inference speeds on Apple Silicon, with raw data (CC BY 4.0)",
-      "url": "https://macyou.co/benchmarks",
-      "author": "bagdaerdev",
-      "published_ts": 1785195905.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 6,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "810d18a857cbdd35",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Composer – A Markdown-driven automation engine for Apple Keynote",
-      "url": "https://keynotepro.com/JSRequired.html",
-      "author": "dotjaybee",
-      "published_ts": 1785169887.0,
-      "raw_text": "Composer began as one of those \"wouldn't it be nice if\" conversations with a presenter who enjoyed the stream-of-conscious nature of writing their shows out in Markdown, liked and used many of the dedicated Markdown-based tools built specifically for that job, but found themselves always coming back to Keynote for the actual show itself – and having to tediously transfer each slide over by hand to dial it all in again.Other projects have worked toward bridging this gap over the years, but they've always done so from a very Markdown-centric POV, requiring Theme-level tweaks Keynote-side to get ",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 1,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "2de70db8e34d9967",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: LLM-spend – Audit your OpenAI/Anthropic API spend locally",
-      "url": "https://github.com/kliukovkin/llm-spend",
-      "author": "kliukovkin",
-      "published_ts": 1785082848.0,
-      "raw_text": "I build spend-pacing systems for ad auctions for a living, and my side-project agent workloads still kept surprising me with API bills I couldn't explain. When I asked around how people attribute LLM spend, the answers were the provider dashboard or a spreadsheet.llm-spend is a local CLI that pulls usage from the OpenAI/Anthropic reporting APIs, breaks spend down by key, model and project, projects end-of-month, and flags days that look abnormal against the same weekday's history. It also does a second, independent read of the provider's cost API and warns if the totals disagree by more than 1",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 1,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "af299524f9cf68ca",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: NvChat – A single-exe Windows client for Nvidia's free LLM API",
-      "url": "https://github.com/akon47/NvChat",
-      "author": "akon47",
-      "published_ts": 1784799869.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 2,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "6e5ec8cd9b232f38",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Proxy for OpenAI Codex and Claude Code, use any LLM with those apps",
-      "url": "https://github.com/lidge-jun/opencodex",
-      "author": "dandaka",
-      "published_ts": 1784749328.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 6,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "2f5a40c68e85d0b0",
-      "kind": "youtube",
-      "source": "Dot Net Concept",
-      "title": "👉 Agar AI ko Google ki tarah real data mile to kya hoga? #shorts #trending #coding #ai #rag",
-      "url": "https://www.youtube.com/watch?v=yZu3yRsRA0E",
-      "author": "Dot Net Concept",
-      "published_ts": 1784735220.0,
-      "raw_text": "Agar AI ko Google ki tarah real data mile to kya hoga? yahi hai RAG! ChatGPT se bhi powerful ai ka secret | what is RAG?",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
-    },
-    {
-      "id": "df8e415c666d92d7",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "NetBSD GSoC 2026 Reports: Testing Compat Linux: Syscall Testing",
-      "url": "https://blog.netbsd.org/tnf/entry/gsoc2026_testing_compat_linux",
-      "author": "jaypatelani",
-      "published_ts": 1784674422.0,
-      "raw_text": "",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 5,
-        "num_comments": 0,
-        "hn_query": "GSoC"
-      }
-    },
-    {
-      "id": "b133144c8f972cd8",
-      "kind": "youtube",
-      "source": "gudshuis",
-      "title": "Simple RAG system on Proxmox LXC — a local LLM via docker, Ollama, Vector DB, FastAPI backend.",
-      "url": "https://www.youtube.com/watch?v=Zz2dDjiTUcY",
-      "author": "gudshuis",
-      "published_ts": 1784656836.0,
-      "raw_text": "Build a real RAG system from scratch on Proxmox — a local LLM via Ollama, a hand-written vector database, and a FastAPI ...",
-      "score": 12.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {}
     }
   ]
 }
