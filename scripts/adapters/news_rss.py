@@ -160,6 +160,6 @@ class NewsRSSAdapter(SourceAdapter):
                 raw_text=_strip_html(hit.get("story_text") or ""),
                 domain="ai",
                 extra={"points": hit.get("points"), "num_comments": hit.get("num_comments"),
-                       "hn_query": query},
+                       "hn_query": query, "hn_id": object_id},
             ))
         return out

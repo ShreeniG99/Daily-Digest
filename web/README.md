@@ -5,10 +5,12 @@ browser) that reads `items.json` (today's digest + a single to-do) and `week.jso
 (weekly highlights), both produced daily by `scripts/publish.py`.
 
 ## What it does
-- **AI teaching summaries** — every card shows a plain-language, ~1–2 minute summary
-  ("in simple terms") written by Gemini at build time, not the raw abstract.
-- **Full-screen reading view** with the summary front-and-centre + a "why this matters
-  to you" line.
+- **Daily brief** — the day's main signal in two short paragraphs, linked to the items,
+  beside one to-do and how many items were sifted.
+- **Scored sections** — items grouped by kind, each with a 0–10 score given at build
+  time against the rubric in `config/editorial/<kind>.md` (edit those to tune taste).
+- **Full-screen reading view** — a teaching summary written from the full article, plus
+  background, what commenters are saying and something to try, where there is material.
 - **Listen aloud in a warm Indian voice** — narration is pre-baked with edge-tts
   (`en-IN-NeerjaNeural`) and plays as real audio with play/pause/seek; falls back to
   the browser voice if a file is missing.
@@ -18,7 +20,6 @@ browser) that reads `items.json` (today's digest + a single to-do) and `week.jso
 - **GSoC priority** — INCF & DeepChem repos are pinned daily; GSoC news is boosted.
 - **Images** on news/papers/videos/repos where one exists; a missing or failed image
   collapses to a clean **text-only** card (no blank space).
-- **One daily to-do** consolidated from the day's digest.
 - **Save for 30 days** — saved items are snapshotted to `localStorage` (per device) and
   auto-purged after a month.
 - **Share** to WhatsApp (native share sheet on mobile, `wa.me` link elsewhere).

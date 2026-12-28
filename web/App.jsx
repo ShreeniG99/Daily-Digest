@@ -10,10 +10,6 @@ const KINDS = [
   { value: 'opportunity', label: 'Opportunities', icon: 'briefcase' },
 ];
 
-// Today's digest shows items published within this many days; older items still
-// appear in Weekly highlights.
-const TODAY_DAYS = 2;
-
 function useTheme() {
   const [night, setNight] = useState(() => localStorage.getItem('dd-theme') === 'night');
   useEffect(() => {
@@ -70,24 +66,15 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [reading]);
 
-  // Today's feed = only fresh items (older ranked items live in Weekly highlights).
-  // Filtering here keeps the sidebar/kind counts consistent with what's shown.
-  const feed = useMemo(() => {
-    const floor = Date.now() / 1000 - TODAY_DAYS * 86400;
-    return withStatus((data && data.items) || [])
-      .filter((i) => !i.published_ts || i.published_ts >= floor);
-  }, [data, tick]);
+  // publish.py already picks what is current, so everything in items.json is today's.
+  const feed = useMemo(() => withStatus((data && data.items) || []), [data, tick]);
   const savedList = useMemo(() => withStatus(window.DDStore.savedItems()), [tick]);
   const weekList = useMemo(() => withStatus(week || []), [week, tick]);
   const todo = (data && data.todo) || '';
 
   const counts = useMemo(() => {
     const c = { all: feed.length, unread: 0, saved: savedList.length };
-    KINDS.forEach((k) => { if (k.value !== 'all') c[k.value] = 0; });
-    feed.forEach((i) => {
-      c[i.kind] = (c[i.kind] || 0) + 1;
-      if (i.status !== 'read') c.unread++;
-    });
+    feed.forEach((i) => { if (i.status !== 'read') c.unread++; });
     return c;
   }, [feed, savedList]);
 
@@ -131,7 +118,9 @@ function App() {
   if (data === undefined) return <LoadingScreen />;
   if (data.error) return <ErrorScreen night={night} setNight={setNight} />;
 
-  const showTodo = todo && (view === 'all' || view === 'unread') && kind === 'all' && !query.trim();
+  const brief = data.brief || {};
+  const showBrief = view === 'all' && kind === 'all' && !query.trim() && (brief.text || todo);
+  const handlers = { onOpen: openReading, onRead, onSave, onOpenSource };
 
   return (
     <div className="dd-app dd-paper" data-nav={navOpen ? 'open' : 'closed'}>
@@ -141,24 +130,20 @@ function App() {
 
       <div className="dd-frame">
         <div className="dd-scrim" onClick={() => setNavOpen(false)} />
-        <Sidebar kind={kind} setKind={(v) => navTo(() => setKind(v))}
-          view={view} setView={(v) => navTo(() => setView(v))} counts={counts}
+        <Sidebar view={view} setView={(v) => navTo(() => setView(v))} counts={counts}
           onOpenChannels={() => navTo(() => setChannelsOpen(true))}
           onClose={() => setNavOpen(false)} />
 
         <main className="dd-main">
-          <FilterBar kind={kind} setKind={setKind} view={view} counts={counts} visible={visible.length} />
+          <PageHead view={view} generated={data.generated_ts} visible={visible.length} />
+          {showBrief && <Brief brief={brief} todo={todo} stats={data.stats} items={feed} onOpen={openReading} />}
+          <FilterBar kind={kind} setKind={setKind} base={base} />
           {visible.length === 0
             ? <Feed.Empty view={view} />
-            : (
-              <div className="dd-feed">
-                {visible.map((item) => (
-                  <RowCard key={item.id} item={item} nowReading={readingLive && readingLive.id === item.id}
-                    onOpen={openReading} onRead={onRead} onSave={onSave} onOpenSource={onOpenSource} />
-                ))}
-                {showTodo && <TodoCard text={todo} />}
-              </div>
-            )}
+            : KINDS.filter((k) => visible.some((i) => i.kind === k.value)).map((k) => (
+              <Section key={k.value} kind={k.value} label={k.label} icon={k.icon}
+                items={visible.filter((i) => i.kind === k.value)} {...handlers} />
+            ))}
         </main>
       </div>
 
@@ -171,25 +156,6 @@ function App() {
         <window.ChannelsModal onClose={() => setChannelsOpen(false)} />
       )}
     </div>
-  );
-}
-
-/* Single consolidated next-action for the day, shown after the feed. */
-function TodoCard({ text }) {
-  const Line = window.DDLineIcon;
-  return (
-    <section className="dd-todo">
-      <div className="dd-todo__head">
-        <Icon name="sparkles" size={18} />
-        <span className="dd-eyebrow">Today’s to-do</span>
-        <span className="dd-spacer" />
-        <button type="button" className="dd-sharebtn" aria-label="Share to-do" title="Share to-do"
-          onClick={() => window.DDShareText('Today’s to-do — ' + text)}>
-          <Line name="share" size={16} />
-        </button>
-      </div>
-      <p className="dd-todo__body">{text}</p>
-    </section>
   );
 }
 
@@ -243,7 +209,7 @@ function Header({ night, setNight, navOpen, onToggleNav, query, setQuery }) {
   );
 }
 
-function Sidebar({ kind, setKind, view, setView, counts, onOpenChannels, onClose }) {
+function Sidebar({ view, setView, counts, onOpenChannels, onClose }) {
   const Line = window.DDLineIcon;
   return (
     <aside className="dd-sidebar">
@@ -272,18 +238,6 @@ function Sidebar({ kind, setKind, view, setView, counts, onOpenChannels, onClose
           </nav>
         </div>
         <div className="dd-side-group">
-          <div className="dd-side-group__h">Kind</div>
-          <nav className="dd-nav">
-            {KINDS.map((k) => (
-              <button key={k.value} className="dd-nav__item" aria-current={kind === k.value}
-                onClick={() => setKind(k.value)}>
-                <Icon name={k.icon || 'sparkles'} size={17} /> {k.label}
-                {k.value !== 'all' && <span className="dd-nav__count">{counts[k.value] || 0}</span>}
-              </button>
-            ))}
-          </nav>
-        </div>
-        <div className="dd-side-group">
           <div className="dd-side-group__h">Manage</div>
           <nav className="dd-nav">
             <button className="dd-nav__item" onClick={onOpenChannels}>
@@ -291,35 +245,33 @@ function Sidebar({ kind, setKind, view, setView, counts, onOpenChannels, onClose
             </button>
           </nav>
         </div>
-        <div className="dd-side-group">
-          <div className="dd-side-group__h">Tuned for</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', padding: '0 12px' }}>
-            {['ai', 'tech', 'fintech', 'healthtech', 'agrotech'].map((d) => (
-              <Tag key={d} domain={d}>{d}</Tag>
-            ))}
-          </div>
-        </div>
       </div>
     </aside>
   );
 }
 
-function FilterBar({ kind, setKind, view, counts, visible }) {
+function PageHead({ view, generated, visible }) {
   const title = view === 'saved' ? 'Saved'
     : view === 'week' ? 'Weekly highlights'
     : view === 'unread' ? 'Unread'
     : 'Today’s digest';
+  const date = generated && new Date(generated * 1000)
+    .toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+  return (
+    <div className="dd-pagehead">
+      <h1>{title}</h1>
+      <p>{[view !== 'saved' && date, `${visible} item${visible === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}</p>
+    </div>
+  );
+}
+
+/* Kind filter. Counts follow the current view (today, week, saved). */
+function FilterBar({ kind, setKind, base }) {
+  const count = (k) => (k === 'all' ? base.length : base.filter((i) => i.kind === k).length);
   return (
     <div className="dd-filterbar">
-      <div className="dd-pageinfo">
-        <h1>{title}</h1>
-        <span>{visible} item{visible === 1 ? '' : 's'}</span>
-      </div>
-      <div className="dd-head__spacer" />
-      <div className="dd-filterbar__scroll">
-        <SegmentedControl value={kind} onChange={setKind}
-          options={KINDS.map((k) => ({ ...k, count: k.value === 'all' ? counts.all : counts[k.value] }))} />
-      </div>
+      <SegmentedControl value={kind} onChange={setKind}
+        options={KINDS.map((k) => ({ ...k, count: count(k.value) }))} />
     </div>
   );
 }
@@ -336,15 +288,15 @@ Feed.Empty = function ({ view }) {
   return <EmptyState variant="empty" icon={e.icon} title={e.title}>{e.body}</EmptyState>;
 };
 
-let FeatureCard, RowCard, ReadingView;
+let Section, Brief, ReadingView;
 
 function mount() {
   if (window.__ddMounting) return;
   DS = window.DailyDigestDesignSystem_c5ce8c;
-  if (!DS || !window.FeatureCard || !window.ReadingView || !window.ChannelsModal || !window.DDStore) { return setTimeout(mount, 30); }
+  if (!DS || !window.Section || !window.ReadingView || !window.ChannelsModal || !window.DDStore) { return setTimeout(mount, 30); }
   window.__ddMounting = true;
   ({ Icon, Badge, Tag, ItemCard, EmptyState, Button, IconButton, ScoreSignal, SegmentedControl, ThemeToggle } = DS);
-  ({ FeatureCard, RowCard, ReadingView } = window);
+  ({ Section, Brief, ReadingView } = window);
   // Create the React root once per page — guarded on window so a second
   // evaluation of this script (Babel re-run, navigation quirk) can't call
   // createRoot twice on the same container.

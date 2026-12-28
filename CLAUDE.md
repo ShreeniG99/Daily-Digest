@@ -97,6 +97,9 @@ score = 3*tier1_hits + 1*tier2_hits - 2*tier3_hits + recency + source_priority
 - Score alone favours old keyword-heavy items. The daily digest is chosen by
   publish.select_today (freshness window, no repeats, per-source cap), configured in
   the `digest:` block of sources.yaml.
+- At publish time scripts/editor.py (Gemini; consumption, not ingestion) re-scores the
+  shortlist 0-10 against config/editorial/<kind>.md, merges same-story items, reads the
+  full article and writes the sections. Tune taste there, not in code.
 Keep it this simple. Fuzzy dedup / clustering / embeddings are Phase 2 — do not add.
 
 ## Adapters (build in this order)

@@ -47,9 +47,16 @@ function ListenBar({ item }) {
   );
 }
 
+/* Optional sections the editor may write (config/editorial/<kind>.md). */
+const EXTRA_SECTIONS = [
+  ['background', 'Background'],
+  ['discussion', 'What people are saying'],
+  ['try', 'Try this'],
+];
+
 function ReadingView({ item, onClose, onSave, onOpenSource }) {
   const DS = window.DailyDigestDesignSystem_c5ce8c;
-  const { Badge, Tag, ScoreSignal, IconButton, Button } = DS;
+  const { Badge, IconButton, Button } = DS;
   const LineIcon = window.DDLineIcon;
   const relTime = window.ddRelTime;
   const readMins = window.ddReadMins;
@@ -96,7 +103,7 @@ function ReadingView({ item, onClose, onSave, onOpenSource }) {
             <div className="dd-reader__herobody">
               <div className="dd-reader__herotop">
                 <Badge kind={item.kind} solid />
-                {item.domain && <Tag domain={item.domain}>{item.domain}</Tag>}
+                <window.Score item={item} />
               </div>
               <h1 className="dd-reader__title">{item.title}</h1>
             </div>
@@ -115,20 +122,37 @@ function ReadingView({ item, onClose, onSave, onOpenSource }) {
           <ListenBar item={item} />
 
           <div className="dd-reader__content">
-            <span className="dd-eyebrow dd-reader__sumlabel">In simple terms</span>
+            {item.why && <p className="dd-reader__lead">{item.why}</p>}
             <div className="dd-reader__summary">
               {paras.length ? paras.map((p, i) => <p key={i}>{p}</p>) : <p>{summary}</p>}
             </div>
 
-            {item.why && (
-              <div className="dd-reader__why">
-                <span className="dd-eyebrow">Why this matters to you</span>
-                <p>{item.why}</p>
-              </div>
+            {EXTRA_SECTIONS.filter(([key]) => item[key]).map(([key, label]) => (
+              <section key={key} className="dd-reader__sec" data-key={key}>
+                <h2>{label}</h2>
+                <p>{item[key]}</p>
+              </section>
+            ))}
+
+            {(item.also || item.hn_id) && (
+              <section className="dd-reader__sec">
+                <h2>Follow it further</h2>
+                <ul className="dd-reader__links">
+                  {item.hn_id && (
+                    <li><a href={`https://news.ycombinator.com/item?id=${item.hn_id}`} target="_blank" rel="noopener">
+                      Hacker News discussion</a></li>
+                  )}
+                  {(item.also || []).map((a) => (
+                    <li key={a.url}><a href={a.url} target="_blank" rel="noopener">{a.source}</a></li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             <p className="dd-reader__note">
-              This is an AI summary written for you. Open the original to read it in full at the source.
+              {item.summary
+                ? 'Written by AI from the source. Open the original before relying on a detail.'
+                : 'Text from the source.'}
             </p>
 
             <div className="dd-reader__cta">
