@@ -1,14 +1,16 @@
 """Deterministic relevance scoring.
 
     score = 3*tier1_hits + 1*tier2_hits - 2*tier3_hits + recency + source_priority
+            + brand_bonus + engagement + coverage
 
   - keyword hits: count of distinct tier keywords found in title+raw_text.
     Matching is whole-word and case-insensitive so short keywords like "AI" or
     "React" don't match inside unrelated words ("available", "reactor").
   - recency: exp(-age_days / 7)  -> ~1.0 today, ~0.37 a week old.
   - source_priority: optional per-source bump from config (default 0).
-
-Phase 1 keeps this simple; fuzzy dedup / embeddings are Phase 2.
+  - engagement: 2*log10(1 + points) for sources that report points (HN),
+    only if a tier1/tier2 keyword hit: popularity amplifies relevance, never replaces it.
+  - coverage: +1 per other outlet that carried the same story, capped at 3.
 """
 from __future__ import annotations
 
@@ -51,7 +53,12 @@ def score_item(item: Item, cfg: dict, now: float | None = None) -> float:
     priority = cfg.get("source_priority", {}).get(item.source, 0)
     brand = _brand_bonus(item, cfg)
 
-    item.score = 3 * t1 + 1 * t2 - 2 * t3 + _recency(item.published_ts, now) + priority + brand
+    points = (item.extra.get("points") or 0) if t1 + t2 else 0
+    engagement = 2 * math.log10(1 + points)
+    coverage = min(3, len(item.extra.get("also") or []))
+
+    item.score = (3 * t1 + 1 * t2 - 2 * t3 + _recency(item.published_ts, now)
+                  + priority + brand + engagement + coverage)
     return item.score
 
 

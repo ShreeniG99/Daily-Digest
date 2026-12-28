@@ -7,6 +7,25 @@
 #   if one returns nothing, the handle is wrong — fix it here.
 # Lines marked "# verify" are best guesses; confirm before relying on them.
 
+# What the published digest contains and who it is for (scripts/publish.py).
+digest:
+  # Reader context handed to the summarizer — mirrors CLAUDE.md's owner profile.
+  owner: >-
+    The reader is a rising 3rd-year B.Tech AI & Data Science student in India
+    targeting SDE/SWE/AIML/R&D roles. They care about RAG, LLMs, transformers,
+    GenAI, agents, full-stack and MLOps. Voice: calm study partner, plain and
+    teaching-first, lightly warm, no hype, sentence case, address them as 'you'.
+  limits: {news: 10, paper: 6, youtube: 6, repo: 6, opportunity: 6}
+  # Older than this is not "today's digest". Items with a deadline ignore this and
+  # stay eligible until it passes.
+  max_age_days: {news: 3, paper: 7, youtube: 7, repo: 7, opportunity: 30}
+  max_per_source: {news: 6, youtube: 2, opportunity: 2}
+  # GSoC focus (lowercase). pin_orgs: their top repo appears every day.
+  pin_orgs: [incf, deepchem]
+  priority_orgs: [incf, deepchem, scikit-learn, mlpack, nilearn, dipy]
+  priority_keywords: [gsoc, google summer of code]
+  priority_min: {repo: 1, news: 1}     # slots reserved for priority items
+
 keyword_tiers:
   tier1: [RAG, LLM, transformers, GenAI, SLM, VLM, SaaS, FastAPI, React, Kafka,
           Docker, Kubernetes, Terraform, LangChain, LangGraph, full-stack,
@@ -52,9 +71,18 @@ news:
   # Hacker News via the Algolia API (reliable, no URL needed — adapter builds the query)
   hackernews_queries: [AI, LLM, Anthropic, Claude, machine learning, transformers,
                        "Google Summer of Code", GSoC]
+  hackernews_min_points: 20      # skip stories the HN community ignored
+  # Google News search: one line per topic, any subject. Brings in mainstream and
+  # Indian press; the same story from several outlets is merged and ranked up.
+  google_news:
+    language: en
+    country: IN
+    queries: ["LLM OR \"generative AI\"", "Anthropic OR OpenAI OR DeepMind",
+              "AI startup India", "\"Google Summer of Code\""]
   # Blog RSS feeds: a wrong URL fails silently, so these start commented out.
   # Uncomment only after you confirm each one loads in a feed reader.
   rss:
+    - https://simonwillison.net/atom/everything/   # verify — LLM engineering, daily
     # - https://www.anthropic.com/rss.xml          # verify
     # - https://deepmind.google/blog/rss.xml        # verify
     # - https://blog.google/technology/ai/rss/      # verify

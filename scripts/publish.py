@@ -3,8 +3,7 @@
     python -m scripts.publish
 
 Pipeline (deterministic, except one optional Gemini call for teaching content):
-  1. select top-N ranked items per *published* kind (news/paper/youtube/repo only;
-     opportunities/OSS stay private and never leave the local DB)
+  1. select top-N current, not-yet-shown items per kind (sources.yaml `digest:`)
   2. attach a deterministic image URL (scripts.images) where one exists
   3. merge today's items into a rolling 7-day archive (web/data/archive.json)
   4. Gemini (one call): a single daily "to-do" + a 1-line "why it matters" per item;
@@ -19,10 +18,12 @@ from __future__ import annotations
 import json
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 from . import store
 from .images import image_for
+from .run import load_config
 from .schema import Item
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,34 +33,15 @@ ITEMS_JSON = WEB / "items.json"
 WEEK_JSON = WEB / "week.json"
 ARCHIVE_JSON = DATA_DIR / "archive.json"
 
-# Published kinds and how many of each to surface in today's digest.
-PUBLISHED = {"news": 10, "paper": 6, "youtube": 6, "repo": 6, "opportunity": 6}
 ARCHIVE_DAYS = 7
 WEEK_HIGHLIGHTS = 24
 GEMINI_MODEL = "gemini-2.5-flash"
 SUMMARY_BATCH = 6  # items per Gemini summarization call (small = reliable, no truncation)
 
-# GSoC priority — guarantee these surface even when keyword-heavy items outscore them.
-GSOC_ORGS = {"incf", "deepchem", "scikit-learn", "mlpack", "nilearn", "dipy"}
-# Explicitly named must-include orgs: their single top repo is pinned every day.
-MUST_ORGS = ("incf", "deepchem")
-GSOC_KEYWORDS = ("gsoc", "google summer of code")
-# Extra guaranteed slots for *other* GSoC-priority items per kind, on top of the
-# pinned MUST_ORGS; the remaining slots go to the top-scored candidates.
-PRIORITY_MIN = {"repo": 1, "news": 1}
-
 # Fields that are safe to publish (no status/summary/fetched_ts internal state).
 PUBLISH_FIELDS = (
     "id", "kind", "source", "title", "url", "author",
     "published_ts", "raw_text", "tags", "domain", "score",
-)
-
-# Short owner context for the teaching voice — mirrors CLAUDE.md.
-OWNER = (
-    "The reader is a rising 3rd-year B.Tech AI & Data Science student in India "
-    "targeting SDE/SWE/AIML/R&D roles. They care about RAG, LLMs, transformers, "
-    "GenAI, agents, full-stack and MLOps. Voice: calm study partner, plain and "
-    "teaching-first, lightly warm, no hype, sentence case, address them as 'you'."
 )
 
 
@@ -68,6 +50,8 @@ def _to_dict(item: Item) -> dict:
     img = image_for(item)
     if img:
         d["image"] = img
+    if item.extra.get("also"):
+        d["also"] = item.extra["also"]
     # Opportunities carry an apply link / deadline / company the card surfaces.
     if item.kind == "opportunity" and item.extra:
         extra = {k: item.extra.get(k) for k in ("deadline", "company", "role", "apply_url")
@@ -77,47 +61,61 @@ def _to_dict(item: Item) -> dict:
     return d
 
 
-def _is_priority(d: dict) -> bool:
-    """GSoC-priority: owned by a configured GSoC org, or GSoC mentioned in the text."""
-    if (d.get("author") or "").lower() in GSOC_ORGS:
+def _is_priority(d: dict, dcfg: dict) -> bool:
+    """Owned by a configured priority org, or a priority keyword in the text."""
+    if (d.get("author") or "").lower() in dcfg.get("priority_orgs", []):
         return True
     blob = f"{d.get('title', '')} {d.get('raw_text', '')}".lower()
-    return any(k in blob for k in GSOC_KEYWORDS)
+    return any(k in blob for k in dcfg.get("priority_keywords", []))
 
 
-def select_today() -> list[dict]:
-    """Top-N ranked published items per kind, image-attached, score desc overall.
+def _is_current(it: Item, max_age_days: float, now: float) -> bool:
+    """Recent enough to be news today. Items with a deadline store it as
+    published_ts, so for them "current" means it hasn't passed."""
+    if it.extra.get("deadline"):
+        return it.published_ts >= now - 86400  # midnight UTC; keep the closing day
+    return now - max_age_days * 86400 <= it.published_ts <= now + 86400
 
-    Items dated in the future (embargo/placeholder dates some sources carry) are
-    skipped. For kinds in PRIORITY_MIN, a few slots are reserved for GSoC-priority
-    items so INCF/DeepChem (and GSoC news) reliably appear even when keyword-heavy
-    items outscore them; remaining slots go to the highest-scored candidates."""
-    future = time.time() + 86400
+
+def select_today(cfg: dict) -> list[dict]:
+    """Top-N ranked unread items per kind, image-attached, score desc overall.
+
+    Driven by the `digest:` block of sources.yaml. Only current items qualify, and
+    nothing shown on an earlier day of the archive is repeated (a same-day rebuild
+    keeps today's items). Pinned orgs' top repo is exempt from both rules. No source
+    takes more than max_per_source slots unless the kind would otherwise fall short."""
+    dcfg = cfg["digest"]
+    now = time.time()
+    shown = {d["id"] for d in load_archive() if d.get("shown_on", "") < _today()}
     picked: list[dict] = []
-    for kind, n in PUBLISHED.items():
-        # Wide pool so a named-org item (e.g. deepchem) that scores modestly is still
-        # a candidate to pin.
-        cands = [_to_dict(it) for it in store.get_ranked(kind, limit=max(n * 5, 100))
-                 if it.published_ts <= future]
+    for kind, n in dcfg["limits"].items():
+        ranked = store.get_ranked(kind, limit=100_000, status_filter="new")
+        cands = [_to_dict(it) for it in ranked if it.id not in shown
+                 and _is_current(it, dcfg["max_age_days"][kind], now)]
         chosen: list[dict] = []
-        seen: set[str] = set()
 
         def take(d: dict) -> None:
-            if d["id"] not in seen and len(chosen) < n:
+            if d not in chosen and len(chosen) < n:
                 chosen.append(d)
-                seen.add(d["id"])
 
-        # 1. pin the top repo from each explicitly-named org (INCF, DeepChem)
+        # 1. pin the top repo from each explicitly-named org
         if kind == "repo":
-            for org in MUST_ORGS:
-                top = next((d for d in cands if (d.get("author") or "").lower() == org), None)
+            for org in dcfg.get("pin_orgs", []):
+                top = next((it for it in ranked if (it.author or "").lower() == org), None)
                 if top:
-                    take(top)
-        # 2. a few more GSoC-priority items (not already pinned above)
-        extra_prio = [c for c in cands if _is_priority(c) and c["id"] not in seen]
-        for d in extra_prio[:PRIORITY_MIN.get(kind, 0)]:
+                    take(_to_dict(top))
+        # 2. reserved slots for priority items (not already pinned above)
+        prio = [c for c in cands if _is_priority(c, dcfg) and c not in chosen]
+        for d in prio[:dcfg.get("priority_min", {}).get(kind, 0)]:
             take(d)
-        # 3. fill remaining slots by score
+        # 3. fill by score, at most `cap` per source...
+        cap = dcfg.get("max_per_source", {}).get(kind, n)
+        per_source = Counter(d["source"] for d in chosen)
+        for d in cands:
+            if per_source[d["source"]] < cap and d not in chosen:
+                take(d)
+                per_source[d["source"]] += 1
+        # ...then ignore the cap if there are still empty slots
         for d in cands:
             take(d)
         picked.extend(chosen)
@@ -126,6 +124,10 @@ def select_today() -> list[dict]:
 
 
 # ── rolling 7-day archive ───────────────────────────────────────────────────
+def _today() -> str:
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
 def load_archive() -> list[dict]:
     if not ARCHIVE_JSON.exists():
         return []
@@ -137,11 +139,13 @@ def load_archive() -> list[dict]:
 
 def merge_archive(existing: list[dict], today: list[dict]) -> list[dict]:
     """Add today's items, dedup by id (today wins — fresher score/why), drop
-    anything older than ARCHIVE_DAYS."""
-    floor = time.time() - ARCHIVE_DAYS * 86400
+    anything last shown more than ARCHIVE_DAYS ago."""
+    floor = time.strftime("%Y-%m-%d", time.gmtime(time.time() - ARCHIVE_DAYS * 86400))
+    for d in today:
+        d["shown_on"] = _today()
     by_id: dict[str, dict] = {}
     for d in existing + today:
-        if d.get("published_ts", 0) >= floor:
+        if d.get("shown_on", "") >= floor:
             by_id[d["id"]] = d
     return sorted(by_id.values(), key=lambda d: d.get("published_ts", 0), reverse=True)
 
@@ -172,7 +176,7 @@ def _gemini_json(client, prompt: str):
                 model=GEMINI_MODEL, contents=prompt, config=cfg)
             return json.loads(resp.text)
         except Exception as exc:  # network / quota / parse — never abort the build
-            transient = any(s in str(exc) for s in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED"))
+            transient = isinstance(exc, json.JSONDecodeError) or any(s in str(exc) for s in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED"))
             if transient and attempt < 3:
                 wait = 3 * (attempt + 1)
                 print(f"  ~ Gemini transient (attempt {attempt + 1}) — retrying in {wait}s")
@@ -183,7 +187,7 @@ def _gemini_json(client, prompt: str):
     return None
 
 
-def _summarize(client, today: list[dict]) -> int:
+def _summarize(client, today: list[dict], owner: str) -> int:
     """Set a teaching `summary` and one-line `why` on each item via small batched
     calls (small batches avoid giant-JSON truncation). Returns count summarized."""
     got = 0
@@ -191,7 +195,7 @@ def _summarize(client, today: list[dict]) -> int:
         batch = today[i:i + SUMMARY_BATCH]
         payload = [{"id": d["id"], "kind": d["kind"], "title": d["title"],
                     "text": (d.get("raw_text") or "")[:500]} for d in batch]
-        prompt = (f"{OWNER}\n\n{SUMMARY_INSTR}\n\n"
+        prompt = (f"{owner}\n\n{SUMMARY_INSTR}\n\n"
                   f"ITEMS:\n{json.dumps(payload, ensure_ascii=False)}")
         data = _gemini_json(client, prompt) or {}
         for d in batch:
@@ -204,9 +208,9 @@ def _summarize(client, today: list[dict]) -> int:
     return got
 
 
-def _daily_todo(client, today: list[dict]) -> str:
+def _daily_todo(client, today: list[dict], owner: str) -> str:
     digest = [{"id": d["id"], "title": d["title"]} for d in today]
-    prompt = (f"{OWNER}\n\nFrom today's digest titles, return ONLY JSON "
+    prompt = (f"{owner}\n\nFrom today's digest titles, return ONLY JSON "
               '{ "todo": "<one consolidated, concrete next-action for the reader '
               'today, 1-2 sentences>" }.\n\n'
               f"DIGEST:\n{json.dumps(digest, ensure_ascii=False)}")
@@ -214,7 +218,7 @@ def _daily_todo(client, today: list[dict]) -> str:
     return (data.get("todo") or "").strip()
 
 
-def enrich(today: list[dict]) -> str:
+def enrich(today: list[dict], owner: str) -> str:
     """Add a teaching `summary` + one-line `why` to each item (in place) and return a
     single daily to-do. Degrades gracefully if the key is missing or the API fails."""
     import os
@@ -230,8 +234,8 @@ def enrich(today: list[dict]) -> str:
         return ""
 
     client = genai.Client(api_key=key)
-    got = _summarize(client, today)
-    todo = _daily_todo(client, today)
+    got = _summarize(client, today, owner)
+    todo = _daily_todo(client, today, owner)
     print(f"  + enriched: {got}/{len(today)} summaries, to-do {'set' if todo else 'empty'}")
     return todo
 
@@ -254,11 +258,12 @@ def main() -> None:
     store.init_db()
     now = int(time.time())
 
-    today = select_today()
+    cfg = load_config()
+    today = select_today(cfg)
     print(f"[publish] selected {len(today)} items "
           f"({sum('image' in d for d in today)} with images)")
 
-    todo = enrich(today)
+    todo = enrich(today, cfg["digest"]["owner"])
 
     # Neural Indian-voice narration (edge-tts) baked from title + summary. Optional:
     # if edge-tts isn't installed or synthesis fails, ship without audio (the app

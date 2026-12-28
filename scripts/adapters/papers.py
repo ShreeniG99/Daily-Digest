@@ -184,8 +184,7 @@ class PapersAdapter(SourceAdapter):
                 w.get("display_name", ""), _invert_abstract(w.get("abstract_inverted_index")),
                 ", ".join(a["author"]["display_name"] for a in w.get("authorships", [])[:8]
                           if a.get("author")),
-                (w.get("primary_location") or {}).get("source", {}).get("display_name")
-                if w.get("primary_location") else "",
+                ((w.get("primary_location") or {}).get("source") or {}).get("display_name"),
                 doi, doi or w.get("id", ""), _date_to_ts(w.get("publication_date", ""))))
         return out
 
@@ -193,7 +192,7 @@ class PapersAdapter(SourceAdapter):
         key = os.environ.get("S2_API_KEY")  # optional; raises the rate limit
         headers = {"x-api-key": key} if key else None
         try:
-            data = _get(S2_API, {
+            resp = _get(S2_API, {
                 "query": term, "limit": PAGE,
                 "fields": "title,abstract,authors,venue,externalIds,publicationDate,url"},
                 headers=_HEADERS, timeout=30)
@@ -214,7 +213,7 @@ class PapersAdapter(SourceAdapter):
 
     def _europepmc(self, term: str) -> list[dict]:
         try:
-            results = _get(EUROPEPMC_API, {
+            resp = _get(EUROPEPMC_API, {
                 "query": term, "format": "json", "pageSize": PAGE,
                 "resultType": "core", "sort": "P_PDATE_D desc"},
                 headers=_HEADERS, timeout=30)

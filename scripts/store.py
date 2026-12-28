@@ -26,6 +26,7 @@ _KEY_TOKEN_RE = re.compile(r"[A-Z][a-zA-Z]{1,}|[\d][.\d]*[\d]|[a-z]+-[a-z]+")
 _FUZZY_DAYS = 30        # only compare against items ingested in the last N days
 _FUZZY_MIN_WORDS = 5    # skip for very short titles (too many false positives)
 _JACCARD_THRESH = 0.55  # word-overlap: catches same-phrasing near-dups
+_ENTITY_MIN_SHARED = 3  # one shared name ("OpenAI") is not the same story
 _ENTITY_THRESH = 0.65   # key-token overlap: catches "GPT-5.4 released" vs "GPT-5.4 launched"
 
 
@@ -44,19 +45,20 @@ def _entity_overlap(title_a: str, title_b: str) -> float:
     """Overlap of significant tokens: proper nouns, version numbers, hyphenated terms."""
     ta = {t.lower() for t in _KEY_TOKEN_RE.findall(title_a) if len(t) > 1}
     tb = {t.lower() for t in _KEY_TOKEN_RE.findall(title_b) if len(t) > 1}
-    if not ta or not tb:
+    if len(ta & tb) < _ENTITY_MIN_SHARED:
         return 0.0
     return len(ta & tb) / len(ta | tb)
 
 
-def _is_fuzzy_dup(nt: str, raw_title: str, kind: str, conn: sqlite3.Connection) -> bool:
-    """True if a near-duplicate title exists in the DB (last FUZZY_DAYS days).
+def _find_fuzzy_dup(nt: str, raw_title: str, kind: str,
+                    conn: sqlite3.Connection) -> sqlite3.Row | None:
+    """The stored near-duplicate of this title, if any (last FUZZY_DAYS days).
     Two-stage: high word-overlap OR high entity overlap → same story."""
     if len(nt.split()) < _FUZZY_MIN_WORDS:
-        return False
+        return None
     cutoff = time.time() - _FUZZY_DAYS * 86400
     rows = conn.execute(
-        "SELECT norm_title, title FROM items WHERE kind=? AND published_ts>=? AND norm_title!=''",
+        "SELECT * FROM items WHERE kind=? AND published_ts>=? AND norm_title!=''",
         (kind, cutoff),
     ).fetchall()
     for row in rows:
@@ -66,8 +68,18 @@ def _is_fuzzy_dup(nt: str, raw_title: str, kind: str, conn: sqlite3.Connection) 
             continue
         if (_jaccard(nt, existing_nt) >= _JACCARD_THRESH or
                 _entity_overlap(raw_title, existing_raw) >= _ENTITY_THRESH):
-            return True
-    return False
+            return row
+    return None
+
+
+def _record_coverage(row: sqlite3.Row, item: Item, conn: sqlite3.Connection) -> None:
+    """Another outlet carried a stored story: remember it in extra.also."""
+    extra = json.loads(row["extra"] or "{}")
+    also = extra.setdefault("also", [])
+    if item.source in [row["source"]] + [a["source"] for a in also]:
+        return
+    also.append({"source": item.source, "url": item.url})
+    conn.execute("UPDATE items SET extra=? WHERE id=?", (json.dumps(extra), row["id"]))
 
 
 _COLUMNS = [
@@ -150,12 +162,13 @@ def upsert_item(item: Item) -> bool:
     nt = _norm_title(item.title)
     with _connect() as conn:
         # 1. Exact normalized-title dedup (cross-source, same phrasing).
-        if nt and conn.execute(
-            "SELECT 1 FROM items WHERE kind=? AND norm_title=?", (item.kind, nt)
-        ).fetchone():
-            return False
+        dup = conn.execute(
+            "SELECT * FROM items WHERE kind=? AND norm_title=?", (item.kind, nt)
+        ).fetchone() if nt else None
         # 2. Fuzzy dedup (same story, slightly different headline).
-        if _is_fuzzy_dup(nt, item.title, item.kind, conn):
+        dup = dup or _find_fuzzy_dup(nt, item.title, item.kind, conn)
+        if dup:
+            _record_coverage(dup, item, conn)
             return False
         cur = conn.execute(
             f"INSERT OR IGNORE INTO items ({','.join(_COLUMNS)}) "

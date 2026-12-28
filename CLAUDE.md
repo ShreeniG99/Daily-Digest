@@ -88,9 +88,15 @@ get_ranked(kind=None, limit=30), mark(id, status), get_cursor(source)/set_cursor
 
 ## Ranking — scripts/rank.py
 score = 3*tier1_hits + 1*tier2_hits - 2*tier3_hits + recency + source_priority
+        + brand_bonus + engagement + coverage
 - keyword hits: lowercase scan of tiered keyword sets over title+raw_text.
 - recency: exp(-age_days / 7).
+- engagement: 2*log10(1 + HN points), only on items with a keyword hit. coverage: +1 per other outlet carrying the
+  same story (extra.also), max 3.
 - top-K via heapq.nlargest.
+- Score alone favours old keyword-heavy items. The daily digest is chosen by
+  publish.select_today (freshness window, no repeats, per-source cap), configured in
+  the `digest:` block of sources.yaml.
 Keep it this simple. Fuzzy dedup / clustering / embeddings are Phase 2 — do not add.
 
 ## Adapters (build in this order)

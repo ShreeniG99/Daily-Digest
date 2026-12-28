@@ -38,7 +38,10 @@ jobs:
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
         run: python -m scripts.run all
 
+      # Runs even if an adapter crashed: keep what the others fetched. The job still
+      # goes red so the failure is visible.
       - name: Commit updated database
+        if: ${{ !cancelled() }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -151,7 +151,7 @@ function RowCard({ item, onOpen, onRead, onSave, onOpenSource, nowReading }) {
           <button className="dd-row__titlebtn" onClick={() => onOpen(item)}>{item.title}</button>
         </h3>
         <div className="dd-row__meta">
-          <span>{item.source}</span>
+          <span>{item.source}{item.also ? ` + ${item.also.length} more` : ''}</span>
           {item.author && (<><span className="dd-dot" /><span>{item.author}</span></>)}
           {item.published_ts && (<><span className="dd-dot" /><span>{relTime(item.published_ts)}</span></>)}
           <span className="dd-dot" /><span>{readMins(item.summary || item.raw_text)} min</span>
