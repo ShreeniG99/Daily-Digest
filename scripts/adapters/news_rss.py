@@ -4,6 +4,7 @@ Sources come entirely from config:
   news.rss               - blog/news RSS feed URLs
   substacks              - Substack feed URLs (RSS too, listed separately)
   news.hackernews_queries - search terms run against the HN Algolia API
+  news.google_news       - search terms run against Google News RSS (any topic)
 
 A single bad feed or query is logged and skipped; it never aborts the run.
 """
@@ -13,7 +14,7 @@ import html
 import re
 import time
 from calendar import timegm
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 import feedparser
 import requests
@@ -22,6 +23,8 @@ from .base import SourceAdapter
 from ..schema import Item
 
 HN_API = "http://hn.algolia.com/api/v1/search_by_date"
+HN_LOOKBACK = 2 * 86400  # re-check recent stories: points accrue after posting
+GOOGLE_NEWS = "https://news.google.com/rss/search"
 _TAG_RE = re.compile(r"<[^>]+>")
 _UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -78,7 +81,16 @@ class NewsRSSAdapter(SourceAdapter):
             items.extend(self._fetch_feed(url, since_ts, now))
 
         for query in news_cfg.get("hackernews_queries") or []:
-            items.extend(self._fetch_hn(query, since_ts, now))
+            items.extend(self._fetch_hn(
+                query, since_ts, now, news_cfg.get("hackernews_min_points", 0)))
+
+        gn = news_cfg.get("google_news") or {}
+        lang, country = gn.get("language", "en"), gn.get("country", "US")
+        for query in gn.get("queries") or []:
+            url = GOOGLE_NEWS + "?" + urlencode({
+                "q": f"{query} when:2d", "hl": lang, "gl": country,
+                "ceid": f"{country}:{lang}"})
+            items.extend(self._fetch_feed(url, since_ts, now))
 
         return items
 
@@ -103,9 +115,14 @@ class NewsRSSAdapter(SourceAdapter):
             link = entry.get("link", "")
             if not link:
                 continue
+            title, publisher = entry.get("title", "").strip(), source
+            # Google News names the real publisher per entry and appends it to the title.
+            if url.startswith(GOOGLE_NEWS) and entry.get("source"):
+                publisher = entry.source.get("title") or source
+                title = title.removesuffix(f" - {publisher}")
             image = _entry_image(entry)
             out.append(Item(
-                kind="news", source=source, title=entry.get("title", "").strip(),
+                kind="news", source=publisher, title=title,
                 url=link, author=entry.get("author", ""),
                 published_ts=ts, fetched_ts=now,
                 raw_text=_strip_html(entry.get("summary", "")),
@@ -114,11 +131,13 @@ class NewsRSSAdapter(SourceAdapter):
             ))
         return out
 
-    def _fetch_hn(self, query: str, since_ts: float, now: float) -> list[Item]:
+    def _fetch_hn(self, query: str, since_ts: float, now: float,
+                  min_points: int) -> list[Item]:
         out: list[Item] = []
-        params = {"query": query, "tags": "story", "hitsPerPage": 50}
         if since_ts:
-            params["numericFilters"] = f"created_at_i>{int(since_ts)}"
+            since_ts = min(since_ts, now - HN_LOOKBACK)
+        params = {"query": query, "tags": "story", "hitsPerPage": 50}
+        params["numericFilters"] = f"created_at_i>{int(since_ts)},points>={min_points}"
         try:
             resp = requests.get(HN_API, params=params, timeout=20,
                                 headers={"User-Agent": _UA})

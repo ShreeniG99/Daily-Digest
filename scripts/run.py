@@ -11,6 +11,7 @@ import os
 import argparse
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import yaml
@@ -160,14 +161,22 @@ def main() -> None:
         return
 
     targets = KINDS if args.target == "all" else [args.target]
+    failed = []
     for kind in targets:
-        run_kind(kind, cfg, args.since)
+        try:
+            run_kind(kind, cfg, args.since)
+        except Exception:  # one broken source must not cost us the others
+            traceback.print_exc()
+            failed.append(kind)
 
     # Always refresh the JSON export so the web UI stays current.
     export_items()
 
     # Optionally notify the local UI via webhook (only if server is running).
     _notify_local()
+
+    if failed:
+        sys.exit(f"failed adapters: {', '.join(failed)}")
 
 
 def _notify_local() -> None:

@@ -179,6 +179,8 @@ def _parse_devpost_deadline(dates: str) -> float:
     if not dates:
         return 0.0
     end = dates.split(" - ")[-1].strip()
+    if end[:1].isdigit():  # "Nov 23 - 30, 2026": same month, only named once
+        end = f"{dates.split()[0]} {end}"
     try:
         return datetime.strptime(end, "%b %d, %Y").replace(tzinfo=timezone.utc).timestamp()
     except ValueError:

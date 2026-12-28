@@ -11,8 +11,10 @@ via scripts/store.py (`get_ranked`).
 
 ## Choosing what to show
 
-- **Default (today's digest):** call `get_ranked(status_filter='new')` — only items the
-  owner hasn't read yet. After presenting each item, call `store.mark(item.id, 'read')`
+- **Default (today's digest):** call `publish.select_today(run.load_config())` from
+  `scripts` — current, unread items not shown on an earlier day, as dicts. (Plain
+  `get_ranked` spans all history and surfaces months-old items.) If an item has `also`,
+  mention the other outlets that covered it. After presenting each item, call `store.mark(item['id'], 'read')`
   so it never repeats.
 - **Re-read request** ("show me that paper again", "what did we cover on Tuesday"):
   search all statuses — do NOT mark as read again.
