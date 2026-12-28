@@ -1,4 +1,5 @@
 """Offline regression tests: python -m unittest discover tests"""
+import json
 import sys
 import tempfile
 import time
@@ -6,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from scripts import publish, rank, run, store
+from scripts import editor, publish, rank, run, store
 from scripts.adapters import news_rss, papers
 from scripts.adapters.opportunities import _parse_devpost_deadline
 from scripts.schema import Item
@@ -138,6 +139,72 @@ class PipelineTest(unittest.TestCase):
         store.upsert_item(item("quiet", "https://y/q", kind="youtube", source="Quiet", score=1))
         got = [d["source"] for d in publish.select_today(self.cfg)]
         self.assertEqual((got.count("Loud"), got.count("Quiet")), (3, 1))
+
+    # ---- editor
+    def editor(self, *replies):
+        """An Editor whose model returns the given replies in order."""
+        out = [r if isinstance(r, (str, Exception)) else json.dumps(r) for r in replies]
+        client = mock.Mock()
+        client.models.generate_content.side_effect = [
+            r if isinstance(r, Exception) else mock.Mock(text=r) for r in out]
+        p = mock.patch.object(editor.time, "sleep")
+        p.start()
+        self.addCleanup(p.stop)
+        return editor.Editor(client, "owner")
+
+    def test_rubric_score_beats_keywords_and_drops_weak_items(self):
+        self.cfg["digest"]["limits"] = {"news": 3}
+        for i, title in enumerate(["keyword stuffed gossip", "solid engineering story",
+                                   "same engineering story elsewhere"]):
+            store.upsert_item(item(title, f"https://n/{i}", source=f"S{i}", score=9 - i))
+        ed = self.editor({"scores": {"0": {"score": 2}, "1": {"score": 8, "reason": "r"},
+                                     "2": {"score": 7}, "99": {"score": 9}, "x": 1},
+                          "duplicates": [[1, 2], [0, "a"], "junk"]})
+        stats = {}
+        got = publish.select_today(self.cfg, ed, stats)
+        self.assertEqual([d["title"] for d in got], ["solid engineering story"])
+        self.assertEqual([a["source"] for a in got[0]["also"]], ["S2"])
+        self.assertEqual(stats["considered"], 3)
+
+    def test_failed_judging_falls_back_to_keyword_order(self):
+        self.cfg["digest"]["limits"] = {"news": 3}
+        store.upsert_item(item("first story", "https://n/1", score=2))
+        store.upsert_item(item("second story", "https://n/2", score=1))
+        got = publish.select_today(self.cfg, self.editor(*["not json"] * 4))
+        self.assertEqual([d["title"] for d in got], ["first story", "second story"])
+
+    def test_pinned_repo_appears_once_when_judged(self):
+        self.cfg["digest"]["limits"] = {"repo": 3}
+        store.upsert_item(item("INCF/tool", "https://g/1", kind="repo", author="INCF"))
+        got = publish.select_today(self.cfg, self.editor({"scores": {"0": {"score": 1}}}))
+        self.assertEqual([d.get("ai_score") for d in got], [1])
+
+    def test_quota_exhaustion_stops_calling(self):
+        ed = self.editor(*[RuntimeError("429 RESOURCE_EXHAUSTED")] * 4)
+        self.assertIsNone(ed.ask("a"))
+        self.assertIsNone(ed.ask("b"))
+        self.assertEqual(ed.client.models.generate_content.call_count, 4)
+
+    def test_writer_reads_article_and_retries_missing_items(self):
+        a, b = ({"id": x, "kind": "news", "title": x, "source": "S", "url": f"https://n/{x}",
+                 "raw_text": ""} for x in "ab")
+        ed = self.editor({"0": {"summary": "A.", "try": "t", "background": ["bad type"]}},
+                         {"0": {"summary": "B."}})
+        with mock.patch.object(editor, "article_text", return_value="FULL ARTICLE"):
+            self.assertEqual(ed.write([a, b], []), 2)
+        self.assertEqual((a["summary"], a["try"], b["summary"]), ("A.", "t", "B."))
+        self.assertNotIn("background", a)
+        prompt = ed.client.models.generate_content.call_args_list[0].kwargs["contents"]
+        self.assertIn("FULL ARTICLE", prompt)
+
+    def test_brief_links_resolve_to_item_ids(self):
+        ed = self.editor({"headline": "H", "text": "See [x](#0) and [y](#7).", "todo": "T"})
+        out = ed.brief([{"id": "abc", "kind": "news", "title": "t"}])
+        self.assertEqual(out["text"], "See [x](#abc) and y.")
+
+    def test_every_published_kind_has_a_policy(self):
+        for kind in self.cfg["digest"]["limits"]:
+            self.assertTrue(all(editor._policy(kind)), kind)
 
 
 if __name__ == "__main__":

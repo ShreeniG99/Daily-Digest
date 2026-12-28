@@ -22,7 +22,7 @@ import requests
 from .base import SourceAdapter
 from ..schema import Item
 
-HN_API = "http://hn.algolia.com/api/v1/search_by_date"
+HN_API = "https://hn.algolia.com/api/v1/search_by_date"
 HN_LOOKBACK = 2 * 86400  # re-check recent stories: points accrue after posting
 GOOGLE_NEWS = "https://news.google.com/rss/search"
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -160,6 +160,6 @@ class NewsRSSAdapter(SourceAdapter):
                 raw_text=_strip_html(hit.get("story_text") or ""),
                 domain="ai",
                 extra={"points": hit.get("points"), "num_comments": hit.get("num_comments"),
-                       "hn_query": query},
+                       "hn_query": query, "hn_id": object_id},
             ))
         return out

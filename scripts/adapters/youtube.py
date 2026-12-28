@@ -11,6 +11,7 @@ config/sources.yaml (youtube.channels, youtube.search_terms).
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import time
@@ -147,7 +148,8 @@ class YouTubeAdapter(SourceAdapter):
         seen.add(video_id)
         raw = _transcript(video_id) or vid.get("description", "")
         items.append(Item(
-            kind="youtube", source=vid.get("channel", ""), title=vid.get("title", ""),
+            kind="youtube", source=vid.get("channel", ""),
+            title=html.unescape(vid.get("title", "")),  # search.list returns escaped titles
             url=f"https://www.youtube.com/watch?v={video_id}",
             author=vid.get("channel", ""), published_ts=ts or now, fetched_ts=now,
             raw_text=raw, domain="ai",

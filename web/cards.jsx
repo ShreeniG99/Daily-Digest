@@ -127,53 +127,115 @@ function FeatureCard({ item, onOpen, onRead, onSave }) {
   );
 }
 
-/* Full-width scan card: image left (only when present), content right. */
-function RowCard({ item, onOpen, onRead, onSave, onOpenSource, nowReading }) {
-  const DS = window.DailyDigestDesignSystem_c5ce8c;
-  const { Badge, IconButton } = DS;
+/* 0-10 editorial score. The reason is the editor's one-line justification. */
+function Score({ item }) {
+  if (item.ai_score == null) return null;
+  return (
+    <span className="dd-score" data-high={item.ai_score >= 8} title={item.reason || 'Editorial score'}
+      aria-label={`Score ${item.ai_score} out of 10`}>
+      {Number(item.ai_score).toFixed(1).replace(/\.0$/, '')}
+    </span>
+  );
+}
+
+/* One compact line item inside a section panel. */
+function Row({ item, onOpen, onRead, onSave, onOpenSource }) {
+  const { IconButton } = window.DailyDigestDesignSystem_c5ce8c;
   const read = item.status === 'read';
   const saved = item.status === 'saved';
   const [imgOk, setImgOk] = useCardState(!!item.image);
-  const showMedia = !!item.image && imgOk;
+  const text = item.why || item.summary || item.raw_text;
+  const byline = item.kind === 'repo' ? '' : item.author;
+  const due = item.extra && item.extra.deadline;
   return (
-    <article className={`dd-row${showMedia ? '' : ' dd-row--noimg'}${nowReading ? ' dd-row--reading' : ''}`}
-      data-status={item.status}>
-      {showMedia && (
-        <button className="dd-row__media" onClick={() => onOpen(item)} aria-label={`Read: ${item.title}`}>
-          <CoverImage src={item.image} variant="thumb" onFail={() => setImgOk(false)} />
-        </button>
-      )}
+    <article className="dd-row" data-status={item.status}>
       <div className="dd-row__body">
-        <div className="dd-row__top">
-          <Badge kind={item.kind} />
-        </div>
         <h3 className="dd-row__title">
           <button className="dd-row__titlebtn" onClick={() => onOpen(item)}>{item.title}</button>
         </h3>
+        {text && <p className="dd-row__text">{text}</p>}
         <div className="dd-row__meta">
-          <span>{item.source}{item.also ? ` + ${item.also.length} more` : ''}</span>
-          {item.author && (<><span className="dd-dot" /><span>{item.author}</span></>)}
-          {item.published_ts && (<><span className="dd-dot" /><span>{relTime(item.published_ts)}</span></>)}
-          <span className="dd-dot" /><span>{readMins(item.summary || item.raw_text)} min</span>
-          {item.extra && item.extra.deadline && (<><span className="dd-dot" /><span>due {item.extra.deadline}</span></>)}
-        </div>
-        <WhyLine text={item.why} />
-        <div className="dd-row__foot">
-          <span className="dd-spacer" />
-          <ShareButton item={item} />
-          <IconButton icon={read ? 'check-circle' : 'check'} label={read ? 'Read' : 'Mark read'}
-            active={read} accent onClick={() => onRead(item)} />
-          <IconButton icon={saved ? 'bookmark-check' : 'bookmark'} label={saved ? 'Saved' : 'Save'}
-            active={saved} onClick={() => onSave(item)} />
-          <IconButton icon="external-link" label="Open source" onClick={() => onOpenSource(item)} />
+          <span className="dd-row__source">{item.source}</span>
+          {item.also && <span>+ {item.also.length} more</span>}
+          {byline && byline !== item.source && <span className="dd-row__author">{byline}</span>}
+          {due ? <span className="dd-row__due">Due {due}</span> : <span>{relTime(item.published_ts)}</span>}
+          {item.points > 0 && <span>{item.points} points</span>}
+          <span className="dd-row__actions">
+            <IconButton icon={read ? 'check-circle' : 'check'} label={read ? 'Mark unread' : 'Mark read'}
+              active={read} accent onClick={() => onRead(item)} />
+            <IconButton icon={saved ? 'bookmark-check' : 'bookmark'} label={saved ? 'Remove from saved' : 'Save'}
+              active={saved} onClick={() => onSave(item)} />
+            <IconButton icon="external-link" label="Open source" onClick={() => onOpenSource(item)} />
+          </span>
         </div>
       </div>
+      {item.image && imgOk && (
+        <button className="dd-row__media" onClick={() => onOpen(item)} tabIndex={-1} aria-hidden="true">
+          <CoverImage src={item.image} variant="thumb" onFail={() => setImgOk(false)} />
+        </button>
+      )}
+      <Score item={item} />
     </article>
+  );
+}
+
+/* A titled panel holding every item of one kind. */
+function Section({ kind, label, icon, items, ...handlers }) {
+  const { Icon } = window.DailyDigestDesignSystem_c5ce8c;
+  return (
+    <section className="dd-sec" data-kind={kind} aria-label={label}>
+      <header className="dd-sec__head">
+        <Icon name={icon} size={18} /><h2>{label}</h2><span>{items.length}</span>
+      </header>
+      <div className="dd-sec__panel">
+        {items.map((item) => <Row key={item.id} item={item} {...handlers} />)}
+      </div>
+    </section>
+  );
+}
+
+/* The day at a glance: a short linked brief beside the to-do and what was sifted. */
+function Brief({ brief, todo, stats, items, onOpen }) {
+  const byId = Object.fromEntries(items.map((i) => [i.id, i]));
+  const linked = (text) => text.split(/(\[[^\]]+\]\(#\w+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(#(\w+)\)$/);
+    if (!m) return part;
+    const item = byId[m[2]];
+    return item ? <button key={i} className="dd-brief__link" onClick={() => onOpen(item)}>{m[1]}</button> : m[1];
+  });
+  const rows = [
+    ['New items sifted', stats && stats.considered], ['Picked for you', items.length],
+    ['Sources', new Set(items.map((i) => i.source)).size],
+  ].filter(([, n]) => n);
+  return (
+    <section className={`dd-brief${brief.text ? '' : ' dd-brief--slim'}`} aria-label="Today’s brief">
+      {brief.text && (
+        <div className="dd-brief__main">
+          {brief.headline && <h2>{brief.headline}</h2>}
+          {brief.text.split(/\n{2,}/).map((p, i) => <p key={i}>{linked(p)}</p>)}
+        </div>
+      )}
+      <aside className="dd-brief__side">
+        {todo && (
+          <div className="dd-brief__todo">
+            <div className="dd-brief__todohead">
+              <h3>Do this today</h3>
+              <button type="button" className="dd-sharebtn" aria-label="Share to-do" title="Share to-do"
+                onClick={() => window.DDShareText('Today’s to-do — ' + todo)}>
+                <LineIcon name="share" size={15} />
+              </button>
+            </div>
+            <p>{todo}</p>
+          </div>
+        )}
+        <dl>{rows.map(([k, n]) => <div key={k}><dt>{k}</dt><dd>{n}</dd></div>)}</dl>
+      </aside>
+    </section>
   );
 }
 
 Object.assign(window, {
   ddRelTime: relTime, ddReadMins: readMins, ddInitials: initials,
   DD_KIND_META: KIND_META, DDLineIcon: LineIcon,
-  FeatureCard, RowCard,
+  FeatureCard, Section, Brief, Score,
 });

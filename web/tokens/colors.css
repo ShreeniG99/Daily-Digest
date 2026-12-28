@@ -64,16 +64,16 @@
   --text-link:      var(--sienna);
   --text-on-accent: var(--cream-50);
 
-  --surface-page:   var(--cream-200);
-  --surface-card:   var(--cream-100);
-  --surface-raised: var(--cream-50);
-  --surface-sunken: var(--cream-300);
-  --surface-hover:  var(--cream-300);
-  --surface-active: var(--cream-400);
+  --surface-page:   var(--cream-50);
+  --surface-card:   #FFFDF8;
+  --surface-raised: #FFFDF8;
+  --surface-sunken: var(--cream-200);
+  --surface-hover:  var(--cream-200);
+  --surface-active: var(--cream-300);
 
-  --border-hairline: var(--tan-300);
+  --border-hairline: var(--tan-200);
   --border-strong:   var(--tan-400);
-  --border-faint:    var(--tan-200);
+  --border-faint:    var(--cream-200);
 
   --accent:        var(--sienna);
   --accent-hover:  var(--sienna-strong);

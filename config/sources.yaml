@@ -20,6 +20,9 @@ digest:
   # stay eligible until it passes.
   max_age_days: {news: 3, paper: 7, youtube: 7, repo: 7, opportunity: 30}
   max_per_source: {news: 6, youtube: 2, opportunity: 2}
+  # Publishing scores each candidate 0-10 against config/editorial/<kind>.md; below
+  # this it is dropped, even if that leaves the digest shorter.
+  min_ai_score: 5
   # GSoC focus (lowercase). pin_orgs: their top repo appears every day.
   pin_orgs: [incf, deepchem]
   priority_orgs: [incf, deepchem, scikit-learn, mlpack, nilearn, dipy]
