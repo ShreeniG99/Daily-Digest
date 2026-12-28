@@ -197,6 +197,11 @@ class PipelineTest(unittest.TestCase):
         prompt = ed.client.models.generate_content.call_args_list[0].kwargs["contents"]
         self.assertIn("FULL ARTICLE", prompt)
 
+    def test_archive_items_without_shown_on_do_not_crash_the_writer(self):
+        old = {"id": "old", "title": "Nvidia ships Blackwell chips"}
+        got = editor.earlier_coverage({"id": "new", "title": "Nvidia delays Blackwell"}, [old])
+        self.assertEqual(got, [{"shown_on": "", "title": old["title"]}])
+
     def test_brief_links_resolve_to_item_ids(self):
         ed = self.editor({"headline": "H", "text": "See [x](#0) and [y](#7).", "todo": "T"})
         out = ed.brief([{"id": "abc", "kind": "news", "title": "t"}])

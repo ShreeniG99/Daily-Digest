@@ -93,7 +93,7 @@ def earlier_coverage(item: dict, archive: list[dict]) -> list[dict]:
     names = _names(item["title"])
     hits = [(len(names & _names(a["title"])), a) for a in archive if a["id"] != item["id"]]
     hits = sorted((h for h in hits if h[0] >= 2), key=lambda h: h[0], reverse=True)
-    return [{"shown_on": a["shown_on"], "title": a["title"]} for _, a in hits[:2]]
+    return [{"shown_on": a.get("shown_on", ""), "title": a["title"]} for _, a in hits[:2]]
 
 
 # ── the editor ──────────────────────────────────────────────────────────────
