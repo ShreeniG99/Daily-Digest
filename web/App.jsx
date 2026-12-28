@@ -1,5 +1,5 @@
 const { useState, useMemo, useEffect } = React;
-let DS, Icon, Badge, Tag, ItemCard, EmptyState, Button, IconButton, ScoreSignal, SegmentedControl, ThemeToggle;
+let DS, Icon, Badge, Tag, ItemCard, EmptyState, Button, IconButton, ScoreSignal, ThemeToggle;
 
 const KINDS = [
   { value: 'all', label: 'All' },
@@ -19,13 +19,16 @@ function useTheme() {
   return [night, setNight];
 }
 
-// Overlay each item's read/saved status from the client-side store.
+const STALE_AFTER = 36 * 3600;   // seconds; the build runs daily
+
+// Overlay each item's read/saved status and vote from the client-side stores.
 function withStatus(list) {
-  return (list || []).map((i) => ({ ...i, status: window.DDStore.statusOf(i) }));
+  return (list || []).map((i) => ({ ...i, status: window.DDStore.statusOf(i), vote: window.DDVotes.of(i.id) }));
 }
 
 function App() {
   const [data, setData] = useState(undefined);   // undefined=loading; {items,todo} or {error}
+  const [past, setPast] = useState(null);         // {date, ...payload} when browsing an earlier day
   const [week, setWeek] = useState(null);         // lazy-loaded highlights
   const [tick, setTick] = useState(0);            // bump to re-read DDStore
   const bump = () => setTick((t) => t + 1);
@@ -43,6 +46,7 @@ function App() {
       .then((d) => setData(d || { error: 'no data', items: [], todo: '' }))
       .catch((e) => setData({ error: String(e), items: [], todo: '' }));
   }, []);
+  useEffect(() => { window.DDVotes.start(bump); }, []);
   useEffect(() => {
     if (view === 'week' && week === null) window.DD_LOAD_WEEK().then((items) => setWeek(items));
   }, [view, week]);
@@ -67,10 +71,9 @@ function App() {
   }, [reading]);
 
   // publish.py already picks what is current, so everything in items.json is today's.
-  const feed = useMemo(() => withStatus((data && data.items) || []), [data, tick]);
+  const feed = useMemo(() => withStatus(((past || data) && (past || data).items) || []), [data, past, tick]);
   const savedList = useMemo(() => withStatus(window.DDStore.savedItems()), [tick]);
   const weekList = useMemo(() => withStatus(week || []), [week, tick]);
-  const todo = (data && data.todo) || '';
 
   const counts = useMemo(() => {
     const c = { all: feed.length, unread: 0, saved: savedList.length };
@@ -109,18 +112,26 @@ function App() {
     setReading(item);
     bump();
   };
-  const readingLive = reading
-    ? ({ ...reading, status: window.DDStore.statusOf(reading) })
-    : null;
+  const readingLive = reading ? withStatus([reading])[0] : null;
+  const onVote = (item, v) => { window.DDVotes.toggle(item.id, v); bump(); };
 
   const navTo = (fn) => { fn(); if (window.innerWidth < 920) setNavOpen(false); };
 
   if (data === undefined) return <LoadingScreen />;
   if (data.error) return <ErrorScreen night={night} setNight={setNight} />;
 
-  const brief = data.brief || {};
+  // days[0] is today; the arrows step through the kept ones.
+  const days = data.days || [];
+  const at = past ? days.indexOf(past.date) : 0;
+  const goTo = (i) => {
+    if (i <= 0) return setPast(null);
+    window.DD_LOAD_DAY(days[i]).then((d) => { if (d) setPast({ ...d, date: days[i] }); });
+  };
+  const shown = past || data;
+  const brief = shown.brief || {};
+  const todo = shown.todo || '';
   const showBrief = view === 'all' && kind === 'all' && !query.trim() && (brief.text || todo);
-  const handlers = { onOpen: openReading, onRead, onSave, onOpenSource };
+  const handlers = { onOpen: openReading, onRead, onSave, onVote };
 
   return (
     <div className="dd-app dd-paper" data-nav={navOpen ? 'open' : 'closed'}>
@@ -130,26 +141,25 @@ function App() {
 
       <div className="dd-frame">
         <div className="dd-scrim" onClick={() => setNavOpen(false)} />
-        <Sidebar view={view} setView={(v) => navTo(() => setView(v))} counts={counts}
+        <Sidebar view={view} setView={(v) => navTo(() => { setView(v); setPast(null); })} counts={counts}
           onOpenChannels={() => navTo(() => setChannelsOpen(true))}
           onClose={() => setNavOpen(false)} />
 
         <main className="dd-main">
-          <PageHead view={view} generated={data.generated_ts} visible={visible.length} />
-          {showBrief && <Brief brief={brief} todo={todo} stats={data.stats} items={feed} onOpen={openReading} />}
+          <Notices generated={data.generated_ts} />
+          <PageHead view={view} generated={shown.generated_ts} visible={visible.length} past={past}
+            older={days[at + 1] && (() => goTo(at + 1))} newer={past && (() => goTo(at - 1))} />
+          {showBrief && <Brief brief={brief} todo={todo} stats={shown.stats} items={feed} onOpen={openReading} />}
           <FilterBar kind={kind} setKind={setKind} base={base} />
           {visible.length === 0
             ? <Feed.Empty view={view} />
-            : KINDS.filter((k) => visible.some((i) => i.kind === k.value)).map((k) => (
-              <Section key={k.value} kind={k.value} label={k.label} icon={k.icon}
-                items={visible.filter((i) => i.kind === k.value)} {...handlers} />
-            ))}
+            : <RankedList items={visible} {...handlers} />}
         </main>
       </div>
 
       {readingLive && (
         <ReadingView item={readingLive} onClose={() => setReading(null)}
-          onSave={onSave} onOpenSource={onOpenSource} />
+          onSave={onSave} onVote={onVote} onOpenSource={onOpenSource} />
       )}
 
       {channelsOpen && window.ChannelsModal && (
@@ -250,17 +260,48 @@ function Sidebar({ view, setView, counts, onOpenChannels, onClose }) {
   );
 }
 
-function PageHead({ view, generated, visible }) {
+/* Things the reader should know before trusting the page. */
+function Notices({ generated }) {
+  const stale = generated && Date.now() / 1000 - generated > STALE_AFTER;
+  const n = window.DDVotes.unsynced();
+  const why = { nokey: 'they need your sync key', badkey: 'that sync key was not accepted', failed: 'the server could not save them' };
+  return (
+    <>
+      {stale && (
+        <p className="dd-notice" role="status">
+          This digest was built {window.ddRelTime(generated)}. The latest build did not finish; check the
+          repo’s open issues.
+        </p>
+      )}
+      {n > 0 && (
+        <p className="dd-notice" role="status">
+          {n} vote{n > 1 ? 's are' : ' is'} saved on this device but not synced: {why[window.DDVotes.reason()]}.{' '}
+          <button onClick={() => window.DDVotes.connect()}>
+            {window.DDVotes.reason() === 'failed' ? 'Try again' : 'Enter key'}
+          </button>
+        </p>
+      )}
+    </>
+  );
+}
+
+function PageHead({ view, generated, visible, past, older, newer }) {
+  const date = generated && new Date(generated * 1000)
+    .toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
   const title = view === 'saved' ? 'Saved'
     : view === 'week' ? 'Weekly highlights'
     : view === 'unread' ? 'Unread'
-    : 'Today’s digest';
-  const date = generated && new Date(generated * 1000)
-    .toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    : past ? date : 'Today’s digest';
   return (
     <div className="dd-pagehead">
       <h1>{title}</h1>
-      <p>{[view !== 'saved' && date, `${visible} item${visible === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}</p>
+      <p>{[view !== 'saved' && title !== date && date, `${visible} item${visible === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}</p>
+      {view === 'all' && (older || newer) && (
+        <nav aria-label="Days">
+          {older && <button onClick={older}>← Day before</button>}
+          {newer && <button onClick={newer}>Next day →</button>}
+        </nav>
+      )}
     </div>
   );
 }
@@ -270,8 +311,11 @@ function FilterBar({ kind, setKind, base }) {
   const count = (k) => (k === 'all' ? base.length : base.filter((i) => i.kind === k).length);
   return (
     <div className="dd-filterbar">
-      <SegmentedControl value={kind} onChange={setKind}
-        options={KINDS.map((k) => ({ ...k, count: count(k.value) }))} />
+      {KINDS.map((k) => (
+        <button key={k.value} aria-pressed={kind === k.value} onClick={() => setKind(k.value)}>
+          {k.label} {count(k.value)}
+        </button>
+      ))}
     </div>
   );
 }
@@ -279,7 +323,7 @@ function FilterBar({ kind, setKind, base }) {
 function Feed() { return null; }
 Feed.Empty = function ({ view }) {
   const map = {
-    saved: { icon: 'bookmark', title: 'Nothing saved yet', body: 'Tap the bookmark on any card to keep it here for up to a month.' },
+    saved: { icon: 'bookmark', title: 'Nothing saved yet', body: 'Tap Save on any story to keep it here for up to a month.' },
     unread: { icon: 'check-circle', title: 'All caught up', body: 'You’ve read everything in this view. Nicely done.' },
     week: { icon: 'inbox', title: 'No weekly highlights yet', body: 'Highlights build up over the week as the digest runs each day.' },
     all: { icon: 'inbox', title: 'No items here', body: 'Try another kind, or run the pipeline to fetch a fresh digest.' },
@@ -288,15 +332,15 @@ Feed.Empty = function ({ view }) {
   return <EmptyState variant="empty" icon={e.icon} title={e.title}>{e.body}</EmptyState>;
 };
 
-let Section, Brief, ReadingView;
+let RankedList, Brief, ReadingView;
 
 function mount() {
   if (window.__ddMounting) return;
   DS = window.DailyDigestDesignSystem_c5ce8c;
-  if (!DS || !window.Section || !window.ReadingView || !window.ChannelsModal || !window.DDStore) { return setTimeout(mount, 30); }
+  if (!DS || !window.RankedList || !window.ReadingView || !window.ChannelsModal || !window.DDStore) { return setTimeout(mount, 30); }
   window.__ddMounting = true;
-  ({ Icon, Badge, Tag, ItemCard, EmptyState, Button, IconButton, ScoreSignal, SegmentedControl, ThemeToggle } = DS);
-  ({ Section, Brief, ReadingView } = window);
+  ({ Icon, Badge, Tag, ItemCard, EmptyState, Button, IconButton, ScoreSignal, ThemeToggle } = DS);
+  ({ RankedList, Brief, ReadingView } = window);
   // Create the React root once per page — guarded on window so a second
   // evaluation of this script (Babel re-run, navigation quirk) can't call
   // createRoot twice on the same container.

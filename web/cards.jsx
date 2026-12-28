@@ -7,12 +7,26 @@ const { useState: useCardState } = React;
 function relTime(ts) {
   if (!ts) return '';
   const s = Math.max(1, Math.floor(Date.now() / 1000 - ts));
-  const u = [['y', 31536000], ['mo', 2592000], ['w', 604800], ['d', 86400], ['h', 3600], ['m', 60]];
+  const u = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
   for (const [label, secs] of u) {
     const n = Math.floor(s / secs);
-    if (n >= 1) return `${n}${label} ago`;
+    if (n >= 1) return `${n} ${label}${n > 1 ? 's' : ''} ago`;
   }
   return 'just now';
+}
+
+/* When it came out, or when the digest found it if its own date would mislead. */
+function ageText(item) {
+  if (item.found_ts) return `Found ${relTime(item.found_ts)}`;
+  return item.extra && item.extra.deadline ? '' : relTime(item.published_ts);
+}
+
+/* Where a story lives. Aggregator links say nothing, so those show the source. */
+function siteOf(item) {
+  try {
+    const host = new URL(item.url).hostname.replace(/^www\./, '');
+    return /^(news\.google|youtube)\.com$/.test(host) ? item.source : host;
+  } catch (e) { return item.source; }
 }
 
 function readMins(text) {
@@ -30,7 +44,7 @@ const KIND_META = {
   news:        { glyph: 'newspaper', label: 'News',        caption: 'Story image' },
   youtube:     { glyph: 'youtube',   label: 'Video',       caption: 'Video still' },
   paper:       { glyph: 'file-text', label: 'Paper',       caption: 'Figure from paper' },
-  repo:        { glyph: 'github',    label: 'Repository',  caption: 'Project preview' },
+  repo:        { glyph: 'github',    label: 'Repo',        caption: 'Project preview' },
   opportunity: { glyph: 'briefcase', label: 'Opportunity', caption: 'Role preview' },
 };
 
@@ -138,59 +152,60 @@ function Score({ item }) {
   );
 }
 
-/* One compact line item inside a section panel. */
-function Row({ item, onOpen, onRead, onSave, onOpenSource }) {
-  const { IconButton } = window.DailyDigestDesignSystem_c5ce8c;
+/* Up / down vote. The build learns from these (web/votes.js). */
+function Votes({ item, onVote }) {
+  const arrow = (v, label) => (
+    <button type="button" className="dd-vote" data-dir={v} aria-pressed={item.vote === v}
+      aria-label={`${label}: ${item.title}`} title={label} onClick={() => onVote(item, v)}>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 3 14 11.5H2z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+  return <span className="dd-votes">{arrow(1, 'More like this')}{arrow(-1, 'Less like this')}</span>;
+}
+
+/* One line of the ranked list. */
+function Row({ item, rank, onOpen, onRead, onSave, onVote }) {
   const read = item.status === 'read';
   const saved = item.status === 'saved';
-  const [imgOk, setImgOk] = useCardState(!!item.image);
-  const text = item.why || item.summary || item.raw_text;
-  const byline = item.kind === 'repo' ? '' : item.author;
   const due = item.extra && item.extra.deadline;
   return (
-    <article className="dd-row" data-status={item.status}>
+    <li className="dd-row" data-status={item.status}>
+      <span className="dd-row__rank">{rank}</span>
       <div className="dd-row__body">
         <h3 className="dd-row__title">
-          <button className="dd-row__titlebtn" onClick={() => onOpen(item)}>{item.title}</button>
+          {/* A real link, so a new-tab click still goes to the source. */}
+          <a className="dd-row__titlebtn" href={item.url} onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault(); onOpen(item);
+          }}>{item.title}</a>{' '}
+          <span className="dd-row__site">{siteOf(item)}</span>
         </h3>
-        {text && <p className="dd-row__text">{text}</p>}
         <div className="dd-row__meta">
-          <span className="dd-row__source">{item.source}</span>
+          <span className="dd-row__kind" data-kind={item.kind}>{(KIND_META[item.kind] || KIND_META.news).label}</span>
+          <span className="dd-row__age">{ageText(item)}</span>
+          {due && <span className="dd-row__due">Due {due}</span>}
+          {item.points > 0 && (
+            <a href={`https://news.ycombinator.com/item?id=${item.hn_id}`} target="_blank" rel="noopener">
+              {item.points} points on HN</a>
+          )}
           {item.also && <span>+ {item.also.length} more</span>}
-          {byline && byline !== item.source && <span className="dd-row__author">{byline}</span>}
-          {due ? <span className="dd-row__due">Due {due}</span> : <span>{relTime(item.published_ts)}</span>}
-          {item.points > 0 && <span>{item.points} points</span>}
-          <span className="dd-row__actions">
-            <IconButton icon={read ? 'check-circle' : 'check'} label={read ? 'Mark unread' : 'Mark read'}
-              active={read} accent onClick={() => onRead(item)} />
-            <IconButton icon={saved ? 'bookmark-check' : 'bookmark'} label={saved ? 'Remove from saved' : 'Save'}
-              active={saved} onClick={() => onSave(item)} />
-            <IconButton icon="external-link" label="Open source" onClick={() => onOpenSource(item)} />
-          </span>
+          <button onClick={() => onSave(item)}>{saved ? 'Saved' : 'Save'}</button>
+          {!saved && <button className="dd-row__read" onClick={() => onRead(item)}>{read ? 'Mark unread' : 'Mark read'}</button>}
         </div>
       </div>
-      {item.image && imgOk && (
-        <button className="dd-row__media" onClick={() => onOpen(item)} tabIndex={-1} aria-hidden="true">
-          <CoverImage src={item.image} variant="thumb" onFail={() => setImgOk(false)} />
-        </button>
-      )}
+      <Votes item={item} onVote={onVote} />
       <Score item={item} />
-    </article>
+    </li>
   );
 }
 
-/* A titled panel holding every item of one kind. */
-function Section({ kind, label, icon, items, ...handlers }) {
-  const { Icon } = window.DailyDigestDesignSystem_c5ce8c;
+function RankedList({ items, ...handlers }) {
   return (
-    <section className="dd-sec" data-kind={kind} aria-label={label}>
-      <header className="dd-sec__head">
-        <Icon name={icon} size={18} /><h2>{label}</h2><span>{items.length}</span>
-      </header>
-      <div className="dd-sec__panel">
-        {items.map((item) => <Row key={item.id} item={item} {...handlers} />)}
-      </div>
-    </section>
+    <ol className="dd-list">
+      {items.map((item, i) => <Row key={item.id} item={item} rank={i + 1} {...handlers} />)}
+    </ol>
   );
 }
 
@@ -237,5 +252,5 @@ function Brief({ brief, todo, stats, items, onOpen }) {
 Object.assign(window, {
   ddRelTime: relTime, ddReadMins: readMins, ddInitials: initials,
   DD_KIND_META: KIND_META, DDLineIcon: LineIcon,
-  FeatureCard, Section, Brief, Score,
+  FeatureCard, RankedList, Brief, Score, Votes, ddAge: ageText,
 });

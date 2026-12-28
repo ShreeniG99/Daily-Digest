@@ -33,10 +33,13 @@ DATA_DIR = WEB / "data"
 ITEMS_JSON = WEB / "items.json"
 WEEK_JSON = WEB / "week.json"
 ARCHIVE_JSON = DATA_DIR / "archive.json"
+DAYS_DIR = DATA_DIR / "days"          # one permanent file per published day
+VOTES_JSON = ROOT / "config" / "votes.json"  # written by api/votes.js
 
 ARCHIVE_DAYS = 7
 WEEK_HIGHLIGHTS = 24
 POOL = 4  # candidates judged per published slot
+TASTE_VOTES = 25  # latest votes in each direction shown to the editor
 
 # Fields that are safe to publish (no status/summary/fetched_ts internal state).
 PUBLISH_FIELDS = (
@@ -53,6 +56,10 @@ def _to_dict(item: Item) -> dict:
     for key in ("also", "hn_id", "points"):
         if item.extra.get(key):
             d[key] = item.extra[key]
+    # published_ts is the deadline for these, or for repos a push date that goes stale,
+    # so the app shows when the digest first found them instead.
+    if item.kind == "repo" or item.extra.get("deadline"):
+        d["found_ts"] = item.fetched_ts
     # Opportunities carry an apply link / deadline / company the card surfaces.
     if item.kind == "opportunity" and item.extra:
         extra = {k: item.extra.get(k) for k in ("deadline", "company", "role", "apply_url")
@@ -168,6 +175,32 @@ def week_highlights(archive: list[dict]) -> list[dict]:
                   reverse=True)[:WEEK_HIGHLIGHTS]
 
 
+# ── permanent days + taste ──────────────────────────────────────────────────
+def save_day(payload: dict) -> list[str]:
+    """Keep today's digest forever, without audio (only today's MP3s are deployed) or
+    source text that a summary already covers. Returns every kept date, newest first."""
+    items = [{k: v for k, v in d.items() if k != "audio"
+              and not (k == "raw_text" and d.get("summary"))} for d in payload["items"]]
+    write_json(DAYS_DIR / f"{_today()}.json", {**payload, "items": items})
+    return sorted((p.stem for p in DAYS_DIR.glob("*.json")), reverse=True)
+
+
+def load_taste() -> dict:
+    """{"liked": [...], "disliked": [...]}: the owner's latest votes, as titles looked
+    up in the kept days. Empty when nothing was voted on or the file is unreadable."""
+    try:
+        votes = json.loads(VOTES_JSON.read_text(encoding="utf-8"))["votes"]
+        latest = sorted(votes, key=lambda i: votes[i]["ts"], reverse=True)
+        seen = {d["id"]: d for p in sorted(DAYS_DIR.glob("*.json"))
+                for d in json.loads(p.read_text(encoding="utf-8"))["items"]}
+        titles = lambda v: [f"{seen[i]['title']} ({seen[i]['kind']}, {seen[i]['source']})"
+                            for i in latest if votes[i]["v"] == v and i in seen][:TASTE_VOTES]
+        return {k: t for k, t in (("liked", titles(1)), ("disliked", titles(-1))) if t}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"  ~ votes not used ({type(exc).__name__}: {exc})")
+        return {}
+
+
 # ── write ───────────────────────────────────────────────────────────────────
 def write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -188,6 +221,10 @@ def main() -> None:
 
     cfg = load_config()
     editor = open_editor(cfg["digest"]["owner"])
+    if editor:
+        editor.taste = load_taste()
+        print("  + taste: " + (", ".join(f"{len(v)} {k}" for k, v in editor.taste.items())
+                               or "no votes yet"))
     stats: dict = {}
     today = select_today(cfg, editor, stats)
     print(f"[publish] selected {len(today)} items "
@@ -220,8 +257,9 @@ def main() -> None:
     ARCHIVE_JSON.write_text(json.dumps(archive, ensure_ascii=False), encoding="utf-8")
     print(f"  archive now holds {len(archive)} items (<= {ARCHIVE_DAYS}d)")
 
-    write_json(ITEMS_JSON, {"generated_ts": now, "todo": brief.pop("todo", ""),
-                            "brief": brief, "stats": stats, "items": today})
+    payload = {"generated_ts": now, "todo": brief.pop("todo", ""),
+               "brief": brief, "stats": stats, "items": today}
+    write_json(ITEMS_JSON, {**payload, "days": save_day(payload)})
     write_json(WEEK_JSON, {"generated_ts": now, "items": week_highlights(archive)})
     print("[publish] done.")
 

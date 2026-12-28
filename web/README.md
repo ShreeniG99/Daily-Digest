@@ -7,8 +7,14 @@ browser) that reads `items.json` (today's digest + a single to-do) and `week.jso
 ## What it does
 - **Daily brief** — the day's main signal in two short paragraphs, linked to the items,
   beside one to-do and how many items were sifted.
-- **Scored sections** — items grouped by kind, each with a 0–10 score given at build
-  time against the rubric in `config/editorial/<kind>.md` (edit those to tune taste).
+- **Ranked list** — every item in one list with its age, site and a 0–10 score given at
+  build time against the rubric in `config/editorial/<kind>.md` (edit those to tune taste).
+- **Votes** — ▲ more like this, ▼ less like this. Synced to `config/votes.json` through
+  `/api/votes`; the next build scores with your latest votes in view. Unsynced votes wait
+  on the device.
+- **Past days** — every digest is kept in `web/data/days/` and can be paged back to.
+- **Failure alerts** — a failed workflow opens a GitHub issue (closed by the next good
+  run), and the app says so when its digest is more than 36 hours old.
 - **Full-screen reading view** — a teaching summary written from the full article, plus
   background, what commenters are saying and something to try, where there is material.
 - **Listen aloud in a warm Indian voice** — narration is pre-baked with edge-tts
@@ -55,12 +61,14 @@ and deploys the result to Vercel; Vercel also hosts the `/api/channels` function
    - `VERCEL_TOKEN` — Vercel → Account Settings → Tokens.
    - `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` — from step 1.
    - (`GITHUB_TOKEN` is provided automatically.)
-3. **Vercel → Project → Settings → Environment Variables** (for `/api/channels`):
+3. **Vercel → Project → Settings → Environment Variables** (for `/api/channels` and
+   `/api/votes`):
    - `GH_TOKEN` — a fine-grained PAT with **Contents: read/write** on this repo (lets
-     the app commit `config/channels.json`).
+     the app commit `config/channels.json` and `config/votes.json`).
    - `GH_REPO` — `ShreeniG99/Daily-Digest`.
    - `GH_BRANCH` — your deploy branch (e.g. `main`).
-   - `DD_WRITE_KEY` — any secret string; the app must send this to add/remove channels.
+   - `DD_WRITE_KEY` — any secret string; the app must send this to add/remove channels
+     or sync votes.
      Enter the same value once in the app when prompted (stored on your device).
 4. Trigger the workflow once (**Actions → Daily Digest → Run workflow**) to verify, then
    it runs every morning — and again whenever you add a channel in the app.
@@ -69,8 +77,8 @@ and deploys the result to Vercel; Vercel also hosts the `/api/channels` function
 - `_ds_bundle.js` is the design-system component library (the demo app it shipped with
   was removed so it doesn't double-mount).
 - `web/items.json`, `web/week.json`, and `web/audio/` are build artifacts (gitignored);
-  `.vercelignore` re-includes them so they ship in the deploy. Only the rolling
-  `web/data/archive.json` is committed, so weekly highlights persist across runs.
+  `.vercelignore` re-includes them so they ship in the deploy. The rolling
+  `web/data/archive.json` and `web/data/days/` are committed, so they persist across runs.
 - Adding a channel writes to `config/channels.json` (kept separate from the commented
   `sources.yaml` so nothing is clobbered); the YouTube adapter merges both.
 - Bump the `?v=` query on the asset URLs in `index.html` when you change app code, to

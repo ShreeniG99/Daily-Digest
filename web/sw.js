@@ -4,10 +4,10 @@
    always win when the reader is online; the cache is only a fallback for offline
    reading. Everything successfully fetched is cached so a later offline open of
    the app shell + last digest still works. */
-const CACHE = 'dd-cache-v10';
+const CACHE = 'dd-cache-v11';
 const SHELL = [
   './', 'index.html', 'app.css', 'styles.css', 'ds-base.js', '_ds_bundle.js',
-  'share.js', 'saved.js', 'tts.js', 'data.js',
+  'share.js', 'saved.js', 'votes.js', 'tts.js', 'data.js',
   'cards.jsx', 'reading.jsx', 'channels.jsx', 'App.jsx',
   'tokens/fonts.css', 'tokens/colors.css', 'tokens/typography.css',
   'tokens/spacing.css', 'tokens/base.css', 'tokens/components.css',

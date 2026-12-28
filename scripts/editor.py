@@ -101,6 +101,7 @@ class Editor:
     def __init__(self, client, owner: str):
         self.client = client
         self.owner = owner
+        self.taste: dict = {}    # {"liked": [...], "disliked": [...]} titles, newest first
         self.exhausted = False   # quota gone: stop asking, ship what we have
 
     def ask(self, prompt: str) -> dict | None:
@@ -140,8 +141,13 @@ class Editor:
         listing = [{"i": i, "title": d["title"], "source": d["source"],
                     "hn_points": d.get("points"), "deadline": (d.get("extra") or {}).get("deadline"),
                     "text": (d.get("raw_text") or "")[:JUDGE_CHARS]} for i, d in enumerate(cands)]
+        taste = ("This reader's own recent votes, newest first. Learn the pattern behind them "
+                 "(topic, depth, type of story) and move scores by up to 2 points for items "
+                 "that fit it. A vote is about that kind of story, not about every item that "
+                 "shares a word with it.\n"
+                 f"{json.dumps(self.taste, ensure_ascii=False)}\n\n" if self.taste else "")
         data = self.ask(
-            f"Score every item from 0 to 10 for this reader.\n\n{rubric}\n\n"
+            f"Score every item from 0 to 10 for this reader.\n\n{rubric}\n\n{taste}"
             "Also group items that report the exact same event, release or announcement. "
             "Different events about the same product are not duplicates; when unsure, "
             'keep them separate.\n\nReturn ONLY JSON: {"scores": {"<i>": {"score": '

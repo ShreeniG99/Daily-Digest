@@ -54,11 +54,10 @@ const EXTRA_SECTIONS = [
   ['try', 'Try this'],
 ];
 
-function ReadingView({ item, onClose, onSave, onOpenSource }) {
+function ReadingView({ item, onClose, onSave, onVote, onOpenSource }) {
   const DS = window.DailyDigestDesignSystem_c5ce8c;
   const { Badge, IconButton, Button } = DS;
   const LineIcon = window.DDLineIcon;
-  const relTime = window.ddRelTime;
   const readMins = window.ddReadMins;
   const initials = window.ddInitials;
   const saved = item.status === 'saved';
@@ -86,6 +85,7 @@ function ReadingView({ item, onClose, onSave, onOpenSource }) {
             <LineIcon name="arrow-left" size={18} /> Back to digest
           </button>
           <span className="dd-spacer" />
+          <window.Votes item={item} onVote={onVote} />
           <button type="button" className="dd-sharebtn" aria-label="Share" title="Share"
             onClick={() => window.DDShare(item)}>
             <LineIcon name="share" size={17} />
@@ -114,7 +114,7 @@ function ReadingView({ item, onClose, onSave, onOpenSource }) {
               <span className="dd-author__av">{initials(item.author || item.source)}</span>
               <span className="dd-author__name">{item.author || item.source}</span>
             </span>
-            <span className="dd-chip"><LineIcon name="clock" size={14} /> {relTime(item.published_ts)}</span>
+            <span className="dd-chip">{window.ddAge(item)}</span>
             <span className="dd-chip"><LineIcon name="eye" size={14} /> {readMins(summary)} min read</span>
             {deadline && <span className="dd-chip"><LineIcon name="calendar" size={14} /> {deadline}</span>}
           </div>

@@ -30,7 +30,10 @@ class PipelineTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         for target, attr, value in [(store, "DB_PATH", root / "t.db"),
-                                    (publish, "ARCHIVE_JSON", root / "archive.json")]:
+                                    (publish, "ARCHIVE_JSON", root / "archive.json"),
+                                    (publish, "DAYS_DIR", root / "days"),
+                                    (publish, "ROOT", root),
+                                    (publish, "VOTES_JSON", root / "votes.json")]:
             p = mock.patch.object(target, attr, value)
             p.start()
             self.addCleanup(p.stop)
@@ -206,6 +209,40 @@ class PipelineTest(unittest.TestCase):
         ed = self.editor({"headline": "H", "text": "See [x](#0) and [y](#7).", "todo": "T"})
         out = ed.brief([{"id": "abc", "kind": "news", "title": "t"}])
         self.assertEqual(out["text"], "See [x](#abc) and y.")
+
+    # ---- votes, permanent days
+    def test_votes_reach_the_judge_as_titles(self):
+        a, b = item("Liked story", "https://n/1"), item("Disliked story", "https://n/2")
+        publish.save_day({"items": [publish._to_dict(a), publish._to_dict(b)]})
+        publish.VOTES_JSON.write_text(json.dumps({"votes": {
+            a.id: {"v": 1, "ts": 1}, b.id: {"v": -1, "ts": 2}, "0" * 16: {"v": 1, "ts": 3}}}))
+        taste = publish.load_taste()
+        self.assertEqual(taste, {"liked": ["Liked story (news, A)"],
+                                 "disliked": ["Disliked story (news, A)"]})
+        ed = self.editor({"scores": {}})
+        ed.taste = taste
+        ed.judge("news", [publish._to_dict(item("New", "https://n/3"))])
+        self.assertIn("Disliked story", ed.client.models.generate_content.call_args.kwargs["contents"])
+
+    def test_unreadable_votes_do_not_break_the_build(self):
+        self.assertEqual(publish.load_taste(), {})
+        for bad in ("nope", "[]", '{"votes": {"a": 1}}'):
+            publish.VOTES_JSON.write_text(bad)
+            self.assertEqual(publish.load_taste(), {}, bad)
+
+    def test_kept_day_drops_audio_and_covered_source_text(self):
+        full = {"id": "a", "title": "t", "summary": "s", "raw_text": "long", "audio": "x.mp3"}
+        bare = {"id": "b", "title": "t", "raw_text": "only text"}
+        self.assertEqual(publish.save_day({"items": [full, bare]}), [publish._today()])
+        kept = json.loads((publish.DAYS_DIR / f"{publish._today()}.json").read_text())["items"]
+        self.assertEqual(kept, [{"id": "a", "title": "t", "summary": "s"}, bare])
+        self.assertIn("audio", full)
+
+    def test_found_time_replaces_misleading_dates(self):
+        due = item("Hack", "https://h/1", kind="opportunity", extra={"deadline": "2027-01-20"})
+        due.fetched_ts = 123.0
+        self.assertEqual(publish._to_dict(due)["found_ts"], 123.0)
+        self.assertNotIn("found_ts", publish._to_dict(item("N", "https://n/1")))
 
     def test_every_published_kind_has_a_policy(self):
         for kind in self.cfg["digest"]["limits"]:

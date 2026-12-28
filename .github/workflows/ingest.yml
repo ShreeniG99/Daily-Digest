@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write       # needed to commit the DB back
+      issues: write         # failure report
 
     steps:
       - name: Checkout
@@ -51,4 +52,27 @@ jobs:
           [ -f app/frontend/public/items.json ] && git add -f app/frontend/public/items.json
           git diff --staged --quiet && echo "No changes to commit" || \
             git commit -m "chore: daily digest ingest $(date -u '+%Y-%m-%d')"
+          # A vote from the app may have landed on the branch while this ran.
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           git push origin HEAD
+
+      # GitHub emails and notifies the owner about issues; a red run alone went
+      # unnoticed for weeks. One open issue per workflow, closed by the next good run.
+      - name: Report the result
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ github.workflow }} is failing
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(gh issue list --state open --limit 100 --json number,title \
+                --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ "${{ job.status }}" = "success" ]; then
+            [ -z "$n" ] || gh issue close "$n" --comment "Working again: $RUN"
+          elif [ -n "$n" ]; then
+            gh issue comment "$n" --body "Failed again: $RUN"
+          else
+            gh issue create --title "$TITLE" \
+              --body "@${{ github.repository_owner }} today's run failed, so the digest may be stale or incomplete: $RUN"
+          fi
