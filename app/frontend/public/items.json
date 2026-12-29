@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:50:02Z",
+  "generated_at": "2026-12-29T08:07:13Z",
   "count": 80,
   "items": [
     {
@@ -76,7 +76,7 @@
       "author": "pcvarmint",
       "published_ts": 1797816652.0,
       "raw_text": "",
-      "score": 16.86,
+      "score": 16.82,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -129,26 +129,6 @@
         "points": 141,
         "num_comments": 1,
         "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "2439b5d51133b302",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "author": "acossta",
-      "published_ts": 1798378164.0,
-      "raw_text": "",
-      "score": 16.08,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 400,
-        "num_comments": 308,
-        "hn_query": "AI",
-        "hn_id": "51073598"
       }
     },
     {
@@ -210,6 +190,26 @@
       }
     },
     {
+      "id": "2439b5d51133b302",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "author": "acossta",
+      "published_ts": 1798378164.0,
+      "raw_text": "",
+      "score": 15.98,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 400,
+        "num_comments": 308,
+        "hn_query": "AI",
+        "hn_id": "51073598"
+      }
+    },
+    {
       "id": "eac6358bcb59ce20",
       "kind": "news",
       "source": "Hacker News",
@@ -218,7 +218,7 @@
       "author": "zanek",
       "published_ts": 1797813677.0,
       "raw_text": "",
-      "score": 15.91,
+      "score": 15.87,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -238,7 +238,7 @@
       "author": "justanother",
       "published_ts": 1797517876.0,
       "raw_text": "This is something that only 3 or 4 companies did before, because the 8-bit Apple II ROM is expected to handle entry at over 250 addresses, many of which aren't documented or even intended to be used as ROM entry points. The general estimation is that you'd need about a million 1984 dollars, a dozen humans, and two years to get a highly compatible clone. Licensing BASIC from Microsoft (as VTech/Laser did) gave you a leg up on the effort. Fortunately Microsoft 6502 BASIC is MIT-licensed as of 2025, so this effort certainly benefits from it.Anyway, this was about one week of work, with two proper",
-      "score": 15.85,
+      "score": 15.83,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -258,7 +258,7 @@
       "author": "dmitriisn",
       "published_ts": 1798212861.0,
       "raw_text": "Just read through Anthropic’s privacy policyhttps://www.anthropic.com/legal/privacySection 10 says about my inputs and outputs:\nTo improve the Services and conduct research (excluding model training)Section 2 says:\n...to train and improve Anthropic AI models, unless you opt out through your account settings.Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine?That would explain these subsidized $20/$200 subscriptions.",
-      "score": 15.75,
+      "score": 15.68,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -278,7 +278,7 @@
       "author": "bennydog224",
       "published_ts": 1797962400.0,
       "raw_text": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders.“Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security and responsible AI use argument generally made sense.Fast forward nearly 6 years since the founding an",
-      "score": 15.54,
+      "score": 15.49,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -336,7 +336,7 @@
       "author": "nullbio",
       "published_ts": 1797654040.0,
       "raw_text": "",
-      "score": 15.09,
+      "score": 15.06,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -523,7 +523,7 @@
       "author": "tabs_and_coffee",
       "published_ts": 1798127919.0,
       "raw_text": "Forgive my Grug-brained question here but I've been stuck on this the last few days so I'm hoping someone will talk me out of making a foolish spending decision.The setup in the title costs $10,799.00 or you can lease it for $224.16 a month for 36 months. At the end of the lease you can buy the hardware by paying the purchase price + sales tax - lease payments. So effectively it's 36 month 0% financing.Recently there's been a trend of companies (eg. Mount Thor) setting up Apple Silicon cloud infra for agentic tasks. If this trend continues alongside the chip shortages it's likely that these hi",
-      "score": 14.86,
+      "score": 14.79,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -600,7 +600,7 @@
       "author": "yigalirani",
       "published_ts": 1798059510.0,
       "raw_text": "",
-      "score": 14.54,
+      "score": 14.48,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -620,7 +620,7 @@
       "author": "saikatsg",
       "published_ts": 1798220119.0,
       "raw_text": "",
-      "score": 14.51,
+      "score": 14.44,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -648,6 +648,32 @@
         "points": 149,
         "num_comments": 70,
         "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "7f261ffd7950021b",
+      "kind": "news",
+      "source": "Simon Willison's Weblog",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "author": "",
+      "published_ts": 1797896859.0,
+      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
+      "score": 14.35,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "Hacker News",
+            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+          },
+          {
+            "source": "NewsBytes",
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMVh0LTdaNlBrdjJFMjVFbGMtaUNsWnlRSDhwcW9IX1VBTFVKUFkyUDRnUkd2akRla2VjWERhM3ZJWjVqVl9JUmhHRW9SMEstclFwRE9JY1lJV1hfZGVXU3gteEhPZEpGR2VpM3A5WHlnWnQxXzlOQl8wQ3BuUncxTWtPRVpfVXFmNnptclFZeW16d1N6Y3pBWE5HcVNzWi16S1EtRXo5XzV6bm5oaGVNRDRrUQ?oc=5"
+          }
+        ]
       }
     },
     {
@@ -705,26 +731,6 @@
         "points": 3,
         "num_comments": 0,
         "hn_query": "machine learning"
-      }
-    },
-    {
-      "id": "de60e71aa2c6310f",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
-      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
-      "author": "healsdata",
-      "published_ts": 1798429590.0,
-      "raw_text": "",
-      "score": 14.06,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 35,
-        "num_comments": 5,
-        "hn_query": "AI",
-        "hn_id": "51081490"
       }
     },
     {
@@ -998,6 +1004,26 @@
       }
     },
     {
+      "id": "de60e71aa2c6310f",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
+      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
+      "author": "healsdata",
+      "published_ts": 1798429590.0,
+      "raw_text": "",
+      "score": 13.96,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 35,
+        "num_comments": 5,
+        "hn_query": "AI",
+        "hn_id": "51081490"
+      }
+    },
+    {
       "id": "141747f2970e2d41",
       "kind": "news",
       "source": "Hacker News",
@@ -1044,7 +1070,7 @@
       "author": "",
       "published_ts": 1798416000.0,
       "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
-      "score": 13.93,
+      "score": 13.83,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1066,7 +1092,7 @@
       "author": "Bender",
       "published_ts": 1797885349.0,
       "raw_text": "",
-      "score": 13.85,
+      "score": 13.81,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1246,28 +1272,6 @@
         "points": 4,
         "num_comments": 0,
         "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "7f261ffd7950021b",
-      "kind": "news",
-      "source": "Simon Willison's Weblog",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "author": "",
-      "published_ts": 1797896859.0,
-      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
-      "score": 13.39,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "also": [
-          {
-            "source": "Hacker News",
-            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
-          }
-        ]
       }
     },
     {
