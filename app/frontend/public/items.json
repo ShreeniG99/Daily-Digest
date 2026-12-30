@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:07:13Z",
+  "generated_at": "2026-12-30T07:50:21Z",
   "count": 80,
   "items": [
     {
@@ -68,32 +68,6 @@
       "extra": {}
     },
     {
-      "id": "eeec5d9c85561149",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "author": "pcvarmint",
-      "published_ts": 1797816652.0,
-      "raw_text": "",
-      "score": 16.82,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 569,
-        "num_comments": 137,
-        "hn_query": "Anthropic",
-        "hn_id": "50984048",
-        "also": [
-          {
-            "source": "India Today",
-            "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeXNWVmh4V25mNkV2WkxKalFwV0lwNVliaFB3UHJzZVVtLWlGbUVxTUtUX051TW1ZVkk2d18zeXBySEJJVjk0X2FKY3dqcUFmazl1d0dqMEkwVHFVNEM5TWxoNEVFMDRtQW51Sm5VMEFSdVZrdWR5aXZSLTBMTXloUDVHYkRSeGp1cWlsZjFNSEM0QkktbHhtQVdueGh5WGZoZnFES3NNNXNOLVNFZVBOUTdBN0dfY3Njd1VhbXQ2Y2w2MHRfTVNkRHE3VGV3d3BFWUVHWGxhZF9JeWVlbi1XMEs5VTlkb0pqVHUtR3BieGwyd9IB9wFBVV95cUxNa1hLanFMV2x2SW45TFg2OFNGd2JfT2pjZUkwaXU5alp1QktZSXdjbk02WjRkMDM0eC1FTWQ2SkRockh6dHdLdk1YN1dBVVo2NWpXQ0xmMlVRNFZwNDA4TGlEbkU0V0YzYUFrY01QRE1NRlMyNThxdXJKMFFFaVJBNm5DZFNNdGRmNkNoM1NxUi14aUZZTzg4b2xZY25QX3V1ajEybGFZZGVKZ1dhWEM0WThNOUFEb3hQY01MQnJ4U1RUNlFicTNyZ2hIRVRpTy02czNnaTZXVFZqT25RX0NvcVRSdUNSZXVMTUlNTlM1S293Vk5UVjIw?oc=5"
-          }
-        ]
-      }
-    },
-    {
       "id": "fb0d41f769def3c9",
       "kind": "news",
       "source": "Hacker News",
@@ -110,6 +84,32 @@
         "points": 80,
         "num_comments": 14,
         "hn_query": "machine learning"
+      }
+    },
+    {
+      "id": "eeec5d9c85561149",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "author": "pcvarmint",
+      "published_ts": 1797816652.0,
+      "raw_text": "",
+      "score": 16.78,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 569,
+        "num_comments": 137,
+        "hn_query": "Anthropic",
+        "hn_id": "50984048",
+        "also": [
+          {
+            "source": "India Today",
+            "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeXNWVmh4V25mNkV2WkxKalFwV0lwNVliaFB3UHJzZVVtLWlGbUVxTUtUX051TW1ZVkk2d18zeXBySEJJVjk0X2FKY3dqcUFmazl1d0dqMEkwVHFVNEM5TWxoNEVFMDRtQW51Sm5VMEFSdVZrdWR5aXZSLTBMTXloUDVHYkRSeGp1cWlsZjFNSEM0QkktbHhtQVdueGh5WGZoZnFES3NNNXNOLVNFZVBOUTdBN0dfY3Njd1VhbXQ2Y2w2MHRfTVNkRHE3VGV3d3BFWUVHWGxhZF9JeWVlbi1XMEs5VTlkb0pqVHUtR3BieGwyd9IB9wFBVV95cUxNa1hLanFMV2x2SW45TFg2OFNGd2JfT2pjZUkwaXU5alp1QktZSXdjbk02WjRkMDM0eC1FTWQ2SkRockh6dHdLdk1YN1dBVVo2NWpXQ0xmMlVRNFZwNDA4TGlEbkU0V0YzYUFrY01QRE1NRlMyNThxdXJKMFFFaVJBNm5DZFNNdGRmNkNoM1NxUi14aUZZTzg4b2xZY25QX3V1ajEybGFZZGVKZ1dhWEM0WThNOUFEb3hQY01MQnJ4U1RUNlFicTNyZ2hIRVRpTy02czNnaTZXVFZqT25RX0NvcVRSdUNSZXVMTUlNTlM1S293Vk5UVjIw?oc=5"
+          }
+        ]
       }
     },
     {
@@ -198,7 +198,7 @@
       "author": "acossta",
       "published_ts": 1798378164.0,
       "raw_text": "",
-      "score": 15.98,
+      "score": 15.88,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -218,7 +218,7 @@
       "author": "zanek",
       "published_ts": 1797813677.0,
       "raw_text": "",
-      "score": 15.87,
+      "score": 15.83,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -238,7 +238,7 @@
       "author": "justanother",
       "published_ts": 1797517876.0,
       "raw_text": "This is something that only 3 or 4 companies did before, because the 8-bit Apple II ROM is expected to handle entry at over 250 addresses, many of which aren't documented or even intended to be used as ROM entry points. The general estimation is that you'd need about a million 1984 dollars, a dozen humans, and two years to get a highly compatible clone. Licensing BASIC from Microsoft (as VTech/Laser did) gave you a leg up on the effort. Fortunately Microsoft 6502 BASIC is MIT-licensed as of 2025, so this effort certainly benefits from it.Anyway, this was about one week of work, with two proper",
-      "score": 15.83,
+      "score": 15.8,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -258,7 +258,7 @@
       "author": "dmitriisn",
       "published_ts": 1798212861.0,
       "raw_text": "Just read through Anthropic’s privacy policyhttps://www.anthropic.com/legal/privacySection 10 says about my inputs and outputs:\nTo improve the Services and conduct research (excluding model training)Section 2 says:\n...to train and improve Anthropic AI models, unless you opt out through your account settings.Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine?That would explain these subsidized $20/$200 subscriptions.",
-      "score": 15.68,
+      "score": 15.6,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -270,6 +270,26 @@
       }
     },
     {
+      "id": "b1e95f538e73bb64",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Kalino – A 10 MB open-source alternative to OpenAI Skydive",
+      "url": "https://github.com/anycua/kalino",
+      "author": "unikcc",
+      "published_ts": 1798490145.0,
+      "raw_text": "Hi HN, two weeks ago, OpenAI released Skydive. It's really powerful and amazing, I think.\nBut it's also expensive. Even people like my friends with a 500 USD plan cannot use it freely.I tried some open-source alternatives, but found they had different problems, so I decided to develop my own.After several days and nights of development on Kalino, I finished a version I thought was pretty good and chose to release it.To be honest, we don't have a native full-duplex model like Skydive's. So currently, the open-source version mainly depends on screenshots and ASR and other things in the pipeline ",
+      "score": 15.53,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 22,
+        "num_comments": 2,
+        "hn_query": "LLM",
+        "hn_id": "51093831"
+      }
+    },
+    {
       "id": "7b480c91428fe5a7",
       "kind": "news",
       "source": "Hacker News",
@@ -278,7 +298,7 @@
       "author": "bennydog224",
       "published_ts": 1797962400.0,
       "raw_text": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders.“Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security and responsible AI use argument generally made sense.Fast forward nearly 6 years since the founding an",
-      "score": 15.49,
+      "score": 15.44,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -298,7 +318,7 @@
       "author": "weli",
       "published_ts": 1795538744.0,
       "raw_text": "Basically the title.Anthropic is accusing me and my company of using their API for distillation. We are not. We do not train our own models.Our only usage which I think could get us flagged is automated regression benchmarks whenever we change some AI settings. But this is not against their policy?Now I've got 24h to prove we didn't.Has anyone dealt with this too? How can you prove that you are not distilling Anthropic models without breaking your user's privacy?",
-      "score": 15.32,
+      "score": 15.31,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -336,7 +356,7 @@
       "author": "nullbio",
       "published_ts": 1797654040.0,
       "raw_text": "",
-      "score": 15.06,
+      "score": 15.03,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -515,26 +535,6 @@
       }
     },
     {
-      "id": "d2d3b7129bf97ec3",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-      "url": "https://news.ycombinator.com/item?id=51039208",
-      "author": "tabs_and_coffee",
-      "published_ts": 1798127919.0,
-      "raw_text": "Forgive my Grug-brained question here but I've been stuck on this the last few days so I'm hoping someone will talk me out of making a foolish spending decision.The setup in the title costs $10,799.00 or you can lease it for $224.16 a month for 36 months. At the end of the lease you can buy the hardware by paying the purchase price + sales tax - lease payments. So effectively it's 36 month 0% financing.Recently there's been a trend of companies (eg. Mount Thor) setting up Apple Silicon cloud infra for agentic tasks. If this trend continues alongside the chip shortages it's likely that these hi",
-      "score": 14.79,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 137,
-        "num_comments": 131,
-        "hn_query": "machine learning",
-        "hn_id": "51039208"
-      }
-    },
-    {
       "id": "d5c3c36dfad12e1a",
       "kind": "news",
       "source": "Hacker News",
@@ -573,6 +573,26 @@
       }
     },
     {
+      "id": "d2d3b7129bf97ec3",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+      "url": "https://news.ycombinator.com/item?id=51039208",
+      "author": "tabs_and_coffee",
+      "published_ts": 1798127919.0,
+      "raw_text": "Forgive my Grug-brained question here but I've been stuck on this the last few days so I'm hoping someone will talk me out of making a foolish spending decision.The setup in the title costs $10,799.00 or you can lease it for $224.16 a month for 36 months. At the end of the lease you can buy the hardware by paying the purchase price + sales tax - lease payments. So effectively it's 36 month 0% financing.Recently there's been a trend of companies (eg. Mount Thor) setting up Apple Silicon cloud infra for agentic tasks. If this trend continues alongside the chip shortages it's likely that these hi",
+      "score": 14.73,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 137,
+        "num_comments": 131,
+        "hn_query": "machine learning",
+        "hn_id": "51039208"
+      }
+    },
+    {
       "id": "aa4cabaac4db0998",
       "kind": "news",
       "source": "Hacker News",
@@ -592,6 +612,26 @@
       }
     },
     {
+      "id": "123f8b6c96a2cf3a",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
+      "url": "https://news.ycombinator.com/item?id=51109643",
+      "author": "stefap2",
+      "published_ts": 1798576852.0,
+      "raw_text": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship.* Time to DeClaude* Unauthorized exfiltration from a testing environment — Google* Check if Claude Desktop's hidden device check ran on your computer* Removing a fraud prevention test from Claude* I'm starting to feel like I need a lawyer present when talking to Claude* OpenRouter for Uncensored Models* Sony updates PlayStation privacy policy with AI rules users can't opt out of* Anthropic removes Claud",
+      "score": 14.48,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 58,
+        "num_comments": 37,
+        "hn_query": "AI",
+        "hn_id": "51109643"
+      }
+    },
+    {
       "id": "ed787b9694994ef7",
       "kind": "news",
       "source": "Hacker News",
@@ -600,7 +640,7 @@
       "author": "yigalirani",
       "published_ts": 1798059510.0,
       "raw_text": "",
-      "score": 14.48,
+      "score": 14.42,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -620,7 +660,7 @@
       "author": "saikatsg",
       "published_ts": 1798220119.0,
       "raw_text": "",
-      "score": 14.44,
+      "score": 14.36,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -651,32 +691,6 @@
       }
     },
     {
-      "id": "7f261ffd7950021b",
-      "kind": "news",
-      "source": "Simon Willison's Weblog",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "author": "",
-      "published_ts": 1797896859.0,
-      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
-      "score": 14.35,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "also": [
-          {
-            "source": "Hacker News",
-            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
-          },
-          {
-            "source": "NewsBytes",
-            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMVh0LTdaNlBrdjJFMjVFbGMtaUNsWnlRSDhwcW9IX1VBTFVKUFkyUDRnUkd2akRla2VjWERhM3ZJWjVqVl9JUmhHRW9SMEstclFwRE9JY1lJV1hfZGVXU3gteEhPZEpGR2VpM3A5WHlnWnQxXzlOQl8wQ3BuUncxTWtPRVpfVXFmNnptclFZeW16d1N6Y3pBWE5HcVNzWi16S1EtRXo5XzV6bm5oaGVNRDRrUQ?oc=5"
-          }
-        ]
-      }
-    },
-    {
       "id": "251429abaedecec5",
       "kind": "news",
       "source": "Hacker News",
@@ -693,6 +707,32 @@
         "points": 141,
         "num_comments": 57,
         "hn_query": "AI"
+      }
+    },
+    {
+      "id": "7f261ffd7950021b",
+      "kind": "news",
+      "source": "Simon Willison's Weblog",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "author": "",
+      "published_ts": 1797896859.0,
+      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
+      "score": 14.3,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "Hacker News",
+            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+          },
+          {
+            "source": "NewsBytes",
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMVh0LTdaNlBrdjJFMjVFbGMtaUNsWnlRSDhwcW9IX1VBTFVKUFkyUDRnUkd2akRla2VjWERhM3ZJWjVqVl9JUmhHRW9SMEstclFwRE9JY1lJV1hfZGVXU3gteEhPZEpGR2VpM3A5WHlnWnQxXzlOQl8wQ3BuUncxTWtPRVpfVXFmNnptclFZeW16d1N6Y3pBWE5HcVNzWi16S1EtRXo5XzV6bm5oaGVNRDRrUQ?oc=5"
+          }
+        ]
       }
     },
     {
@@ -1004,26 +1044,6 @@
       }
     },
     {
-      "id": "de60e71aa2c6310f",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
-      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
-      "author": "healsdata",
-      "published_ts": 1798429590.0,
-      "raw_text": "",
-      "score": 13.96,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 35,
-        "num_comments": 5,
-        "hn_query": "AI",
-        "hn_id": "51081490"
-      }
-    },
-    {
       "id": "141747f2970e2d41",
       "kind": "news",
       "source": "Hacker News",
@@ -1062,25 +1082,23 @@
       }
     },
     {
-      "id": "68078296b8fe506f",
+      "id": "de60e71aa2c6310f",
       "kind": "news",
-      "source": "explainx.ai",
-      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
-      "author": "",
-      "published_ts": 1798416000.0,
-      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
-      "score": 13.83,
+      "source": "Hacker News",
+      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
+      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
+      "author": "healsdata",
+      "published_ts": 1798429590.0,
+      "raw_text": "",
+      "score": 13.85,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "also": [
-          {
-            "source": "OrcaRouter",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
-          }
-        ]
+        "points": 35,
+        "num_comments": 5,
+        "hn_query": "AI",
+        "hn_id": "51081490"
       }
     },
     {
@@ -1092,7 +1110,7 @@
       "author": "Bender",
       "published_ts": 1797885349.0,
       "raw_text": "",
-      "score": 13.81,
+      "score": 13.76,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1101,6 +1119,28 @@
         "num_comments": 3,
         "hn_query": "Anthropic",
         "hn_id": "50996897"
+      }
+    },
+    {
+      "id": "68078296b8fe506f",
+      "kind": "news",
+      "source": "explainx.ai",
+      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
+      "author": "",
+      "published_ts": 1798416000.0,
+      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
+      "score": 13.72,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "OrcaRouter",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
+          }
+        ]
       }
     },
     {
@@ -1158,6 +1198,26 @@
         "points": 6,
         "num_comments": 0,
         "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "f8c877cc7fa48dc0",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta's AI chief called humans 'stupid'",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "author": "makerdiety",
+      "published_ts": 1798589749.0,
+      "raw_text": "",
+      "score": 13.68,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 22,
+        "num_comments": 13,
+        "hn_query": "AI",
+        "hn_id": "51112390"
       }
     },
     {
@@ -1537,83 +1597,6 @@
         "points": 9,
         "num_comments": 3,
         "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "3ee97f6ad26e0dcd",
-      "kind": "paper",
-      "source": "arXiv",
-      "title": "Two-Level Meta-Rubrics for Evaluating Open-Ended Generation: GAMUT, a Benchmark for Factual Completeness",
-      "url": "https://arxiv.org/abs/2607.19322v1",
-      "author": "Xilun Chen, Zhaleh Feizollahi, Ross Goodwin, Seungwhan Moon, Scott Yih, Pinar Donmez, Babak Damavandi, Luna Dong",
-      "published_ts": 1784655770.0,
-      "raw_text": "Evaluating the factuality of long-form generations has focused predominantly on precision, measuring whether the claims a model makes are correct. The dominant decompose-search-verify pipeline catches incorrect claims well but says little about whether a response contains all the information it should. Measuring factual completeness, the missing half of factuality, is harder: it requires enumerating the full set of facts a complete answer should contain, and these facts rarely form a flat list. They often involve open-ended sets where coverage is what matters, ordered processes, and relationsh",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "venue": "arXiv",
-        "doi": ""
-      }
-    },
-    {
-      "id": "de02f733efa66e0a",
-      "kind": "paper",
-      "source": "arXiv",
-      "title": "Can LLMs Write Reliable Rubrics? A Meta-Evaluation for Experiment Reproduction",
-      "url": "https://arxiv.org/abs/2607.12835v1",
-      "author": "Hanhua Hong, Yizhi Li, Jiaoyan Chen, Luu Gia Huy, Sophia Ananiadou, Jung-jae Kim, Chenghua Lin",
-      "published_ts": 1784040762.0,
-      "raw_text": "Rubric-based evaluation is a promising approach for assessing open-ended outputs from LLM-based research agents, particularly in paper reproduction, where direct paper-to-repository comparison is prone to hallucination. However, constructing paper-specific rubrics requires substantial expert effort, limiting the scalability of benchmarks such as PaperBench. In this work, we present, to our knowledge, the first systematic meta-evaluation of LLM-generated rubrics for paper reproduction. We reformulate rubrics into a checklist-style format and evaluate four generation settings across two backbone",
-      "score": 13.0,
-      "status": "new",
-      "domain": "nlp",
-      "tags": [],
-      "extra": {
-        "venue": "arXiv",
-        "doi": ""
-      }
-    },
-    {
-      "id": "9a75aafc0f232f11",
-      "kind": "repo",
-      "source": "GitHub",
-      "title": "headroomlabs-ai/headroom",
-      "url": "https://github.com/headroomlabs-ai/headroom",
-      "author": "headroomlabs-ai",
-      "published_ts": 1782189657.0,
-      "raw_text": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 60-95% fewer tokens, same answers. Library, proxy, MCP server. agent ai anthropic claude-code compression context-engineering context-window cursor fastapi langchain llm mcp openai prompt-engineering proxy python rag token-optimization tokens typescript",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [
-        "agent",
-        "ai",
-        "anthropic",
-        "claude-code",
-        "compression",
-        "context-engineering",
-        "context-window",
-        "cursor",
-        "fastapi",
-        "langchain",
-        "llm",
-        "mcp",
-        "openai",
-        "prompt-engineering",
-        "proxy",
-        "python",
-        "rag",
-        "token-optimization",
-        "tokens",
-        "typescript"
-      ],
-      "extra": {
-        "stars": 47321,
-        "language": "Python",
-        "forks": 3301,
-        "matched_topic": "rag"
       }
     }
   ]
