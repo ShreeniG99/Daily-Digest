@@ -1,7 +1,45 @@
 {
-  "generated_at": "2026-12-30T07:50:21Z",
+  "generated_at": "2026-12-31T07:52:53Z",
   "count": 80,
   "items": [
+    {
+      "id": "e8489d1ec8dbeebb",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "SpaceX used Anthropic AI to train Grok",
+      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "author": "mraniki",
+      "published_ts": 1798654174.0,
+      "raw_text": "https://archive.ph/G6gAj, https://unwall.app/www.nytimes.com/2026/12/30/technology/ai-...https://www.reuters.com/business/media-telecom/spacex-covert...",
+      "score": 19.33,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 507,
+        "num_comments": 410,
+        "hn_query": "AI",
+        "hn_id": "51121955",
+        "also": [
+          {
+            "source": "CASRAI",
+            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWi1GcGlxWkFsZ1FXUG5qRUtjaHNtRFdNc0d6dzVMYy03WXRVOTl6QWs3VWJHMmtrSXlleWNvdVBiRlhsWU1iRHVKVUczaDN3OGQ4bHhRR2FoYTZMNGVpS3Q2VHk4VzJXXzBScXJFazZKU2Z3V0lsRjVZcG9XUG5SUDh6OEc3aGtVektF?oc=5"
+          },
+          {
+            "source": "Firstpost",
+            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeUh2bE9QUVN3MGhNYTdva2dfN2Jra1dBNGVwUWtYckMycUM4WVhZV3FqWFJOX0l3OFU0M3BCUl8ydmpuTkZXam1yck5lOTl6ajR0TEdQWUlfTnRLSGUwMUk0ZE82Zlp6YUZ1RWxFaGktQXRnMHFVSUlPR0dyS3ZrckR1QU4zTTdnd3dZREtJaWRaYXV2RlE3OWRmTk1GYUVXbWpuazBkaEzSAa4BQVVfeXFMTWxsVmp0Z1EtSWdMT1NPVjZadmJYZUNsdjM0eUVrbzBIR3FJRzJrd0hQMjg2RnZ0VWNsd0J6NF9PbFpDTngwU1B0cjNWWTYwNHpsR09SdDdUdFFqbmJ2eEd2SmM2N3BhSWdlWkR6ZFhCUVB5Sm8tbzF0SEYzY2ZtWGFkRm5CWlowZlR6a3kzRXpFd3NoVHhRdXR5OHlRNlNNOWJCQlY4djZVRTh4R3J3?oc=5"
+          },
+          {
+            "source": "Yahoo Finance",
+            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYkVObThZazRSTzI4YmYyY2ZhdmI0Ny1OS2QtMlF4MWthRXYyMXJ1SlZPU2llU3pXc05waGhaOXhSRURSUzhRTjh0SXdaYk15SFFPSFhKN2RTa1E1YTZYakJvSlpmZ19FN3FfeVgzcmUxaVRCY01temRnNUg1U0VJb2xUWEstZ3RhaHFqRUU4NHhZS09ncElWal9ycExuVVRVejNBUURVTUNsU2tyZUtTYXVwajQ3VnNMNzl3cUVtTUd4bFY2YkhiTmpVTU9vZ1BOcUxtZmhURWU?oc=5"
+          },
+          {
+            "source": "Seeking Alpha",
+            "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1ZXVlBPSU04VGxkXzVILWZKSTFjMVpBd0xMbndITEpfWVdnZjg1cU0wRjFsVFY0aktoeHFXNTZJcnphQTMyank5SUxERFl6Si00YXQwak1CUlNOSFZMWk1Cc3hPYWhJLTRabUxnN1VhdFN1Vl9ZSWZUdVNDZ0x3VVpMQVVlM212b2JHRUhZNmhaSk1qR2dqd2NuOGNsejF6S2IycHBMa0JjdEpYSFBfZkpoRy05ajA?oc=5"
+          }
+        ]
+      }
+    },
     {
       "id": "ba271ee8b58f9458",
       "kind": "repo",
@@ -31,6 +69,36 @@
         "language": "Jupyter Notebook",
         "forks": 2740,
         "matched_topic": "langchain"
+      }
+    },
+    {
+      "id": "eeec5d9c85561149",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "author": "pcvarmint",
+      "published_ts": 1797816652.0,
+      "raw_text": "",
+      "score": 17.74,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 569,
+        "num_comments": 137,
+        "hn_query": "Anthropic",
+        "hn_id": "50984048",
+        "also": [
+          {
+            "source": "India Today",
+            "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeXNWVmh4V25mNkV2WkxKalFwV0lwNVliaFB3UHJzZVVtLWlGbUVxTUtUX051TW1ZVkk2d18zeXBySEJJVjk0X2FKY3dqcUFmazl1d0dqMEkwVHFVNEM5TWxoNEVFMDRtQW51Sm5VMEFSdVZrdWR5aXZSLTBMTXloUDVHYkRSeGp1cWlsZjFNSEM0QkktbHhtQVdueGh5WGZoZnFES3NNNXNOLVNFZVBOUTdBN0dfY3Njd1VhbXQ2Y2w2MHRfTVNkRHE3VGV3d3BFWUVHWGxhZF9JeWVlbi1XMEs5VTlkb0pqVHUtR3BieGwyd9IB9wFBVV95cUxNa1hLanFMV2x2SW45TFg2OFNGd2JfT2pjZUkwaXU5alp1QktZSXdjbk02WjRkMDM0eC1FTWQ2SkRockh6dHdLdk1YN1dBVVo2NWpXQ0xmMlVRNFZwNDA4TGlEbkU0V0YzYUFrY01QRE1NRlMyNThxdXJKMFFFaVJBNm5DZFNNdGRmNkNoM1NxUi14aUZZTzg4b2xZY25QX3V1ajEybGFZZGVKZ1dhWEM0WThNOUFEb3hQY01MQnJ4U1RUNlFicTNyZ2hIRVRpTy02czNnaTZXVFZqT25RX0NvcVRSdUNSZXVMTUlNTlM1S293Vk5UVjIw?oc=5"
+          },
+          {
+            "source": "Semafor",
+            "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPckRWNnplalF4Qzd4YjhnbDNMOUtzdVZZV3FoWUYtNkh6ZzFJcW5Td1phclRyTnZkaDhZNmNlbzgxbFVsOG1UdFZ5bWE5YXdkWUV6NGxJV0tDaWtROHRRNVdUUTJJRDA2ZlRKRG5GRGVOUjFNZjI0dVYwc0gxNi0zTE9taWZ3clhwaVdCM29xcVFHRko2YzVBZVhpZDk?oc=5"
+          }
+        ]
       }
     },
     {
@@ -84,32 +152,6 @@
         "points": 80,
         "num_comments": 14,
         "hn_query": "machine learning"
-      }
-    },
-    {
-      "id": "eeec5d9c85561149",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "author": "pcvarmint",
-      "published_ts": 1797816652.0,
-      "raw_text": "",
-      "score": 16.78,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 569,
-        "num_comments": 137,
-        "hn_query": "Anthropic",
-        "hn_id": "50984048",
-        "also": [
-          {
-            "source": "India Today",
-            "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeXNWVmh4V25mNkV2WkxKalFwV0lwNVliaFB3UHJzZVVtLWlGbUVxTUtUX051TW1ZVkk2d18zeXBySEJJVjk0X2FKY3dqcUFmazl1d0dqMEkwVHFVNEM5TWxoNEVFMDRtQW51Sm5VMEFSdVZrdWR5aXZSLTBMTXloUDVHYkRSeGp1cWlsZjFNSEM0QkktbHhtQVdueGh5WGZoZnFES3NNNXNOLVNFZVBOUTdBN0dfY3Njd1VhbXQ2Y2w2MHRfTVNkRHE3VGV3d3BFWUVHWGxhZF9JeWVlbi1XMEs5VTlkb0pqVHUtR3BieGwyd9IB9wFBVV95cUxNa1hLanFMV2x2SW45TFg2OFNGd2JfT2pjZUkwaXU5alp1QktZSXdjbk02WjRkMDM0eC1FTWQ2SkRockh6dHdLdk1YN1dBVVo2NWpXQ0xmMlVRNFZwNDA4TGlEbkU0V0YzYUFrY01QRE1NRlMyNThxdXJKMFFFaVJBNm5DZFNNdGRmNkNoM1NxUi14aUZZTzg4b2xZY25QX3V1ajEybGFZZGVKZ1dhWEM0WThNOUFEb3hQY01MQnJ4U1RUNlFicTNyZ2hIRVRpTy02czNnaTZXVFZqT25RX0NvcVRSdUNSZXVMTUlNTlM1S293Vk5UVjIw?oc=5"
-          }
-        ]
       }
     },
     {
@@ -190,26 +232,6 @@
       }
     },
     {
-      "id": "2439b5d51133b302",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "author": "acossta",
-      "published_ts": 1798378164.0,
-      "raw_text": "",
-      "score": 15.88,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 400,
-        "num_comments": 308,
-        "hn_query": "AI",
-        "hn_id": "51073598"
-      }
-    },
-    {
       "id": "eac6358bcb59ce20",
       "kind": "news",
       "source": "Hacker News",
@@ -218,7 +240,7 @@
       "author": "zanek",
       "published_ts": 1797813677.0,
       "raw_text": "",
-      "score": 15.83,
+      "score": 15.8,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -230,6 +252,26 @@
       }
     },
     {
+      "id": "2439b5d51133b302",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "author": "acossta",
+      "published_ts": 1798378164.0,
+      "raw_text": "",
+      "score": 15.79,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 400,
+        "num_comments": 308,
+        "hn_query": "AI",
+        "hn_id": "51073598"
+      }
+    },
+    {
       "id": "ef284b6edbe46d7c",
       "kind": "news",
       "source": "Hacker News",
@@ -238,7 +280,7 @@
       "author": "justanother",
       "published_ts": 1797517876.0,
       "raw_text": "This is something that only 3 or 4 companies did before, because the 8-bit Apple II ROM is expected to handle entry at over 250 addresses, many of which aren't documented or even intended to be used as ROM entry points. The general estimation is that you'd need about a million 1984 dollars, a dozen humans, and two years to get a highly compatible clone. Licensing BASIC from Microsoft (as VTech/Laser did) gave you a leg up on the effort. Fortunately Microsoft 6502 BASIC is MIT-licensed as of 2025, so this effort certainly benefits from it.Anyway, this was about one week of work, with two proper",
-      "score": 15.8,
+      "score": 15.78,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -258,7 +300,7 @@
       "author": "dmitriisn",
       "published_ts": 1798212861.0,
       "raw_text": "Just read through Anthropic’s privacy policyhttps://www.anthropic.com/legal/privacySection 10 says about my inputs and outputs:\nTo improve the Services and conduct research (excluding model training)Section 2 says:\n...to train and improve Anthropic AI models, unless you opt out through your account settings.Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine?That would explain these subsidized $20/$200 subscriptions.",
-      "score": 15.6,
+      "score": 15.53,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -278,7 +320,7 @@
       "author": "unikcc",
       "published_ts": 1798490145.0,
       "raw_text": "Hi HN, two weeks ago, OpenAI released Skydive. It's really powerful and amazing, I think.\nBut it's also expensive. Even people like my friends with a 500 USD plan cannot use it freely.I tried some open-source alternatives, but found they had different problems, so I decided to develop my own.After several days and nights of development on Kalino, I finished a version I thought was pretty good and chose to release it.To be honest, we don't have a native full-duplex model like Skydive's. So currently, the open-source version mainly depends on screenshots and ASR and other things in the pipeline ",
-      "score": 15.53,
+      "score": 15.43,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -298,7 +340,7 @@
       "author": "bennydog224",
       "published_ts": 1797962400.0,
       "raw_text": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders.“Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security and responsible AI use argument generally made sense.Fast forward nearly 6 years since the founding an",
-      "score": 15.44,
+      "score": 15.4,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -356,7 +398,7 @@
       "author": "nullbio",
       "published_ts": 1797654040.0,
       "raw_text": "",
-      "score": 15.03,
+      "score": 15.01,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -581,7 +623,7 @@
       "author": "tabs_and_coffee",
       "published_ts": 1798127919.0,
       "raw_text": "Forgive my Grug-brained question here but I've been stuck on this the last few days so I'm hoping someone will talk me out of making a foolish spending decision.The setup in the title costs $10,799.00 or you can lease it for $224.16 a month for 36 months. At the end of the lease you can buy the hardware by paying the purchase price + sales tax - lease payments. So effectively it's 36 month 0% financing.Recently there's been a trend of companies (eg. Mount Thor) setting up Apple Silicon cloud infra for agentic tasks. If this trend continues alongside the chip shortages it's likely that these hi",
-      "score": 14.73,
+      "score": 14.67,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -612,26 +654,6 @@
       }
     },
     {
-      "id": "123f8b6c96a2cf3a",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
-      "url": "https://news.ycombinator.com/item?id=51109643",
-      "author": "stefap2",
-      "published_ts": 1798576852.0,
-      "raw_text": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship.* Time to DeClaude* Unauthorized exfiltration from a testing environment — Google* Check if Claude Desktop's hidden device check ran on your computer* Removing a fraud prevention test from Claude* I'm starting to feel like I need a lawyer present when talking to Claude* OpenRouter for Uncensored Models* Sony updates PlayStation privacy policy with AI rules users can't opt out of* Anthropic removes Claud",
-      "score": 14.48,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 58,
-        "num_comments": 37,
-        "hn_query": "AI",
-        "hn_id": "51109643"
-      }
-    },
-    {
       "id": "ed787b9694994ef7",
       "kind": "news",
       "source": "Hacker News",
@@ -640,7 +662,7 @@
       "author": "yigalirani",
       "published_ts": 1798059510.0,
       "raw_text": "",
-      "score": 14.42,
+      "score": 14.37,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -652,23 +674,23 @@
       }
     },
     {
-      "id": "9148e31342dd00b5",
+      "id": "123f8b6c96a2cf3a",
       "kind": "news",
       "source": "Hacker News",
-      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-      "author": "saikatsg",
-      "published_ts": 1798220119.0,
-      "raw_text": "",
-      "score": 14.36,
+      "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
+      "url": "https://news.ycombinator.com/item?id=51109643",
+      "author": "stefap2",
+      "published_ts": 1798576852.0,
+      "raw_text": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship.* Time to DeClaude* Unauthorized exfiltration from a testing environment — Google* Check if Claude Desktop's hidden device check ran on your computer* Removing a fraud prevention test from Claude* I'm starting to feel like I need a lawyer present when talking to Claude* OpenRouter for Uncensored Models* Sony updates PlayStation privacy policy with AI rules users can't opt out of* Anthropic removes Claud",
+      "score": 14.35,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "points": 82,
-        "num_comments": 9,
+        "points": 58,
+        "num_comments": 37,
         "hn_query": "AI",
-        "hn_id": "51051727"
+        "hn_id": "51109643"
       }
     },
     {
@@ -710,29 +732,23 @@
       }
     },
     {
-      "id": "7f261ffd7950021b",
+      "id": "9148e31342dd00b5",
       "kind": "news",
-      "source": "Simon Willison's Weblog",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "author": "",
-      "published_ts": 1797896859.0,
-      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
-      "score": 14.3,
+      "source": "Hacker News",
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "author": "saikatsg",
+      "published_ts": 1798220119.0,
+      "raw_text": "",
+      "score": 14.29,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "also": [
-          {
-            "source": "Hacker News",
-            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
-          },
-          {
-            "source": "NewsBytes",
-            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMVh0LTdaNlBrdjJFMjVFbGMtaUNsWnlRSDhwcW9IX1VBTFVKUFkyUDRnUkd2akRla2VjWERhM3ZJWjVqVl9JUmhHRW9SMEstclFwRE9JY1lJV1hfZGVXU3gteEhPZEpGR2VpM3A5WHlnWnQxXzlOQl8wQ3BuUncxTWtPRVpfVXFmNnptclFZeW16d1N6Y3pBWE5HcVNzWi16S1EtRXo5XzV6bm5oaGVNRDRrUQ?oc=5"
-          }
-        ]
+        "points": 82,
+        "num_comments": 9,
+        "hn_query": "AI",
+        "hn_id": "51051727"
       }
     },
     {
@@ -755,6 +771,72 @@
       }
     },
     {
+      "id": "7f261ffd7950021b",
+      "kind": "news",
+      "source": "Simon Willison's Weblog",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "author": "",
+      "published_ts": 1797896859.0,
+      "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
+      "score": 14.26,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "Hacker News",
+            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+          },
+          {
+            "source": "NewsBytes",
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMVh0LTdaNlBrdjJFMjVFbGMtaUNsWnlRSDhwcW9IX1VBTFVKUFkyUDRnUkd2akRla2VjWERhM3ZJWjVqVl9JUmhHRW9SMEstclFwRE9JY1lJV1hfZGVXU3gteEhPZEpGR2VpM3A5WHlnWnQxXzlOQl8wQ3BuUncxTWtPRVpfVXFmNnptclFZeW16d1N6Y3pBWE5HcVNzWi16S1EtRXo5XzV6bm5oaGVNRDRrUQ?oc=5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9160f8eca31ddf08",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid'",
+      "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
+      "author": "saikatsg",
+      "published_ts": 1798651160.0,
+      "raw_text": "",
+      "score": 14.26,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 46,
+        "num_comments": 26,
+        "hn_query": "AI",
+        "hn_id": "51121343"
+      }
+    },
+    {
+      "id": "acad40cee9ba917d",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta AI chief: Humans are 'retards' and tech will replace them",
+      "url": "https://www.thetimes.com/uk/technology-uk/article/meta-ai-chief-humans-alexandr-wang-ttnk5qg9g",
+      "author": "10xDev",
+      "published_ts": 1798669935.0,
+      "raw_text": "",
+      "score": 14.21,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 42,
+        "num_comments": 1,
+        "hn_query": "AI",
+        "hn_id": "51125536"
+      }
+    },
+    {
       "id": "affd67b179c5e4fa",
       "kind": "news",
       "source": "Hacker News",
@@ -771,6 +853,26 @@
         "points": 3,
         "num_comments": 0,
         "hn_query": "machine learning"
+      }
+    },
+    {
+      "id": "ab0f502d32a40f1a",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic refused $100k refund to AI researcher",
+      "url": "https://twitter.com/VictorTaelin/status/2138069426578805175",
+      "author": "wg0",
+      "published_ts": 1798610045.0,
+      "raw_text": "",
+      "score": 14.14,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 43,
+        "num_comments": 3,
+        "hn_query": "AI",
+        "hn_id": "51114987"
       }
     },
     {
@@ -1082,6 +1184,24 @@
       }
     },
     {
+      "id": "04c5358995e16f73",
+      "kind": "paper",
+      "source": "arXiv",
+      "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+      "url": "https://arxiv.org/abs/2612.49083v1",
+      "author": "Anikait Singh, Chelsea Finn, Aviral Kumar, Rémi Munos",
+      "published_ts": 1798656088.0,
+      "raw_text": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a ",
+      "score": 13.92,
+      "status": "new",
+      "domain": "nlp",
+      "tags": [],
+      "extra": {
+        "venue": "arXiv",
+        "doi": ""
+      }
+    },
+    {
       "id": "de60e71aa2c6310f",
       "kind": "news",
       "source": "Hacker News",
@@ -1090,7 +1210,7 @@
       "author": "healsdata",
       "published_ts": 1798429590.0,
       "raw_text": "",
-      "score": 13.85,
+      "score": 13.75,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1110,7 +1230,7 @@
       "author": "Bender",
       "published_ts": 1797885349.0,
       "raw_text": "",
-      "score": 13.76,
+      "score": 13.72,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1119,28 +1239,6 @@
         "num_comments": 3,
         "hn_query": "Anthropic",
         "hn_id": "50996897"
-      }
-    },
-    {
-      "id": "68078296b8fe506f",
-      "kind": "news",
-      "source": "explainx.ai",
-      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
-      "author": "",
-      "published_ts": 1798416000.0,
-      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
-      "score": 13.72,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "also": [
-          {
-            "source": "OrcaRouter",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
-          }
-        ]
       }
     },
     {
@@ -1201,23 +1299,45 @@
       }
     },
     {
-      "id": "f8c877cc7fa48dc0",
+      "id": "5766f4c12a78ce72",
       "kind": "news",
       "source": "Hacker News",
-      "title": "Meta's AI chief called humans 'stupid'",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-      "author": "makerdiety",
-      "published_ts": 1798589749.0,
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+      "author": "latein",
+      "published_ts": 1798618958.0,
       "raw_text": "",
-      "score": 13.68,
+      "score": 13.63,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "points": 22,
-        "num_comments": 13,
+        "points": 23,
+        "num_comments": 6,
         "hn_query": "AI",
-        "hn_id": "51112390"
+        "hn_id": "51116077"
+      }
+    },
+    {
+      "id": "68078296b8fe506f",
+      "kind": "news",
+      "source": "explainx.ai",
+      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
+      "author": "",
+      "published_ts": 1798416000.0,
+      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
+      "score": 13.62,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "OrcaRouter",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
+          }
+        ]
       }
     },
     {
@@ -1294,6 +1414,26 @@
         "points": 5,
         "num_comments": 0,
         "hn_query": "GSoC"
+      }
+    },
+    {
+      "id": "f8c877cc7fa48dc0",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta's AI chief called humans 'stupid'",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "author": "makerdiety",
+      "published_ts": 1798589749.0,
+      "raw_text": "",
+      "score": 13.55,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 22,
+        "num_comments": 13,
+        "hn_query": "AI",
+        "hn_id": "51112390"
       }
     },
     {
@@ -1484,119 +1624,6 @@
         "points": 3,
         "num_comments": 2,
         "hn_query": "Anthropic"
-      }
-    },
-    {
-      "id": "044a8be585cbba66",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Sturnus – OpenAI-compatible LLM proxy routing to the fastest provider",
-      "url": "https://github.com/sturnus-dev/sturnus",
-      "author": "dannyboland",
-      "published_ts": 1782141879.0,
-      "raw_text": "",
-      "score": 13.2,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "f7d9dd9a88312494",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "I made a free MCP server so your Claude can read Claude/Anthropic news and RAG",
-      "url": "https://claudenews.online",
-      "author": "BaguettePwnM",
-      "published_ts": 1782137513.0,
-      "raw_text": "",
-      "score": 13.2,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 0,
-        "hn_query": "Anthropic"
-      }
-    },
-    {
-      "id": "731e3870166e61fb",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Ask HN: Nobel Prizes for OpenAI and Anthropic: When?",
-      "url": "https://news.ycombinator.com/item?id=50647893",
-      "author": "LinaLauneBaer",
-      "published_ts": 1795642432.0,
-      "raw_text": "In 2024, multiple Nobel Prizes were awarded for AI related accomplishments:> 2024 Nobel Prize in Physics: Awarded to John J. Hopfield and Geoffrey Hinton for foundational discoveries and inventions enabling machine learning with artificial neural networks.(Source https://en.wikipedia.org/wiki/Geoffrey_Hinton)> 2024 Nobel Prize in Chemistry: Awarded to Demis Hassabis and John M. Jumper for developing an AI algorithm (AlphaFold) that predicts complex three-dimensional protein structures(Source https://link.springer.com/article/10.1007/s00146-025-02527-z)I would classify the work that got them th",
-      "score": 13.17,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 11,
-        "num_comments": 12,
-        "hn_query": "Anthropic"
-      }
-    },
-    {
-      "id": "3448127e70056722",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "New Microsoft 365 pricing live, some products up by 42% due to AI",
-      "url": "https://www.windowslatest.com/2026/07/05/microsoft-365-just-got-a-price-hike-over-continuous-innovation-but-copilot-is-the-ai-tax-on-businesses/",
-      "author": "ninko",
-      "published_ts": 1783288700.0,
-      "raw_text": "",
-      "score": 13.11,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 35,
-        "num_comments": 24,
-        "hn_query": "AI"
-      }
-    },
-    {
-      "id": "3472f3f26bf34a8e",
-      "kind": "paper",
-      "source": "arXiv",
-      "title": "Meta$^n$: Recursive Self-Improvement through Emergent Depth",
-      "url": "https://arxiv.org/abs/2608.24735v1",
-      "author": "Zae Myung Kim, Young-Jun Lee, Seungyeon Jwa, Dongyeop Kang",
-      "published_ts": 1787672665.0,
-      "raw_text": "Self-improving LLM agents refine answers, not the process that produces those answers. Systems that add a meta-level hold that level fixed, and those that edit themselves must leave part of their own editing machinery untouched to stay stable, capping the meta-depth they realize at roughly two. We present Meta$^n$, which keeps the meta-operation fixed and recurses on its input instead. That operation, $Ω$, is applied repeatedly to its own products, reading the traces of the solver stack below together with the code that produced them, then writing the next layer as a strategic pre-process and ",
-      "score": 13.0,
-      "status": "new",
-      "domain": "nlp",
-      "tags": [],
-      "extra": {
-        "venue": "arXiv",
-        "doi": ""
-      }
-    },
-    {
-      "id": "434d8cdb5261500a",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Millwright – Rust-based, self-hosted LLM router",
-      "url": "https://github.com/Northwood-Systems/millwright",
-      "author": "AndrewLiu96",
-      "published_ts": 1784747030.0,
-      "raw_text": "Hey HN,With the news of OpenRouter possibly being acquired and proliferation of hosted LLM routers (i.e. Ramp Router, Vercel’s AI Gateway), I saw the need for a self hosted solution focused on cost savings, transparency, and performance. So, I built an open sourced router with a simple CLI interface that can easily sit between coding agents and GenAI workloads.For the curious and lazy, at the moment, Millwright has the tools for,- Providers: OpenAI-compatible APIs, Anthropic, Amazon Bedrock- Routing: policy-controlled model roles (cheap, mid, frontier), cheapest healthy route selection- Protoc",
-      "score": 13.0,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 9,
-        "num_comments": 3,
-        "hn_query": "LLM"
       }
     }
   ]
