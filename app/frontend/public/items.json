@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:52:53Z",
+  "generated_at": "2027-01-01T08:03:05Z",
   "count": 80,
   "items": [
     {
@@ -11,7 +11,7 @@
       "author": "mraniki",
       "published_ts": 1798654174.0,
       "raw_text": "https://archive.ph/G6gAj, https://unwall.app/www.nytimes.com/2026/12/30/technology/ai-...https://www.reuters.com/business/media-telecom/spacex-covert...",
-      "score": 19.33,
+      "score": 19.21,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -36,8 +36,32 @@
           {
             "source": "Seeking Alpha",
             "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1ZXVlBPSU04VGxkXzVILWZKSTFjMVpBd0xMbndITEpfWVdnZjg1cU0wRjFsVFY0aktoeHFXNTZJcnphQTMyank5SUxERFl6Si00YXQwak1CUlNOSFZMWk1Cc3hPYWhJLTRabUxnN1VhdFN1Vl9ZSWZUdVNDZ0x3VVpMQVVlM212b2JHRUhZNmhaSk1qR2dqd2NuOGNsejF6S2IycHBMa0JjdEpYSFBfZkpoRy05ajA?oc=5"
+          },
+          {
+            "source": "The Financial Express",
+            "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPbHNuOUlpODR0em53QmpDc2E0WHk0ZDk3c01RdTJ5LWgzUTRxQmJTVVRoa1lmOGdER25KUmZSa19ZTDRJNGRxdXpKMzdva2tYd21lMlNJUUdUOXdrTUVmLU03dXV3aEY0NFVyQlZ3d3lKVER5T1V0aXQwSVU4emxJUEtnLXJmTlY0aGM0bTU0ZHZfSGtMMFVZVmxHMGlqSmhscXR6bDVZNExBV1BWNTFEVzE3c2JWdzdTNGt1R1VVeDRiZjlQUEtlUVFEUFhSTDBET0NGWjlNLXFxSjN4LVY1aDRjWDlDQdIB7AFBVV95cUxOeXRYbm1icTd4SmtUZlQwQUNHTlNoRGFwX0xxOEdxcTZORXcwamN4b1IzWFg4d2pveXZtN2dUd3Z3ZkZadEs4VmN4Z2ItTkpTb2VBRURkcndDemx4MWhiRTBmR0NpOGNUQW1uYnpKMnhHaEFLZDVIWUZrMG9MWDkwLXNtMk1UWTYtUlFHeXNKTHU5QWdUZnlGX2JMLXdpRzkwSUxmZ3BOVnZhVUgyQV9ZNG1WVlc3c3RjWl8zTkQ3UmQ2VnpvTGpaTGxtSGZSa3Y3eThZM2drTjc4MFQzTGdXaWxkRUE5NWR4c2doaA?oc=5"
           }
         ]
+      }
+    },
+    {
+      "id": "289ee55cfadf77b7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
+      "url": "https://news.ycombinator.com/item?id=51140488",
+      "author": "george_max",
+      "published_ts": 1798761518.0,
+      "raw_text": "Over the past month, many Anthropic decisions have completely changed how I see the company:- An Anthropic RL researcher wrote in a since-deleted personal post that \"Claude should be allowed to kill in some circumstances,\" and later that \"The elite who are in control do not need to be human\" (https://x.com/mgrczyk/status/2136614860826067238). Anthropic's communications head said the first post was not OK (https://x.com/edwinarbus/status/2137292865768436062).- Anthropic ran an undisclosed test in Claude Desktop (https://support.claude.com/en/articles/19289096-removing-a-f...) that collected dev",
+      "score": 18.15,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 124,
+        "num_comments": 126,
+        "hn_query": "AI",
+        "hn_id": "51140488"
       }
     },
     {
@@ -80,7 +104,7 @@
       "author": "pcvarmint",
       "published_ts": 1797816652.0,
       "raw_text": "",
-      "score": 17.74,
+      "score": 17.71,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -240,7 +264,7 @@
       "author": "zanek",
       "published_ts": 1797813677.0,
       "raw_text": "",
-      "score": 15.8,
+      "score": 15.77,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -252,26 +276,6 @@
       }
     },
     {
-      "id": "2439b5d51133b302",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "author": "acossta",
-      "published_ts": 1798378164.0,
-      "raw_text": "",
-      "score": 15.79,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 400,
-        "num_comments": 308,
-        "hn_query": "AI",
-        "hn_id": "51073598"
-      }
-    },
-    {
       "id": "ef284b6edbe46d7c",
       "kind": "news",
       "source": "Hacker News",
@@ -280,7 +284,7 @@
       "author": "justanother",
       "published_ts": 1797517876.0,
       "raw_text": "This is something that only 3 or 4 companies did before, because the 8-bit Apple II ROM is expected to handle entry at over 250 addresses, many of which aren't documented or even intended to be used as ROM entry points. The general estimation is that you'd need about a million 1984 dollars, a dozen humans, and two years to get a highly compatible clone. Licensing BASIC from Microsoft (as VTech/Laser did) gave you a leg up on the effort. Fortunately Microsoft 6502 BASIC is MIT-licensed as of 2025, so this effort certainly benefits from it.Anyway, this was about one week of work, with two proper",
-      "score": 15.78,
+      "score": 15.76,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -292,6 +296,26 @@
       }
     },
     {
+      "id": "2439b5d51133b302",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "author": "acossta",
+      "published_ts": 1798378164.0,
+      "raw_text": "",
+      "score": 15.71,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 400,
+        "num_comments": 308,
+        "hn_query": "AI",
+        "hn_id": "51073598"
+      }
+    },
+    {
       "id": "4f2ac1f041582053",
       "kind": "news",
       "source": "Hacker News",
@@ -300,7 +324,7 @@
       "author": "dmitriisn",
       "published_ts": 1798212861.0,
       "raw_text": "Just read through Anthropic’s privacy policyhttps://www.anthropic.com/legal/privacySection 10 says about my inputs and outputs:\nTo improve the Services and conduct research (excluding model training)Section 2 says:\n...to train and improve Anthropic AI models, unless you opt out through your account settings.Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine?That would explain these subsidized $20/$200 subscriptions.",
-      "score": 15.53,
+      "score": 15.47,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -312,26 +336,6 @@
       }
     },
     {
-      "id": "b1e95f538e73bb64",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: Kalino – A 10 MB open-source alternative to OpenAI Skydive",
-      "url": "https://github.com/anycua/kalino",
-      "author": "unikcc",
-      "published_ts": 1798490145.0,
-      "raw_text": "Hi HN, two weeks ago, OpenAI released Skydive. It's really powerful and amazing, I think.\nBut it's also expensive. Even people like my friends with a 500 USD plan cannot use it freely.I tried some open-source alternatives, but found they had different problems, so I decided to develop my own.After several days and nights of development on Kalino, I finished a version I thought was pretty good and chose to release it.To be honest, we don't have a native full-duplex model like Skydive's. So currently, the open-source version mainly depends on screenshots and ASR and other things in the pipeline ",
-      "score": 15.43,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 22,
-        "num_comments": 2,
-        "hn_query": "LLM",
-        "hn_id": "51093831"
-      }
-    },
-    {
       "id": "7b480c91428fe5a7",
       "kind": "news",
       "source": "Hacker News",
@@ -340,7 +344,7 @@
       "author": "bennydog224",
       "published_ts": 1797962400.0,
       "raw_text": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders.“Claude” has become both a household and professional term, and for most of the modern era with their custom harness in Claude Code and combination of powerful models (Opus in particular, also Fable/Mythos) they’ve been dominating. While there were some grumblers when the guardrails first came out, the security and responsible AI use argument generally made sense.Fast forward nearly 6 years since the founding an",
-      "score": 15.4,
+      "score": 15.36,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -349,6 +353,26 @@
         "num_comments": 185,
         "hn_query": "LLM",
         "hn_id": "51010557"
+      }
+    },
+    {
+      "id": "b1e95f538e73bb64",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Show HN: Kalino – A 10 MB open-source alternative to OpenAI Skydive",
+      "url": "https://github.com/anycua/kalino",
+      "author": "unikcc",
+      "published_ts": 1798490145.0,
+      "raw_text": "Hi HN, two weeks ago, OpenAI released Skydive. It's really powerful and amazing, I think.\nBut it's also expensive. Even people like my friends with a 500 USD plan cannot use it freely.I tried some open-source alternatives, but found they had different problems, so I decided to develop my own.After several days and nights of development on Kalino, I finished a version I thought was pretty good and chose to release it.To be honest, we don't have a native full-duplex model like Skydive's. So currently, the open-source version mainly depends on screenshots and ASR and other things in the pipeline ",
+      "score": 15.33,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 22,
+        "num_comments": 2,
+        "hn_query": "LLM",
+        "hn_id": "51093831"
       }
     },
     {
@@ -387,26 +411,6 @@
         "points": 13,
         "num_comments": 0,
         "hn_query": "AI"
-      }
-    },
-    {
-      "id": "0cd7002d287f0d51",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Anthropic Expands Blocks on LLM Research",
-      "url": "https://twitter.com/Sam_McCandlish/status/2134118897267728668",
-      "author": "nullbio",
-      "published_ts": 1797654040.0,
-      "raw_text": "",
-      "score": 15.01,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 25,
-        "num_comments": 3,
-        "hn_query": "LLM",
-        "hn_id": "50961357"
       }
     },
     {
@@ -539,6 +543,26 @@
       }
     },
     {
+      "id": "0cd7002d287f0d51",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic Expands Blocks on LLM Research",
+      "url": "https://twitter.com/Sam_McCandlish/status/2134118897267728668",
+      "author": "nullbio",
+      "published_ts": 1797654040.0,
+      "raw_text": "",
+      "score": 14.98,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 25,
+        "num_comments": 3,
+        "hn_query": "LLM",
+        "hn_id": "50961357"
+      }
+    },
+    {
       "id": "61bce930fd355ef2",
       "kind": "news",
       "source": "Hacker News",
@@ -555,6 +579,26 @@
         "points": 2,
         "num_comments": 0,
         "hn_query": "AI"
+      }
+    },
+    {
+      "id": "4443a102516a7f0b",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
+      "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+      "author": "billybuckwheat",
+      "published_ts": 1798745242.0,
+      "raw_text": "",
+      "score": 14.92,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 98,
+        "num_comments": 36,
+        "hn_query": "AI",
+        "hn_id": "51137617"
       }
     },
     {
@@ -623,7 +667,7 @@
       "author": "tabs_and_coffee",
       "published_ts": 1798127919.0,
       "raw_text": "Forgive my Grug-brained question here but I've been stuck on this the last few days so I'm hoping someone will talk me out of making a foolish spending decision.The setup in the title costs $10,799.00 or you can lease it for $224.16 a month for 36 months. At the end of the lease you can buy the hardware by paying the purchase price + sales tax - lease payments. So effectively it's 36 month 0% financing.Recently there's been a trend of companies (eg. Mount Thor) setting up Apple Silicon cloud infra for agentic tasks. If this trend continues alongside the chip shortages it's likely that these hi",
-      "score": 14.67,
+      "score": 14.61,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -632,6 +676,26 @@
         "num_comments": 131,
         "hn_query": "machine learning",
         "hn_id": "51039208"
+      }
+    },
+    {
+      "id": "34f8638aa56ba80e",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Microsoft's AI Chief: 15 predictions for 2027",
+      "url": "https://twitter.com/mustafasuleyman/status/2137942334503370810",
+      "author": "uxcolumbo",
+      "published_ts": 1798734840.0,
+      "raw_text": "We are living through the arrival of a force completely unlike us, an alien intelligence that’s on track to be far smarter and more capable than any human by the end of 2027. It’s hard to describe it as anything else, and even harder to take in what it really means for the future.As I reflect on how surreal this year has been, I’ve been agonizing about my own role in it all over the last 17 years. While I’m still optimistic and hopeful, and a firm believer that technology has been, and will continue to be, the engine of human progress, I also feel deeply shaken by what we’re seeing. I’m comple",
+      "score": 14.6,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 69,
+        "num_comments": 81,
+        "hn_query": "AI",
+        "hn_id": "51135083"
       }
     },
     {
@@ -654,46 +718,6 @@
       }
     },
     {
-      "id": "ed787b9694994ef7",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Anthropic's \"shadow company\" of AI agents",
-      "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
-      "author": "yigalirani",
-      "published_ts": 1798059510.0,
-      "raw_text": "",
-      "score": 14.37,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 102,
-        "num_comments": 93,
-        "hn_query": "Anthropic",
-        "hn_id": "51028795"
-      }
-    },
-    {
-      "id": "123f8b6c96a2cf3a",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
-      "url": "https://news.ycombinator.com/item?id=51109643",
-      "author": "stefap2",
-      "published_ts": 1798576852.0,
-      "raw_text": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship.* Time to DeClaude* Unauthorized exfiltration from a testing environment — Google* Check if Claude Desktop's hidden device check ran on your computer* Removing a fraud prevention test from Claude* I'm starting to feel like I need a lawyer present when talking to Claude* OpenRouter for Uncensored Models* Sony updates PlayStation privacy policy with AI rules users can't opt out of* Anthropic removes Claud",
-      "score": 14.35,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 58,
-        "num_comments": 37,
-        "hn_query": "AI",
-        "hn_id": "51109643"
-      }
-    },
-    {
       "id": "82ea35ed86c3d84e",
       "kind": "news",
       "source": "Hacker News",
@@ -710,6 +734,26 @@
         "points": 149,
         "num_comments": 70,
         "hn_query": "LLM"
+      }
+    },
+    {
+      "id": "ed787b9694994ef7",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Anthropic's \"shadow company\" of AI agents",
+      "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "author": "yigalirani",
+      "published_ts": 1798059510.0,
+      "raw_text": "",
+      "score": 14.32,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 102,
+        "num_comments": 93,
+        "hn_query": "Anthropic",
+        "hn_id": "51028795"
       }
     },
     {
@@ -732,26 +776,6 @@
       }
     },
     {
-      "id": "9148e31342dd00b5",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-      "author": "saikatsg",
-      "published_ts": 1798220119.0,
-      "raw_text": "",
-      "score": 14.29,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 82,
-        "num_comments": 9,
-        "hn_query": "AI",
-        "hn_id": "51051727"
-      }
-    },
-    {
       "id": "09403bb83f2940c8",
       "kind": "news",
       "source": "Hacker News",
@@ -771,6 +795,26 @@
       }
     },
     {
+      "id": "123f8b6c96a2cf3a",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
+      "url": "https://news.ycombinator.com/item?id=51109643",
+      "author": "stefap2",
+      "published_ts": 1798576852.0,
+      "raw_text": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship.* Time to DeClaude* Unauthorized exfiltration from a testing environment — Google* Check if Claude Desktop's hidden device check ran on your computer* Removing a fraud prevention test from Claude* I'm starting to feel like I need a lawyer present when talking to Claude* OpenRouter for Uncensored Models* Sony updates PlayStation privacy policy with AI rules users can't opt out of* Anthropic removes Claud",
+      "score": 14.24,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 58,
+        "num_comments": 37,
+        "hn_query": "AI",
+        "hn_id": "51109643"
+      }
+    },
+    {
       "id": "7f261ffd7950021b",
       "kind": "news",
       "source": "Simon Willison's Weblog",
@@ -779,7 +823,7 @@
       "author": "",
       "published_ts": 1797896859.0,
       "raw_text": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.\nThe release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by Anthropic co-founder Sam McCandlish:\n\nStarting with our next Opus model, we’ll block research on LLM pretra",
-      "score": 14.26,
+      "score": 14.23,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -797,43 +841,23 @@
       }
     },
     {
-      "id": "9160f8eca31ddf08",
+      "id": "9148e31342dd00b5",
       "kind": "news",
       "source": "Hacker News",
-      "title": "Meta AI boss apologises for using slur and calling humans 'stupid'",
-      "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
       "author": "saikatsg",
-      "published_ts": 1798651160.0,
+      "published_ts": 1798220119.0,
       "raw_text": "",
-      "score": 14.26,
+      "score": 14.23,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "points": 46,
-        "num_comments": 26,
+        "points": 82,
+        "num_comments": 9,
         "hn_query": "AI",
-        "hn_id": "51121343"
-      }
-    },
-    {
-      "id": "acad40cee9ba917d",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Meta AI chief: Humans are 'retards' and tech will replace them",
-      "url": "https://www.thetimes.com/uk/technology-uk/article/meta-ai-chief-humans-alexandr-wang-ttnk5qg9g",
-      "author": "10xDev",
-      "published_ts": 1798669935.0,
-      "raw_text": "",
-      "score": 14.21,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 42,
-        "num_comments": 1,
-        "hn_query": "AI",
-        "hn_id": "51125536"
+        "hn_id": "51051727"
       }
     },
     {
@@ -856,6 +880,46 @@
       }
     },
     {
+      "id": "9160f8eca31ddf08",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid'",
+      "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
+      "author": "saikatsg",
+      "published_ts": 1798651160.0,
+      "raw_text": "",
+      "score": 14.14,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 46,
+        "num_comments": 26,
+        "hn_query": "AI",
+        "hn_id": "51121343"
+      }
+    },
+    {
+      "id": "acad40cee9ba917d",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Meta AI chief: Humans are 'retards' and tech will replace them",
+      "url": "https://www.thetimes.com/uk/technology-uk/article/meta-ai-chief-humans-alexandr-wang-ttnk5qg9g",
+      "author": "10xDev",
+      "published_ts": 1798669935.0,
+      "raw_text": "",
+      "score": 14.09,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 42,
+        "num_comments": 1,
+        "hn_query": "AI",
+        "hn_id": "51125536"
+      }
+    },
+    {
       "id": "ab0f502d32a40f1a",
       "kind": "news",
       "source": "Hacker News",
@@ -864,7 +928,7 @@
       "author": "wg0",
       "published_ts": 1798610045.0,
       "raw_text": "",
-      "score": 14.14,
+      "score": 14.03,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1192,53 +1256,13 @@
       "author": "Anikait Singh, Chelsea Finn, Aviral Kumar, Rémi Munos",
       "published_ts": 1798656088.0,
       "raw_text": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a ",
-      "score": 13.92,
+      "score": 13.8,
       "status": "new",
       "domain": "nlp",
       "tags": [],
       "extra": {
         "venue": "arXiv",
         "doi": ""
-      }
-    },
-    {
-      "id": "de60e71aa2c6310f",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
-      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
-      "author": "healsdata",
-      "published_ts": 1798429590.0,
-      "raw_text": "",
-      "score": 13.75,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 35,
-        "num_comments": 5,
-        "hn_query": "AI",
-        "hn_id": "51081490"
-      }
-    },
-    {
-      "id": "de838f9bd46e2500",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
-      "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
-      "author": "Bender",
-      "published_ts": 1797885349.0,
-      "raw_text": "",
-      "score": 13.72,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 53,
-        "num_comments": 3,
-        "hn_query": "Anthropic",
-        "hn_id": "50996897"
       }
     },
     {
@@ -1299,45 +1323,43 @@
       }
     },
     {
-      "id": "5766f4c12a78ce72",
+      "id": "de838f9bd46e2500",
       "kind": "news",
       "source": "Hacker News",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
-      "author": "latein",
-      "published_ts": 1798618958.0,
+      "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
+      "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
+      "author": "Bender",
+      "published_ts": 1797885349.0,
       "raw_text": "",
-      "score": 13.63,
+      "score": 13.69,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "points": 23,
-        "num_comments": 6,
-        "hn_query": "AI",
-        "hn_id": "51116077"
+        "points": 53,
+        "num_comments": 3,
+        "hn_query": "Anthropic",
+        "hn_id": "50996897"
       }
     },
     {
-      "id": "68078296b8fe506f",
+      "id": "de60e71aa2c6310f",
       "kind": "news",
-      "source": "explainx.ai",
-      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
-      "author": "",
-      "published_ts": 1798416000.0,
-      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
-      "score": 13.62,
+      "source": "Hacker News",
+      "title": "Microsoft CEO admits he's not convinced AI is improving people's lives",
+      "url": "https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off",
+      "author": "healsdata",
+      "published_ts": 1798429590.0,
+      "raw_text": "",
+      "score": 13.66,
       "status": "new",
       "domain": "ai",
       "tags": [],
       "extra": {
-        "also": [
-          {
-            "source": "OrcaRouter",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
-          }
-        ]
+        "points": 35,
+        "num_comments": 5,
+        "hn_query": "AI",
+        "hn_id": "51081490"
       }
     },
     {
@@ -1417,6 +1439,48 @@
       }
     },
     {
+      "id": "68078296b8fe506f",
+      "kind": "news",
+      "source": "explainx.ai",
+      "title": "NVIDIA garak LLM Scanner: Install, Probes, First Run",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeHVvS01KVFR0ZVVkTkNDOHdoMnlzUUJQN0JfQmdKQ3R6YTc0ZVVNQmxwRFduNmI3T09iOF9TMnlBVHU5ODlUMVZzSmR2YzR4bHhIS1Y4RmhqeldlMU56aHg2NlJZTFhQdEpXOXZ3aUQxM0lVUkFjZHdrOWlDWWRGY0gyVlhGcFFNZU1jdXJIQ3ZKYW92bU1fODh0YXZ1WGtMNVlFN0JTQWc1cUluMVlkNHFJU0NjUGdCSEVxdw?oc=5",
+      "author": "",
+      "published_ts": 1798416000.0,
+      "raw_text": "NVIDIA garak LLM Scanner: Install, Probes, First Run  explainx.ai",
+      "score": 13.54,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "also": [
+          {
+            "source": "OrcaRouter",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDluam1MNld5QVFIV3BMLW80Sk03aHFkX1lIRE5veU9jai01dk0wTmRvOS1DdDJUTEFOLUJIbGZfSXhySjR1RE1BV01xNVlYa0p3aEFFNTNJelh5R2JRUjZiYWlpWjZ1b0pWUEZlU1BLZDB0d3RXT2JUVmgyNG8tVFFBV242Q1hvenFJZ21wSDhxZ2o5M093?oc=5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5766f4c12a78ce72",
+      "kind": "news",
+      "source": "Hacker News",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+      "author": "latein",
+      "published_ts": 1798618958.0,
+      "raw_text": "",
+      "score": 13.51,
+      "status": "new",
+      "domain": "ai",
+      "tags": [],
+      "extra": {
+        "points": 23,
+        "num_comments": 6,
+        "hn_query": "AI",
+        "hn_id": "51116077"
+      }
+    },
+    {
       "id": "f8c877cc7fa48dc0",
       "kind": "news",
       "source": "Hacker News",
@@ -1425,7 +1489,7 @@
       "author": "makerdiety",
       "published_ts": 1798589749.0,
       "raw_text": "",
-      "score": 13.55,
+      "score": 13.44,
       "status": "new",
       "domain": "ai",
       "tags": [],
@@ -1567,63 +1631,6 @@
         "points": 3,
         "num_comments": 0,
         "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "b9e69a20b4e75b79",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "In-House LLM Serving at Netflix",
-      "url": "https://netflixtechblog.medium.com/in-house-llm-serving-at-netflix-a5a8e799ea2c",
-      "author": "sbulaev",
-      "published_ts": 1784311626.0,
-      "raw_text": "",
-      "score": 13.2,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 0,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "f50027d6a4f76ee1",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Ask HN: How useful is Gemini for Google Apps?",
-      "url": "https://news.ycombinator.com/item?id=48913970",
-      "author": "cobbzilla",
-      "published_ts": 1784069713.0,
-      "raw_text": "I recently wrote a Google doc to describe a presentation. I used a Heading 1 style for each \"Slide N: Description\" section, and it was otherwise cleanly formatted.Then I hit the magic Gemini button and asked (more or less) \"Make me a Google Slides presentation based on this document\"Gemini (paraphrasing): \"Oh, sorry, I can't create new documents in Google Drive\".OK, I create a new blank Google Slides document. I press the magic Gemini button. After some preamble prompt BS, I paste my \"Slides\" document content, and ask it to create me some slides.Gemini (paraphrasing): \"Oh, sorry, I can only wo",
-      "score": 13.2,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 3,
-        "hn_query": "LLM"
-      }
-    },
-    {
-      "id": "2695be039f681bd1",
-      "kind": "news",
-      "source": "Hacker News",
-      "title": "Show HN: LLM-mock – Record and replay OpenAI/Anthropic calls in pytest (v1.0)",
-      "url": "https://github.com/autopost/llm-mock",
-      "author": "roman_t",
-      "published_ts": 1783938098.0,
-      "raw_text": "",
-      "score": 13.2,
-      "status": "new",
-      "domain": "ai",
-      "tags": [],
-      "extra": {
-        "points": 3,
-        "num_comments": 2,
-        "hn_query": "Anthropic"
       }
     }
   ]
